@@ -207,7 +207,7 @@ function UpgradeTable({ rows, goal, level, colorOf, sort, onSort, onRank }: Tabl
         <thead className="bg-panel/80 text-[11px] tracking-wide text-muted uppercase">
           <tr>
             <th className="px-3 py-2 text-right font-medium">#</th>
-            <th className="px-3 py-2 text-left font-medium">Skill</th>
+            <th className="sticky-name-head px-3 py-2 text-left font-medium">Skill</th>
             <th className="px-3 py-2 text-left font-medium">Compared</th>
             <th className="px-3 py-2 text-right font-medium">Rank</th>
             {SORT_COLUMNS.map((c) => (
@@ -225,9 +225,9 @@ function UpgradeTable({ rows, goal, level, colorOf, sort, onSort, onRank }: Tabl
             const { skill } = row;
             const v = row[sort] ?? 0;
             return (
-              <tr key={skill.id} className={cx("border-t border-line/60 hover:bg-raised/30", !row.learnable && "opacity-60")}>
+              <tr key={skill.id} className={cx("border-t border-line/60 hover:row-hover", !row.learnable && "dimmed-row")}>
                 <td className="px-3 py-2 text-right font-mono text-xs text-muted">{index + 1}</td>
-                <td className="px-3 py-2">
+                <td className="sticky-name px-3 py-2">
                   <div className="flex items-center gap-2.5">
                     <AssetImage src={skill.entity.icon ? imageUrl(snapshot.assets.url, skill.entity.icon) : null} alt="" size={26} />
                     <div className="min-w-0">

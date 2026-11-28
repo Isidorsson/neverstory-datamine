@@ -39,12 +39,12 @@ export function DataTable({ rows, allRows, columns, sort, filters, selectedKey, 
         {rows.map((entity) => {
           const selected = entity.key === selectedKey;
           return (
-            <tr key={entity.key} data-key={entity.key} className={cx("group", selected ? "bg-accent/10" : "hover:bg-raised/50")}>
+            <tr key={entity.key} data-key={entity.key} className={cx("group", selected ? "row-selected" : "hover:row-hover")}>
               <td className={cx("border-b border-line/50 pl-3", selected && "shadow-[inset_2px_0_0] shadow-accent")}>
                 <input type="checkbox" checked={compare.has(entity.key)} onChange={() => onToggleCompare(entity.key)} title="Add to comparison" className={cx("accent-amber-400", !compare.has(entity.key) && "opacity-0 group-hover:opacity-60")} />
               </td>
               {columns.map((column) => (
-                <td key={column.id} className={cx("max-w-72 border-b border-line/50 px-2.5 py-1.5", NUMERIC.has(column.kind) && "text-right")}>
+                <td key={column.id} className={cx("max-w-72 border-b border-line/50 px-2.5 py-1.5", NUMERIC.has(column.kind) && "text-right", column.kind === "label" && "sticky-name")}>
                   {column.kind === "label" ? (
                     <a href={href(entityRoute(entity))} className={cx("block truncate font-medium", rarityClass(entity.record.rarity) || "text-zinc-100")}>
                       {entity.label}
@@ -108,7 +108,7 @@ function HeaderCell({ column, index, allRows, ctx, sort, filter, onSort, onFilte
   };
   if (column.kind === "icon") return <th className="w-10 border-b border-line" />;
   return (
-    <th style={anchorStyle(anchor)} className={cx("border-b border-line px-2.5 py-2 text-left text-xs font-medium whitespace-nowrap text-muted", NUMERIC.has(column.kind) && "text-right")}>
+    <th style={anchorStyle(anchor)} className={cx("border-b border-line px-2.5 py-2 text-left text-xs font-medium whitespace-nowrap text-muted", NUMERIC.has(column.kind) && "text-right", column.kind === "label" && "sticky-name-head")}>
       <span className={cx("inline-flex items-center gap-1", NUMERIC.has(column.kind) && "flex-row-reverse")}>
         <button type="button" onClick={cycleSort} title={column.tooltip ? `${column.tooltip}\n\nClick to sort` : "Click to sort"} className={cx("hover:text-white", direction && "text-accent")}>
           {column.label}

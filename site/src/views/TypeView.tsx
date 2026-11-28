@@ -5,7 +5,7 @@ import { defaultColumnIds, discoverColumns } from "../lib/columns";
 import { cellText, runQuery, toCsv, type ColumnFilter, type Sort } from "../lib/query";
 import { useApp } from "../ui/context";
 import { isStringArray, useHotkeys, usePersistentState } from "../ui/hooks";
-import { cx, EmptyState } from "../ui/primitives";
+import { EmptyState } from "../ui/primitives";
 import { CompareDialog } from "./CompareDialog";
 import { EntityDetail } from "./detail/EntityDetail";
 import { DataTable } from "./table/DataTable";
@@ -82,6 +82,7 @@ export function TypeView({ type, selectedKey }: { type: string; selectedKey: str
         <header className="flex items-baseline gap-3 px-4 pt-3">
           <h1 className="text-lg font-semibold text-white">{typeTitle(type)}</h1>
           <span className="font-mono text-xs text-muted">{type}</span>
+          {!selected && <span className="ml-auto text-xs text-muted">Click a name, or use ↑ ↓ (or j k), to see its details</span>}
         </header>
         <Toolbar
           search={search}
@@ -120,13 +121,11 @@ export function TypeView({ type, selectedKey }: { type: string; selectedKey: str
           )}
         </div>
       </div>
-      <aside className={cx("shrink-0 overflow-y-auto border-l border-line bg-panel/40", selected ? "w-[min(34rem,40vw)]" : "w-64")}>
-        {selected ? (
+      {selected && (
+        <aside className="w-[min(34rem,40vw)] shrink-0 overflow-y-auto border-l border-line bg-panel/40">
           <EntityDetail key={selected.key} entity={selected} />
-        ) : (
-          <EmptyState title="Pick a row">Click a name, or use ↑ ↓ (or j k) to move through the list.</EmptyState>
-        )}
-      </aside>
+        </aside>
+      )}
       {comparing && (
         <CompareDialog entities={entities.filter((e) => compare.has(e.key))} onClose={() => setComparing(false)} />
       )}

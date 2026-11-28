@@ -56,7 +56,7 @@ export function RankTable({ rows, sort, onSort, onRank, data, target }: Props) {
         <thead className="bg-panel/80 text-[11px] tracking-wide text-muted uppercase">
           <tr>
             <th className="px-3 py-2 text-right font-medium">#</th>
-            <th className="px-3 py-2 text-left font-medium">Attack</th>
+            <th className="sticky-name-head px-3 py-2 text-left font-medium">Attack</th>
             <th className="px-3 py-2 text-left font-medium">Compared</th>
             {COLUMNS.map((c) => (
               <th key={c.id} className="p-0 text-right font-medium" aria-sort={sort.column === c.id ? (sort.dir === "desc" ? "descending" : "ascending") : "none"}>
@@ -75,7 +75,7 @@ export function RankTable({ rows, sort, onSort, onRank, data, target }: Props) {
             const isOpen = open === row.key;
             return (
               <Fragment key={row.key}>
-                <tr className={cx("border-t border-line/60 hover:bg-raised/30", !row.usable && "opacity-60", isOpen && "bg-raised/30")}>
+                <tr className={cx("border-t border-line/60 hover:row-hover", !row.usable && "dimmed-row", isOpen && "row-hover")}>
                   <td className="px-2 py-2 text-right">
                     {row.skill ? (
                       <button type="button" onClick={() => setOpen(isOpen ? null : row.key)} aria-expanded={isOpen} title="Damage at every rank" className="inline-flex items-center gap-1 font-mono text-xs text-muted hover:text-zinc-100">
@@ -86,7 +86,7 @@ export function RankTable({ rows, sort, onSort, onRank, data, target }: Props) {
                       <span className="font-mono text-xs text-muted">{index + 1}</span>
                     )}
                   </td>
-                  <td className="px-3 py-2">
+                  <td className="sticky-name px-3 py-2">
                     <div className="flex items-center gap-2.5">
                       <AssetImage src={icon} alt="" size={26} />
                       <div className="min-w-0">

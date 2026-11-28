@@ -53,3 +53,39 @@
   background-image: conic-gradient(oklch(0.26 0.006 260) 25%, transparent 0 50%, oklch(0.26 0.006 260) 0 75%, transparent 0);
   background-size: 16px 16px;
 }
+
+/* Row tints go through --row-tint so a sticky (opaque) name cell can show the same tint as its row. */
+@utility row-hover {
+  --row-tint: color-mix(in oklab, var(--color-raised) 40%, transparent);
+  background-color: var(--row-tint);
+}
+
+@utility row-selected {
+  --row-tint: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  background-color: var(--row-tint);
+}
+
+/* The name column of a wide table stays in view while the rest scrolls sideways under it. */
+@utility sticky-name {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: linear-gradient(var(--row-tint, transparent), var(--row-tint, transparent)) var(--color-surface);
+  box-shadow: inset -1px 0 0 var(--color-line);
+}
+
+@utility sticky-name-head {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background-color: var(--color-panel);
+  box-shadow: inset -1px 0 0 var(--color-line);
+}
+
+/* Dims a row without making its sticky name cell see-through. */
+@utility dimmed-row {
+  & > td:not(.sticky-name),
+  & > td.sticky-name > * {
+    opacity: 0.6;
+  }
+}
