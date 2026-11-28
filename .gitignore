@@ -1,0 +1,15 @@
+# Local environments and tools (tools/setup.ps1 recreates them)
+.venv/
+.tools/
+__pycache__/
+*.pyc
+
+# Raw pipeline output: holds decompiled code and every asset. The public subset is site/public/snapshots (bun run export).
+/snapshots/
+
+# Site
+site/node_modules/
+site/dist/
+
+# Editor and agent local settings
+.claude/

@@ -1,0 +1,430 @@
+[
+  {
+    "m_Name": "NPC_camille",
+    "id": "camille",
+    "displayName": "Camille",
+    "title": "",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_camille",
+    "portraitFaceAnchor": {
+      "x": 0.6421903371810913,
+      "y": 0.65372234582901
+    },
+    "portraitHeadWidth": 0.5343353152275085,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_camille",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_beach",
+    "_asset": "sharedassets0.assets#7549"
+  },
+  {
+    "m_Name": "NPC_coast_florist",
+    "id": "coast_florist",
+    "displayName": "Pell",
+    "title": "Banker",
+    "body": "MonoBehaviour:BT_female",
+    "customHairColor": 1,
+    "hairColor": {
+      "r": 0.9098039269447327,
+      "g": 0.7215686440467834,
+      "b": 0.3529411852359772,
+      "a": 1.0
+    },
+    "outfit": [
+      "MonoBehaviour:EQ_top_v6_tunic_belted",
+      "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+      "MonoBehaviour:EQ_boots_v6_ankle_brown"
+    ],
+    "portrait": "Sprite:bust_coast_florist",
+    "portraitFaceAnchor": {
+      "x": 0.5936465263366699,
+      "y": 0.7101894617080688
+    },
+    "portraitHeadWidth": 0.46913793683052063,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_coast_florist",
+    "services": 1,
+    "shop": null,
+    "talkRange": 3.0,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_village",
+    "_asset": "resources.assets#3444"
+  },
+  {
+    "m_Name": "NPC_rosetta_admin",
+    "id": "rosetta_admin",
+    "displayName": "Ada",
+    "title": "Neverstory Admin",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_administrator",
+    "portraitFaceAnchor": {
+      "x": 0.4503757953643799,
+      "y": 0.6458479762077332
+    },
+    "portraitHeadWidth": 0.4002203941345215,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_admin",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_square",
+    "_asset": "resources.assets#3445"
+  },
+  {
+    "m_Name": "NPC_rosetta_adventurer",
+    "id": "rosetta_adventurer",
+    "displayName": "Dorran",
+    "title": "",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_adventurer",
+    "portraitFaceAnchor": {
+      "x": 0.5110538005828857,
+      "y": 0.7099002003669739
+    },
+    "portraitHeadWidth": 0.3584193289279938,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_adventurer",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_square",
+    "_asset": "resources.assets#3446"
+  },
+  {
+    "m_Name": "NPC_rosetta_alchemist",
+    "id": "rosetta_alchemist",
+    "displayName": "Sable",
+    "title": "Alchemist",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_alchemist",
+    "portraitFaceAnchor": {
+      "x": 0.6145355701446533,
+      "y": 0.6830241680145264
+    },
+    "portraitHeadWidth": 0.421207457780838,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_alchemist",
+    "services": 2,
+    "shop": "MonoBehaviour:SHOP_rosetta_alchemist",
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_village",
+    "_asset": "sharedassets0.assets#7550"
+  },
+  {
+    "m_Name": "NPC_rosetta_armourer",
+    "id": "rosetta_armourer",
+    "displayName": "Bram",
+    "title": "Armourer",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_armourer",
+    "portraitFaceAnchor": {
+      "x": 0.542442798614502,
+      "y": 0.7225870490074158
+    },
+    "portraitHeadWidth": 0.46645715832710266,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_armourer",
+    "services": 2,
+    "shop": "MonoBehaviour:SHOP_rosetta_armourer",
+    "talkRange": 4.0,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_village",
+    "_asset": "resources.assets#3447"
+  },
+  {
+    "m_Name": "NPC_rosetta_bartender",
+    "id": "rosetta_bartender",
+    "displayName": "Mira",
+    "title": "Barkeeper",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_bartender",
+    "portraitFaceAnchor": {
+      "x": 0.5594489574432373,
+      "y": 0.6890348196029663
+    },
+    "portraitHeadWidth": 0.34722739458084106,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_bartender",
+    "services": 2,
+    "shop": "MonoBehaviour:SHOP_rosetta_bartender",
+    "talkRange": 3.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_square",
+    "_asset": "resources.assets#3448"
+  },
+  {
+    "m_Name": "NPC_rosetta_blacksmith",
+    "id": "rosetta_blacksmith",
+    "displayName": "Nessa",
+    "title": "Blacksmith",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_blacksmith",
+    "portraitFaceAnchor": {
+      "x": 0.6552044153213501,
+      "y": 0.6786337494850159
+    },
+    "portraitHeadWidth": 0.3822762668132782,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_blacksmith",
+    "services": 4,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_village",
+    "_asset": "sharedassets0.assets#7551"
+  },
+  {
+    "m_Name": "NPC_rosetta_bounty_board",
+    "id": "rosetta_bounty_board",
+    "displayName": "Bounty Board",
+    "title": "",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": null,
+    "portraitFaceAnchor": {
+      "x": 0.5,
+      "y": 0.6499999761581421
+    },
+    "portraitHeadWidth": 0.0,
+    "inRealm": 1,
+    "dialogue": null,
+    "services": 0,
+    "shop": null,
+    "talkRange": 3.0,
+    "homeRoom": null,
+    "_asset": "resources.assets#3449"
+  },
+  {
+    "m_Name": "NPC_rosetta_guard",
+    "id": "rosetta_guard",
+    "displayName": "Rowan",
+    "title": "Town Guard",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_guard",
+    "portraitFaceAnchor": {
+      "x": 0.5727577209472656,
+      "y": 0.609778642654419
+    },
+    "portraitHeadWidth": 0.3885408341884613,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_guard",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_coast_town",
+    "_asset": "sharedassets0.assets#7552"
+  },
+  {
+    "m_Name": "NPC_rosetta_marcus",
+    "id": "rosetta_marcus",
+    "displayName": "Marcus",
+    "title": "",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_marcus",
+    "portraitFaceAnchor": {
+      "x": 0.5393862128257751,
+      "y": 0.7058166265487671
+    },
+    "portraitHeadWidth": 0.5604047179222107,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_marcus",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_bright_forest",
+    "_asset": "resources.assets#3450"
+  },
+  {
+    "m_Name": "NPC_rosetta_mayor",
+    "id": "rosetta_mayor",
+    "displayName": "Aldric",
+    "title": "Mayor",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_mayor",
+    "portraitFaceAnchor": {
+      "x": 0.4883333444595337,
+      "y": 0.7149950265884399
+    },
+    "portraitHeadWidth": 0.3603973686695099,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_mayor",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_square",
+    "_asset": "sharedassets0.assets#7553"
+  },
+  {
+    "m_Name": "NPC_rosetta_ollie",
+    "id": "rosetta_ollie",
+    "displayName": "Ollie",
+    "title": "",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_ollie",
+    "portraitFaceAnchor": {
+      "x": 0.49094292521476746,
+      "y": 0.6138079166412354
+    },
+    "portraitHeadWidth": 0.5175463557243347,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_ollie",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_seacliff_hillfoot",
+    "_asset": "resources.assets#3451"
+  },
+  {
+    "m_Name": "NPC_rosetta_trainer",
+    "id": "rosetta_trainer",
+    "displayName": "Garrick",
+    "title": "Trainer",
+    "body": null,
+    "customHairColor": 0,
+    "hairColor": {
+      "r": 0.3499999940395355,
+      "g": 0.2199999988079071,
+      "b": 0.11999999731779099,
+      "a": 1.0
+    },
+    "outfit": [],
+    "portrait": "Sprite:bust_rosetta_trainer",
+    "portraitFaceAnchor": {
+      "x": 0.48321473598480225,
+      "y": 0.7672910094261169
+    },
+    "portraitHeadWidth": 0.4264167845249176,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_rosetta_trainer",
+    "services": 0,
+    "shop": null,
+    "talkRange": 2.5999999046325684,
+    "homeRoom": "MonoBehaviour:ROOM_rosetta_training",
+    "_asset": "sharedassets0.assets#7554"
+  },
+  {
+    "m_Name": "NPC_stylist",
+    "id": "stylist",
+    "displayName": "Samira",
+    "title": "Stylist",
+    "body": "MonoBehaviour:BT_female",
+    "customHairColor": 1,
+    "hairColor": {
+      "r": 0.9411764740943909,
+      "g": 0.4941176474094391,
+      "b": 0.5882353186607361,
+      "a": 1.0
+    },
+    "outfit": [
+      "MonoBehaviour:EQ_top_v6_tunic_belted",
+      "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+      "MonoBehaviour:EQ_boots_v6_ankle_brown"
+    ],
+    "portrait": null,
+    "portraitFaceAnchor": {
+      "x": 0.5,
+      "y": 0.6499999761581421
+    },
+    "portraitHeadWidth": 0.0,
+    "inRealm": 1,
+    "dialogue": "MonoBehaviour:DLG_stylist",
+    "services": 8,
+    "shop": null,
+    "talkRange": 3.0,
+    "homeRoom": null,
+    "_asset": "sharedassets1.assets#81"
+  }
+]

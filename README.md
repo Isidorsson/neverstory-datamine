@@ -1,0 +1,101 @@
+# Neverstory datamine
+
+Offline extraction of everything the Neverstory client ships: game code, game data, scene layouts and media. Each game version gets its own snapshot, so patches can be diffed.
+
+Everything here is read from files on disk. Nothing talks to the game server.
+
+Browse it online: **https://isidorsson.github.io/neverstory-datamine/**
+
+Unofficial fan project, not affiliated with the developers. Game data, names and art belong to them. The public repo and site carry only the extracted data and the item/skill icons, never the decompiled code or the full asset dump.
+
+## Layout
+
+```
+datamine/
+  mine.ps1                  run the pipeline
+  tools/
+    setup.ps1               one-time setup (.venv + ilspycmd)
+    requirements.txt        pinned Python packages
+    neverstory_mine/        the pipeline (python -m neverstory_mine)
+      __main__.py           CLI: picks steps, writes the manifest, runs the diff
+      game.py               reads the install: version, Unity version, scene list
+      unity_env.py          loads Unity files with MonoBehaviour type trees (+ string[] fix)
+      references.py         turns object references into "Type:Name"
+      definitions.py        step "data": ScriptableObjects -> JSON
+      scenes.py             step "scenes": placed objects, positions, props, hierarchy
+      transforms.py         local-to-world transform math
+      assets.py             step "assets": textures, sprites, meshes, audio, fonts, text
+      code.py               step "code": decompile with ilspycmd
+      diff.py               data diff between two snapshots
+      output.py             snapshot paths, JSON writing, file naming
+    tests/                  unit tests
+  site/                     the website (Vite + React + Tailwind, run with Bun)
+    src/lib/                data model, columns, search/filter query language, diff, routing
+    src/views/              tables + detail panel, scenes, world map, gallery, patch notes
+    scripts/export-pages.ts copies the public subset of snapshots/ into site/public/snapshots
+  .github/workflows/        builds and deploys the site to GitHub Pages on push to main
+  snapshots/                (local only, not in git)
+    <client version>/
+      manifest.json         game build info and what each step produced
+      code/                 decompiled C# (DesertRPG.Runtime)
+      data/                 one JSON per definition type
+      scenes/               per scene: <Scene>.json and <Scene>.tree.txt, plus index.json
+      assets/               textures/ sprites/ meshes/ audio/ fonts/ text/, each with _index.json
+      diff-from-<old>.json  what changed in data/ since the previous snapshot
+  .venv/  .tools/           installed tooling (created by setup.ps1)
+```
+
+## Running
+
+```powershell
+& ".\tools\setup.ps1"          # once
+& ".\mine.ps1"                 # all steps for the installed version, then diff vs the previous snapshot
+& ".\mine.ps1" data            # one step: code | data | scenes | assets | diff
+& ".\mine.ps1" diff --from 0.1.49
+```
+
+The game updates itself on launch. After a patch, run `mine.ps1` again: the new version gets a new snapshot folder and is diffed against the last one automatically. To diff code, use `git diff --no-index snapshots/<old>/code snapshots/<new>/code`.
+
+Tests: `cd tools; ..\.venv\Scripts\python -m unittest discover -s tests -t .`
+
+## Website
+
+```powershell
+cd site
+bun install
+bun run dev        # http://localhost:5178, reads ../snapshots directly, so local runs show every asset
+bun run export     # refresh site/public/snapshots, the subset that gets published
+bun run test       # unit tests
+bun run typecheck
+```
+
+Every data type gets a sortable, filterable table with a detail panel: cross-links between records ("dropped by", "sold at", "reward from"), drop odds, where things are placed in scenes, and a JSON copy button. Search understands words, `"phrases"` and conditions such as `level>=10`, `slot:mainhand` or `critchance>5%`. Column menus sort, filter and hide columns, and your column and sort choices are remembered per type. Rows can be compared side by side or exported to CSV. `Ctrl+K` searches everything. `↑ ↓` / `j k` move through a table, and `/` focuses its search. The version picker switches snapshots, and Patch notes diffs any two.
+
+To publish a new game version: run `mine.ps1`, then `bun run export` in `site/`, commit and push. The workflow rebuilds the site.
+
+## What's in the data
+
+`data/` has one file per ScriptableObject class from the game's code. The main ones:
+
+| File | Contents |
+| --- | --- |
+| `EquipmentDefinition.json` | Gear: slot, weapon type, required level and class, stat block |
+| `ItemDefinition.json`, `ConsumableDefinition.json`, `PetDefinition.json` | Other items |
+| `SkillDefinition.json`, `StatusEffectDefinition.json`, `ClassDefinition.json` | Skills, buffs and classes |
+| `EnemyDefinition.json` | Enemy stats, aggro and leash ranges, respawn time, linked loot table |
+| `LootTable.json` | Drop chances and gold ranges per enemy |
+| `QuestDefinition.json`, `DialogueDefinition.json`, `NpcDefinition.json`, `ShopDefinition.json` | Quests, dialogue, NPCs and shops |
+| `RoomDefinition.json`, `RegionMapDefinition.json` | Zones and the region map |
+| `OnlineCatalog.json` | Master list of items and quests, plus the server endpoint |
+
+Enum fields (`slot`, `rarity`, `effect`, ...) are stored as numbers. Look up their names in `code/`, for example `DesertRPG.Equipment/EquipmentSlot.cs`. References read as `Type:AssetName`, for example `MonoBehaviour:LT_goblin`.
+
+`scenes/<Scene>.json` lists every object that has a game component (enemies, NPCs, portals, exits, seats, water), with its hierarchy path, world position and component data. `props` counts how often each mesh is placed. `<Scene>.tree.txt` is the full hierarchy for browsing.
+
+## Limits
+
+- **Server-side values can differ.** The client rolls loot from `LootTable` only in offline mode (`OfflineLoot.Roll`). The live server keeps its own copy of values such as sell prices, so treat the client numbers as very likely but not guaranteed.
+- **Meshes are OBJ files without bones or materials.** For rigged FBX models or full prefabs, use AssetRipper on `Neverstory_Data`.
+- **Animations and shaders aren't exported.**
+- **Snapshot 0.1.49 is partial:** only data and code were captured, before the pipeline existed.
+- **The updater could touch this folder.** It lives inside the game folder. If the updater ever cleans unknown files, move `datamine/` next to the game and run with `--game <game folder>`.

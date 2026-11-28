@@ -1,0 +1,86 @@
+{
+  "Coastal_Core": {
+    "objects": 70,
+    "with_game_components": 11
+  },
+  "Coastal_Town": {
+    "objects": 654,
+    "with_game_components": 22
+  },
+  "Rosetta_Beach": {
+    "objects": 890,
+    "with_game_components": 9
+  },
+  "Rosetta_BrightForest": {
+    "objects": 1061,
+    "with_game_components": 56
+  },
+  "Rosetta_Training": {
+    "objects": 855,
+    "with_game_components": 61
+  },
+  "Rosetta_Village": {
+    "objects": 591,
+    "with_game_components": 18
+  },
+  "Rosetta_Square": {
+    "objects": 550,
+    "with_game_components": 16
+  },
+  "Rosetta_GoblinForest2": {
+    "objects": 861,
+    "with_game_components": 12
+  },
+  "Rosetta_GoblinCamp": {
+    "objects": 910,
+    "with_game_components": 14
+  },
+  "Rosetta_DarkMines1": {
+    "objects": 559,
+    "with_game_components": 9
+  },
+  "Rosetta_DarkMines2": {
+    "objects": 779,
+    "with_game_components": 12
+  },
+  "Rosetta_BlackwaterQuarry": {
+    "objects": 303,
+    "with_game_components": 123
+  },
+  "Rosetta_Ruins1": {
+    "objects": 732,
+    "with_game_components": 10
+  },
+  "Rosetta_Ruins2": {
+    "objects": 813,
+    "with_game_components": 11
+  },
+  "Rosetta_Tomb": {
+    "objects": 331,
+    "with_game_components": 5
+  },
+  "Rosetta_Shallows": {
+    "objects": 678,
+    "with_game_components": 43
+  },
+  "Rosetta_Islet": {
+    "objects": 751,
+    "with_game_components": 16
+  },
+  "Rosetta_GoblinForest1": {
+    "objects": 821,
+    "with_game_components": 11
+  },
+  "Rosetta_BlackwaterGrotto": {
+    "objects": 557,
+    "with_game_components": 190
+  },
+  "Rosetta_SeacliffHillfoot": {
+    "objects": 522,
+    "with_game_components": 70
+  },
+  "Rosetta_SeacliffMeadow": {
+    "objects": 676,
+    "with_game_components": 70
+  }
+}

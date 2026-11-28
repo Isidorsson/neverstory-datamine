@@ -1,0 +1,112 @@
+{
+  "EnemyDefinition": {
+    "added": [],
+    "removed": [],
+    "changed": {
+      "EN_blue_ogre": {
+        "size": [
+          null,
+          3
+        ]
+      },
+      "EN_bristle_boar": {
+        "reachBonus": [
+          0.25,
+          0.0
+        ],
+        "size": [
+          null,
+          2
+        ]
+      },
+      "EN_cave_bat": {
+        "size": [
+          null,
+          0
+        ]
+      },
+      "EN_cloud_stag": {
+        "reachBonus": [
+          0.30000001192092896,
+          0.0
+        ],
+        "size": [
+          null,
+          2
+        ]
+      },
+      "EN_goblin": {
+        "size": [
+          null,
+          1
+        ]
+      },
+      "EN_red_snail": {
+        "size": [
+          null,
+          0
+        ]
+      },
+      "EN_sand_shell_crab": {
+        "size": [
+          null,
+          1
+        ]
+      },
+      "EN_skeleton_miner": {
+        "size": [
+          null,
+          1
+        ]
+      },
+      "EN_tartarus": {
+        "maxHealth": [
+          11385,
+          14800
+        ],
+        "reachBonus": [
+          0.5,
+          0.800000011920929
+        ],
+        "size": [
+          null,
+          1
+        ],
+        "xpMultiplier": [
+          25.0,
+          17.5
+        ]
+      },
+      "EN_training_dummy": {
+        "size": [
+          null,
+          1
+        ]
+      }
+    }
+  },
+  "SkillDefinition": {
+    "added": [],
+    "removed": [],
+    "changed": {
+      "SK_arcane_claw": {
+        "description": [
+          "Two quick arcane claw rakes on the enemy in front of you. If the first one kills it, the second rakes another enemy nearby. Your main attack.",
+          "Two quick arcane claw rakes on the enemy in front of you. If the first one kills it, the second rakes another enemy nearby."
+        ]
+      },
+      "SK_heavy_slash": {
+        "description": [
+          "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you, reaching further than a normal swing. Your main attack.",
+          "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you, reaching further than a normal swing."
+        ]
+      },
+      "SK_rapid_fire": {
+        "description": [
+          "Raise your bow and loose three arrows in quick succession, redrawing fast with the bow kept up. Your main attack.",
+          "Raise your bow and loose three arrows in quick succession, redrawing fast with the bow kept up."
+        ]
+      }
+    }
+  }
+}

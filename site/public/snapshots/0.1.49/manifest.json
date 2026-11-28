@@ -1,0 +1,17 @@
+{
+  "game": {
+    "client_version": "0.1.49",
+    "unity_version": "6000.6.2f1",
+    "build_guid": "692757de87bf4db7a165df67343f5c70"
+  },
+  "note": "Data and code only, captured before the pipeline existed. Scenes and assets were not captured for this version.",
+  "steps": {
+    "data": {
+      "types": 28
+    },
+    "code": {
+      "assembly": "DesertRPG.Runtime.dll",
+      "files": 392
+    }
+  }
+}

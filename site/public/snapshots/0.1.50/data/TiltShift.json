@@ -1,0 +1,166 @@
+[
+  {
+    "m_Name": "TiltShift",
+    "active": 1,
+    "maxBlur": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "nearDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 10.0
+    },
+    "farDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 25.0
+    },
+    "nearRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 3.0
+    },
+    "farRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 10.0
+    },
+    "nearStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 1.0
+    },
+    "farStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 1.0
+    },
+    "bandMargin": {
+      "m_OverrideState": 1,
+      "m_Value": 0.5
+    },
+    "playerLead": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "_asset": "globalgamemanagers.assets#2453"
+  },
+  {
+    "m_Name": "TiltShift",
+    "active": 1,
+    "maxBlur": {
+      "m_OverrideState": 1,
+      "m_Value": 14.0
+    },
+    "nearDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 10.0
+    },
+    "farDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 25.0
+    },
+    "nearRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 3.0
+    },
+    "farRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 18.0
+    },
+    "nearStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 1.0
+    },
+    "farStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "bandMargin": {
+      "m_OverrideState": 1,
+      "m_Value": 0.5
+    },
+    "playerLead": {
+      "m_OverrideState": 1,
+      "m_Value": 1.7999999523162842
+    },
+    "_asset": "sharedassets1.assets#76"
+  },
+  {
+    "m_Name": "TiltShift",
+    "active": 1,
+    "maxBlur": {
+      "m_OverrideState": 1,
+      "m_Value": 14.0
+    },
+    "nearDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 10.0
+    },
+    "farDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 25.0
+    },
+    "nearRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 3.0
+    },
+    "farRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 18.0
+    },
+    "nearStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 1.0
+    },
+    "farStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "bandMargin": {
+      "m_OverrideState": 1,
+      "m_Value": 0.5
+    },
+    "playerLead": {
+      "m_OverrideState": 1,
+      "m_Value": 1.7999999523162842
+    },
+    "_asset": "sharedassets14.assets#30"
+  },
+  {
+    "m_Name": "TiltShift",
+    "active": 1,
+    "maxBlur": {
+      "m_OverrideState": 1,
+      "m_Value": 14.0
+    },
+    "nearDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 10.0
+    },
+    "farDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 25.0
+    },
+    "nearRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 3.0
+    },
+    "farRamp": {
+      "m_OverrideState": 1,
+      "m_Value": 18.0
+    },
+    "nearStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 1.0
+    },
+    "farStrength": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "bandMargin": {
+      "m_OverrideState": 1,
+      "m_Value": 0.5
+    },
+    "playerLead": {
+      "m_OverrideState": 1,
+      "m_Value": 1.7999999523162842
+    },
+    "_asset": "sharedassets9.assets#53"
+  }
+]

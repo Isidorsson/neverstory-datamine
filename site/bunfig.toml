@@ -1,0 +1,3 @@
+[install]
+# Only install releases that are at least 7 days old.
+minimumReleaseAge = 604800

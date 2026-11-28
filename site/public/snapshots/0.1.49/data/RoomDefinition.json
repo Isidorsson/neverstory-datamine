@@ -1,0 +1,2254 @@
+[
+  {
+    "m_Name": "ROOM_coast_town",
+    "id": "coast_town",
+    "displayName": "Forest Trail",
+    "scenePath": "Assets/Scenes/Coastal/Coastal_Town.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 1.600000023841858
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Rosetta Village",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_village",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Goblin Forest 1",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_forest_1",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7569"
+  },
+  {
+    "m_Name": "ROOM_rosetta_beach",
+    "id": "rosetta_beach",
+    "displayName": "Rosetta Beach",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Beach.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -12.5,
+      "y": 13.399999618530273
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -12.5,
+      "y": 13.399999618530273
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": -7.5,
+          "y": 0.0,
+          "z": 2.5999999046325684
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 10.399999618530273,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Bright Forest",
+        "position": {
+          "x": 12.899999618530273,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_bright_forest",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 4.0,
+        "farOwnFrom": 22.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7570"
+  },
+  {
+    "m_Name": "ROOM_rosetta_blackwater_grotto",
+    "id": "rosetta_blackwater_grotto",
+    "displayName": "Blackwater Quarry",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_BlackwaterGrotto.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 1,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 0,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -12.050000190734863,
+      "y": 32.0
+    },
+    "beltZ": {
+      "x": -18.0,
+      "y": 12.600000381469727
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -24.049999237060547,
+      "y": 44.0
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 1.0,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -2.6999998092651367
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_front",
+        "position": {
+          "x": -3.5,
+          "y": 0.0,
+          "z": -15.100000381469727
+        },
+        "yaw": 0.0,
+        "besideExit": "front",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "front",
+        "side": 3,
+        "label": "Blackwater Quarry",
+        "position": {
+          "x": -3.5,
+          "y": 0.0,
+          "z": -17.600000381469727
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_blackwater_quarry",
+        "destinationSpawn": "from_back",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7571"
+  },
+  {
+    "m_Name": "ROOM_rosetta_blackwater_quarry",
+    "id": "rosetta_blackwater_quarry",
+    "displayName": "Blackwater Quarry",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_BlackwaterQuarry.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 1,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 18.200000762939453
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 18.200000762939453
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": 11.800000190734863,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Dark Mines 2",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_dark_mines_2",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Blackwater Quarry",
+        "position": {
+          "x": 11.800000190734863,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_blackwater_grotto",
+        "destinationSpawn": "from_front",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7572"
+  },
+  {
+    "m_Name": "ROOM_rosetta_bright_forest",
+    "id": "rosetta_bright_forest",
+    "displayName": "Bright Forest",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_BrightForest.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -18.0,
+      "y": 12.600000381469727
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -18.0,
+      "y": 12.600000381469727
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -15.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 9.600000381469727,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": 1.5499999523162842,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Rosetta Beach",
+        "position": {
+          "x": -17.5,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_beach",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Training Grounds",
+        "position": {
+          "x": 12.100000381469727,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_training",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Shallow Crossing",
+        "position": {
+          "x": 1.5499999523162842,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_shallows",
+        "destinationSpawn": "from_front",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 22.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7573"
+  },
+  {
+    "m_Name": "ROOM_rosetta_dark_mines_1",
+    "id": "rosetta_dark_mines_1",
+    "displayName": "Dark Mines 1",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_DarkMines1.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 1,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Goblin Camp",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_camp",
+        "destinationSpawn": "from_back",
+        "seamless": 0,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Dark Mines 2",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_dark_mines_2",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7574"
+  },
+  {
+    "m_Name": "ROOM_rosetta_dark_mines_2",
+    "id": "rosetta_dark_mines_2",
+    "displayName": "Dark Mines 2",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_DarkMines2.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 1,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Dark Mines 1",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_dark_mines_1",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Blackwater Quarry",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_blackwater_quarry",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7575"
+  },
+  {
+    "m_Name": "ROOM_rosetta_goblin_camp",
+    "id": "rosetta_goblin_camp",
+    "displayName": "Goblin Camp",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_GoblinCamp.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": 9.600000381469727,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_front",
+        "position": {
+          "x": -8.0,
+          "y": 0.0,
+          "z": -3.5
+        },
+        "yaw": 0.0,
+        "besideExit": "front",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Goblin Forest 2",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_forest_2",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Forgotten Ruins 1",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_ruins_1",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Dark Mines 1",
+        "position": {
+          "x": 9.600000381469727,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_dark_mines_1",
+        "destinationSpawn": "from_left",
+        "seamless": 0,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "front",
+        "side": 3,
+        "label": "Windy Path",
+        "position": {
+          "x": -8.0,
+          "y": 0.0,
+          "z": -6.0
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_seacliff_hillfoot",
+        "destinationSpawn": "from_back",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 11.0,
+        "climbs": 1,
+        "nearHalf": 40.0,
+        "fullWidth": 0,
+        "preload": 1,
+        "hillside": 1
+      }
+    ],
+    "_asset": "sharedassets0.assets#7576"
+  },
+  {
+    "m_Name": "ROOM_rosetta_goblin_forest_1",
+    "id": "rosetta_goblin_forest_1",
+    "displayName": "Goblin Forest 1",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_GoblinForest1.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Forest Trail",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_coast_town",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Goblin Forest 2",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_forest_2",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7577"
+  },
+  {
+    "m_Name": "ROOM_rosetta_goblin_forest_2",
+    "id": "rosetta_goblin_forest_2",
+    "displayName": "Goblin Forest 2",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_GoblinForest2.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Goblin Forest 1",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_forest_1",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Goblin Camp",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_camp",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7578"
+  },
+  {
+    "m_Name": "ROOM_rosetta_islet",
+    "id": "rosetta_islet",
+    "displayName": "Lone Islet",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Islet.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -9.399999618530273,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 2.3499999046325684,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -1.8499999046325684
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_front",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -6.5
+        },
+        "yaw": 0.0,
+        "besideExit": "front",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "front",
+        "side": 3,
+        "label": "Shallow Crossing",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -9.0
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_shallows",
+        "destinationSpawn": "from_back",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 1,
+        "pathLength": 1.3000001907348633,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7579"
+  },
+  {
+    "m_Name": "ROOM_rosetta_ruins_1",
+    "id": "rosetta_ruins_1",
+    "displayName": "Forgotten Ruins 1",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Ruins1.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 1,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Goblin Camp",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_camp",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Forgotten Ruins 2",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_ruins_2",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7580"
+  },
+  {
+    "m_Name": "ROOM_rosetta_ruins_2",
+    "id": "rosetta_ruins_2",
+    "displayName": "Forgotten Ruins 2",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Ruins2.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": -1.4700000286102295,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Forgotten Ruins 1",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_ruins_1",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Forgotten Tomb",
+        "position": {
+          "x": -1.4700000286102295,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_tomb",
+        "destinationSpawn": "from_back",
+        "seamless": 0,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7581"
+  },
+  {
+    "m_Name": "ROOM_rosetta_seacliff_hillfoot",
+    "id": "rosetta_seacliff_hillfoot",
+    "displayName": "Windy Path",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_SeacliffHillfoot.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 1,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -30.5,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -31.0,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": -10.0,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Goblin Camp",
+        "position": {
+          "x": -10.0,
+          "y": 0.065387062728405,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_goblin_camp",
+        "destinationSpawn": "from_front",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 11.0,
+        "climbs": 1,
+        "nearHalf": 40.0,
+        "fullWidth": 0,
+        "preload": 1,
+        "hillside": 1
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Windy Cliffs",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_seacliff_meadow",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 1,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7582"
+  },
+  {
+    "m_Name": "ROOM_rosetta_seacliff_meadow",
+    "id": "rosetta_seacliff_meadow",
+    "displayName": "Windy Cliffs",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_SeacliffMeadow.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 1,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 1.7000000476837158
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 14.0
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Windy Path",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_seacliff_hillfoot",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 1,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7583"
+  },
+  {
+    "m_Name": "ROOM_rosetta_shallows",
+    "id": "rosetta_shallows",
+    "displayName": "Shallow Crossing",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Shallows.unity",
+    "safe": 0,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 0,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -18.0,
+      "y": 12.600000381469727
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -27.299999237060547,
+      "y": 27.299999237060547
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 1.0,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -2.6999998092651367
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_front",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -15.100000381469727
+        },
+        "yaw": 0.0,
+        "besideExit": "front",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 9.700000762939453
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "front",
+        "side": 3,
+        "label": "Bright Forest",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -17.600000381469727
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_bright_forest",
+        "destinationSpawn": "from_back",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 22.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Lone Islet",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 12.200000762939453
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_islet",
+        "destinationSpawn": "from_front",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 1,
+        "pathLength": 1.3000001907348633,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7584"
+  },
+  {
+    "m_Name": "ROOM_rosetta_square",
+    "id": "rosetta_square",
+    "displayName": "Rosetta Square",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Square.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 2.3499999046325684,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_front",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -3.5
+        },
+        "yaw": 0.0,
+        "besideExit": "front",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "front",
+        "side": 3,
+        "label": "Rosetta Village",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -6.0
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_village",
+        "destinationSpawn": "from_back",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 7.470000267028809,
+        "climbs": 1,
+        "nearHalf": 40.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7585"
+  },
+  {
+    "m_Name": "ROOM_rosetta_tomb",
+    "id": "rosetta_tomb",
+    "displayName": "Forgotten Tomb",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Tomb.unity",
+    "safe": 0,
+    "partyDungeon": 1,
+    "indoor": 1,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -30.600000381469727,
+      "y": 30.600000381469727
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -30.600000381469727,
+      "y": 30.600000381469727
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": -10.5,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Forgotten Ruins 2",
+        "position": {
+          "x": -10.5,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_ruins_2",
+        "destinationSpawn": "from_back",
+        "seamless": 0,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7586"
+  },
+  {
+    "m_Name": "ROOM_rosetta_training",
+    "id": "rosetta_training",
+    "displayName": "Training Grounds",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Training.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Bright Forest",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_bright_forest",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Rosetta Village",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_village",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7587"
+  },
+  {
+    "m_Name": "ROOM_rosetta_village",
+    "id": "rosetta_village",
+    "displayName": "Rosetta Village",
+    "scenePath": "Assets/Scenes/Rosetta/Rosetta_Village.unity",
+    "safe": 1,
+    "partyDungeon": 0,
+    "indoor": 0,
+    "belowHill": 0,
+    "hiddenFromBelow": 0,
+    "screenEdgeEnds": 1,
+    "screenEdgeMargin": 0.44999998807907104,
+    "beltX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "beltZ": {
+      "x": -6.400000095367432,
+      "y": 5.699999809265137
+    },
+    "groundY": 0.0,
+    "viewX": {
+      "x": -15.300000190734863,
+      "y": 15.300000190734863
+    },
+    "fieldOfView": 28.0,
+    "pitch": 8.0,
+    "distance": 14.0,
+    "focusHeight": 2.0999999046325684,
+    "focusZOffset": 0.8500000238418579,
+    "depthFollow": 0.41999998688697815,
+    "spawns": [
+      {
+        "id": "start",
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 180.0,
+        "besideExit": "",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_left",
+        "position": {
+          "x": -12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": 90.0,
+        "besideExit": "left",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_right",
+        "position": {
+          "x": 12.300000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "yaw": -90.0,
+        "besideExit": "right",
+        "exitGap": 1.2999999523162842
+      },
+      {
+        "id": "from_back",
+        "position": {
+          "x": 0.6000000238418579,
+          "y": 0.0,
+          "z": 2.799999713897705
+        },
+        "yaw": 180.0,
+        "besideExit": "back",
+        "exitGap": 1.2999999523162842
+      }
+    ],
+    "exits": [
+      {
+        "id": "left",
+        "side": 0,
+        "label": "Training Grounds",
+        "position": {
+          "x": -14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_training",
+        "destinationSpawn": "from_right",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "right",
+        "side": 1,
+        "label": "Forest Trail",
+        "position": {
+          "x": 14.800000190734863,
+          "y": 0.0,
+          "z": -0.35000014305114746
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_coast_town",
+        "destinationSpawn": "from_left",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 0.0,
+        "climbs": 0,
+        "nearHalf": 0.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      },
+      {
+        "id": "back",
+        "side": 2,
+        "label": "Rosetta Square",
+        "position": {
+          "x": 0.6000000238418579,
+          "y": 0.0,
+          "z": 5.299999713897705
+        },
+        "range": 0.8999999761581421,
+        "destination": "MonoBehaviour:ROOM_rosetta_square",
+        "destinationSpawn": "from_front",
+        "seamless": 1,
+        "backdropShift": 0.0,
+        "farOwnFrom": 0.0,
+        "openWater": 0,
+        "pathLength": 7.470000267028809,
+        "climbs": 1,
+        "nearHalf": 40.0,
+        "fullWidth": 0,
+        "preload": 0,
+        "hillside": 0
+      }
+    ],
+    "_asset": "sharedassets0.assets#7588"
+  }
+]
