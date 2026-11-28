@@ -2,10 +2,12 @@
 import type { Build } from "../../lib/skills/build";
 import { rankOf, weaponAllows, type Character } from "../../lib/skills/character";
 import type { GameClass, Skill, SkillData } from "../../lib/skills/data";
+import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
 import { nextPointLines, skillLines } from "../../lib/skills/support";
 import { useApp } from "../../ui/context";
-import { AssetImage, Badge, Button, cx } from "../../ui/primitives";
+import { AssetImage, Badge, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
+import { RankSlider } from "./RankControls";
 
 type Props = { data: SkillData; character: Character; skills: Skill[]; onChange: (build: Build) => void };
 
@@ -13,14 +15,12 @@ export function TalentWindow({ data, character, skills, onChange }: Props) {
   const { build } = character;
   const setRanks = (ranks: Record<string, number>) => onChange({ ...build, ranks });
   const setRank = (skill: Skill, rank: number) => setRanks({ ...build.ranks, [skill.id]: Math.min(skill.maxRank, Math.max(0, rank)) });
-  const allTo = (pick: (s: Skill) => number) => setRanks(Object.fromEntries(skills.map((s) => [s.id, pick(s)])));
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <span>Click + / − to rank skills. Shift-click jumps to max or 0. Every number below updates with your ranks.</span>
-        <span className="ml-auto flex gap-1.5">
-          <Button onClick={() => setRanks({})}>Max all</Button>
-          <Button onClick={() => allTo(() => 0)}>Clear all</Button>
+        <span className="ml-auto">
+          <RankSlider label="Every skill at rank" value={sharedRank(build, skills)} max={highestRank(skills)} onChange={(n) => setRanks(ranksAt(skills, n))} />
         </span>
       </div>
       {character.lineage.map((gameClass) => (

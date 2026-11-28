@@ -20,10 +20,14 @@ export type Build = {
   rankPower: boolean;
   /** Side-view rooms: skills deal a % of the weapon's base damage. Off: the flat damage value. */
   belt: boolean;
+  /** Rank every class is compared at in the all-classes ranking; null means max rank. */
+  compareRank: number | null;
 };
 
 export const MAX_LEVEL = 60;
 export const MAX_TARGETS = 8;
+/** Upper bound for rank inputs; each skill still caps at its own maxRank. */
+export const MAX_RANK = 99;
 
 export const DEFAULT_BUILD: Build = {
   classKey: "",
@@ -36,6 +40,7 @@ export const DEFAULT_BUILD: Build = {
   buffs: [],
   rankPower: true,
   belt: true,
+  compareRank: null,
 };
 
 export function parseBuild(query: string): Build {
@@ -51,6 +56,7 @@ export function parseBuild(query: string): Build {
     buffs: (p.get("b") ?? "").split(",").filter(Boolean),
     rankPower: p.get("rp") !== "0",
     belt: p.get("m") !== "free",
+    compareRank: p.has("cr") ? intIn(p.get("cr"), 0, MAX_RANK, 0) : null,
   };
 }
 
@@ -68,6 +74,7 @@ export function serializeBuild(build: Build): string {
   if (build.buffs.length) p.set("b", build.buffs.join(","));
   if (!build.rankPower) p.set("rp", "0");
   if (!build.belt) p.set("m", "free");
+  if (build.compareRank !== null) p.set("cr", String(build.compareRank));
   return p.toString();
 }
 

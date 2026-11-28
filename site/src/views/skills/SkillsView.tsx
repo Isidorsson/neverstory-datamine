@@ -55,7 +55,7 @@ export function SkillsView({ query }: { query: string }) {
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
           <Caveat />
           {tab === "talents" && <TalentWindow data={data} character={character} skills={skills} onChange={update} />}
-          {tab === "damage" && <DamageRanking data={data} character={character} skills={skills} target={target} />}
+          {tab === "damage" && <DamageRanking data={data} character={character} skills={skills} target={target} onChange={update} />}
           {tab === "support" && <SupportList data={data} character={character} skills={skills} target={target} onChange={update} />}
         </div>
       </div>

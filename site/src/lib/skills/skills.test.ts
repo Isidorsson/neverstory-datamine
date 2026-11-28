@@ -6,6 +6,7 @@ import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
 import { attackRow, basicAttack, basicAttackRow, targetCap } from "./damage";
 import { loadSkillData, readConstants, type SkillData } from "./data";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
+import { highestRank, planPoints, ranksAt, sharedRank } from "./planner";
 import { nextPointLines, skillLines, supportRows } from "./support";
 
 describe("formulas", () => {
@@ -41,7 +42,7 @@ describe("formulas", () => {
 describe("build URL", () => {
   test("defaults serialize to nothing", () => expect(serializeBuild(DEFAULT_BUILD)).toBe(""));
   test("round-trips", () => {
-    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4, blink: 0 }, gear: "none", target: "EN_goblin", targets: 3, buffs: ["mana_shield"], rankPower: false, belt: false };
+    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4, blink: 0 }, gear: "none", target: "EN_goblin", targets: 3, buffs: ["mana_shield"], rankPower: false, belt: false, compareRank: 3 };
     expect(parseBuild(serializeBuild(build))).toEqual(build);
   });
   test("clamps junk", () => {
@@ -180,5 +181,31 @@ describe("support and tooltips", () => {
     expect(cry?.uptime).toBeCloseTo(0.5);
     expect(cry?.damageGain).toBeGreaterThan(0);
     expect(rows.find((r) => r.skill.id === "eye")?.kind).toBe("Passive");
+  });
+});
+
+describe("planner", () => {
+  test("ranksAt caps each skill at its own max, and 'all max' is the empty map", () => {
+    const data = fixture();
+    const few = data.skills.map((s) => (s.id === "eye" ? { ...s, maxRank: 5 } : s));
+    expect(ranksAt(few, 7)).toMatchObject({ slash: 7, eye: 5 });
+    expect(ranksAt(few, highestRank(few))).toEqual({});
+  });
+  test("sharedRank reads a uniform build and reports mixed ones as null", () => {
+    const data = fixture();
+    expect(sharedRank({ ...warrior, ranks: ranksAt(data.skills, 4) }, data.skills)).toBe(4);
+    expect(sharedRank(warrior, data.skills)).toBe(10);
+    expect(sharedRank({ ...warrior, ranks: { slash: 2 } }, data.skills)).toBeNull();
+  });
+  test("planPoints spends on damage only, best gain first, and reports leftovers", () => {
+    const data = fixture();
+    const plan = planPoints(data, warrior, 40, { defense: 0 });
+    expect(plan.steps[0]?.skill.id).toBe("slash");
+    expect(plan.steps.every((s) => s.gain > 0)).toBe(true);
+    expect(plan.ranks.cry).toBe(0);
+    expect(plan.ranks.cleave).toBe(0);
+    expect(plan.ranks.slash).toBe(10);
+    expect(plan.ranks.eye).toBe(10);
+    expect(plan.leftover).toBe(20);
   });
 });

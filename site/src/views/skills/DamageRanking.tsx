@@ -1,84 +1,116 @@
-// Ranks attack skills (and basic attacks) by the metric you pick, for your build or every class side by side.
+// Ranks attack skills (and basic attacks) for your build or every class side by side, at the ranks you choose.
 import { formatNumber } from "../../lib/format";
+import type { Build } from "../../lib/skills/build";
 import { playableClasses, resolveCharacter, skillsFor, weaponChoices, type Character } from "../../lib/skills/character";
-import { attackRows, basicAttackRow, type DamageRow, type Target } from "../../lib/skills/damage";
+import { attackRows, basicAttackRow, type Target } from "../../lib/skills/damage";
 import type { Skill, SkillData } from "../../lib/skills/data";
-import { useApp } from "../../ui/context";
+import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
 import { usePersistentState } from "../../ui/hooks";
-import { AssetImage, Badge, Button, cx } from "../../ui/primitives";
-import { imageUrl } from "../../ui/values";
+import { Button } from "../../ui/primitives";
 import { Toggle } from "./BuildPanel";
+import { PlanPoints, RankSlider } from "./RankControls";
+import { sortRows, type ColumnId, type Sort } from "../../lib/skills/sort";
+import { COLUMNS, RankTable, type RankedRow } from "./RankTable";
 
-const METRICS = [
+const METRICS: { id: ColumnId; label: string; hint: string }[] = [
   { id: "perCooldown", label: "Per second", hint: "Damage per second of cooldown: the most a skill adds when cast on cooldown" },
   { id: "perCast", label: "Per cast", hint: "Burst: all hits on all enemies in reach" },
   { id: "perHit", label: "Per hit", hint: "One hit on one enemy" },
   { id: "perMana", label: "Per mana", hint: "Damage of one cast for each point of mana" },
   { id: "nextPoint", label: "Next point", hint: "Extra damage per second from one more rank: where to put your next point" },
-] as const;
-type MetricId = (typeof METRICS)[number]["id"];
+];
 type Scope = "build" | "all";
 
-type RankedRow = DamageRow & { who: string };
-
-const isMetric = (v: unknown): v is MetricId => METRICS.some((m) => m.id === v);
+const DEFAULT_SORT: Sort = { column: "perCooldown", dir: "desc" };
+const isSort = (v: unknown): v is Sort =>
+  typeof v === "object" && v !== null && "column" in v && "dir" in v &&
+  COLUMNS.some((c) => c.id === v.column) && (v.dir === "asc" || v.dir === "desc");
 const isScope = (v: unknown): v is Scope => v === "build" || v === "all";
 const isBool = (v: unknown): v is boolean => typeof v === "boolean";
 
-type Props = { data: SkillData; character: Character; skills: Skill[]; target: Target };
+type Props = { data: SkillData; character: Character; skills: Skill[]; target: Target; onChange: (build: Build) => void };
 
-export function DamageRanking({ data, character, skills, target }: Props) {
-  const [metric, setMetric] = usePersistentState<MetricId>("skills.metric", "perCooldown", isMetric);
+export function DamageRanking({ data, character, skills, target, onChange }: Props) {
+  const [sort, setSort] = usePersistentState<Sort>("skills.sort", DEFAULT_SORT, isSort);
   const [scope, setScope] = usePersistentState<Scope>("skills.scope", "build", isScope);
   const [showUnusable, setShowUnusable] = usePersistentState("skills.unusable", false, isBool);
-  const rows = scope === "build" ? buildRows(data, character, skills, target) : everyClassRows(data, character, target);
-  const visible = rows.filter((r) => showUnusable || r.usable || (metric === "nextPoint" && r.learnable));
-  const value = (row: DamageRow) => metricValue(row, metric);
-  const sorted = [...visible].sort((a, b) => (value(b) ?? -Infinity) - (value(a) ?? -Infinity));
-  const best = Math.max(0, ...sorted.map((r) => value(r) ?? 0));
-  const hint = METRICS.find((m) => m.id === metric)?.hint;
+  const [showBasic, setShowBasic] = usePersistentState("skills.basic", true, isBool);
+  const build = character.build;
+  const mine = scope === "build";
+  const rows = mine ? buildRows(data, character, skills, target) : everyClassRows(data, character, target);
+  const visible = rows.filter((r) => (showBasic || r.skill) && (showUnusable || r.usable || (mine && r.learnable)));
+  const sorted = sortRows(visible, sort);
+  const hint = METRICS.find((m) => m.id === sort.column)?.hint ?? `Sorted by ${COLUMNS.find((c) => c.id === sort.column)?.label.toLowerCase()}`;
+
+  const setRank = (skill: Skill, rank: number) =>
+    onChange({ ...build, ranks: { ...build.ranks, [skill.id]: Math.min(skill.maxRank, Math.max(0, rank)) } });
+  const compareMax = highestRank(data.skills);
 
   return (
     <div className="space-y-4">
-      {scope === "build" && <Summary rows={rows} />}
+      {mine && <Summary rows={rows} />}
+      <div className="flex flex-wrap items-center gap-2">
+        {mine ? (
+          <RankSlider
+            label="Every skill at rank"
+            value={sharedRank(build, skills)}
+            max={highestRank(skills)}
+            onChange={(n) => onChange({ ...build, ranks: ranksAt(skills, n) })}
+            hint="Sets all of your skills to one rank. Use the − / + in the table to change one skill."
+          />
+        ) : (
+          <RankSlider
+            label="Compare every class at rank"
+            value={build.compareRank ?? compareMax}
+            min={1}
+            max={compareMax}
+            onChange={(n) => onChange({ ...build, compareRank: n >= compareMax ? null : n })}
+            hint="Each skill is capped at its own max rank"
+          />
+        )}
+        {mine && <PlanPoints data={data} build={build} target={target} onApply={(ranks) => onChange({ ...build, ranks })} />}
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex gap-1" role="group" aria-label="Rank by">
-          {METRICS.map((m) => <Button key={m.id} active={metric === m.id} title={m.hint} onClick={() => setMetric(m.id)}>{m.label}</Button>)}
+          {METRICS.map((m) => (
+            <Button key={m.id} active={sort.column === m.id} title={m.hint} onClick={() => setSort({ column: m.id, dir: "desc" })}>{m.label}</Button>
+          ))}
         </div>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex flex-wrap items-center gap-3">
+          <Toggle checked={showBasic} onChange={setShowBasic} label="Show basic attacks" />
           <Toggle checked={showUnusable} onChange={setShowUnusable} label="Show skills you can't use yet" />
           <div className="flex gap-1" role="group" aria-label="Compare">
-            <Button active={scope === "build"} onClick={() => setScope("build")}>My build</Button>
-            <Button active={scope === "all"} onClick={() => setScope("all")} title="Every class and weapon at your level, gear and target, all skills at max rank">All classes</Button>
+            <Button active={mine} onClick={() => setScope("build")}>My build</Button>
+            <Button active={!mine} onClick={() => setScope("all")} title="Every class and weapon at your level, gear and target">All classes</Button>
           </div>
         </div>
       </div>
-      <p className="text-xs text-muted">{hint}{scope === "all" ? ". All classes use max ranks with your level, gear mode and target." : "."}</p>
-      <RankTable rows={sorted} value={value} best={best} metric={metric} />
+      <p className="text-xs text-muted">
+        {hint}. Click a column header to sort by it, and the arrow by a row's number to see it at every rank.
+        {!mine && ` Every class uses ${build.compareRank === null ? "max ranks" : `rank ${build.compareRank}`} with your level, gear mode and target.`}
+      </p>
+      <RankTable rows={sorted} sort={sort} onSort={setSort} onRank={mine ? setRank : undefined} data={data} target={target} />
     </div>
   );
 }
 
 function buildRows(data: SkillData, character: Character, skills: Skill[], target: Target): RankedRow[] {
   const who = character.gameClass.name;
-  return [basicAttackRow(character, data.constants, target), ...attackRows(character, skills, data.constants, target)].map((r) => ({ ...r, who }));
+  return [basicAttackRow(character, data.constants, target), ...attackRows(character, skills, data.constants, target)].map((r) => ({ ...r, who, character }));
 }
 
 function everyClassRows(data: SkillData, character: Character, target: Target): RankedRow[] {
+  const { build } = character;
+  const ranks = build.compareRank === null ? {} : ranksAt(data.skills, build.compareRank);
   return playableClasses(data).flatMap((gameClass) =>
     weaponChoices(gameClass).flatMap((weapon) => {
-      const other = resolveCharacter(data, { ...character.build, classKey: gameClass.entity.key, weapon, ranks: {}, buffs: [] });
+      const other = resolveCharacter(data, { ...build, classKey: gameClass.entity.key, weapon, ranks, buffs: [] });
       if (!other) return [];
       const who = weaponChoices(gameClass).length > 1 ? `${gameClass.name} · ${data.weaponName(weapon)}` : gameClass.name;
       const rows = [basicAttackRow(other, data.constants, target), ...attackRows(other, skillsFor(data, other.lineage), data.constants, target)];
-      return rows.filter((r) => r.usable || r.note !== "Needs another weapon").map((r) => ({ ...r, key: `${who}:${r.key}`, who }));
+      return rows.filter((r) => r.usable || r.note !== "Needs another weapon").map((r) => ({ ...r, key: `${who}:${r.key}`, who, character: other }));
     }),
   );
-}
-
-function metricValue(row: DamageRow, metric: MetricId): number | null {
-  if (metric === "nextPoint") return row.nextPoint?.perCooldown ?? null;
-  return row[metric];
 }
 
 function Summary({ rows }: { rows: RankedRow[] }) {
@@ -104,94 +136,6 @@ function Summary({ rows }: { rows: RankedRow[] }) {
       ))}
     </div>
   );
-}
-
-type Column = { label: string; width: string; metric?: MetricId; cell: (row: DamageRow) => string };
-
-/** Numeric columns, in order. Header and cells come from the same entry, so they always line up. */
-const COLUMNS: Column[] = [
-  { label: "Rank", width: "4.5rem", cell: (r) => (r.skill ? `${r.rank}/${r.maxRank}` : DASH) },
-  { label: "Per hit", width: "5.5rem", metric: "perHit", cell: (r) => fixed(r.perHit) },
-  { label: "Hits × foes", width: "6.5rem", cell: (r) => `${r.hits} × ${r.targetsHit}` },
-  { label: "Per cast", width: "5.5rem", metric: "perCast", cell: (r) => fixed(r.perCast) },
-  { label: "Cooldown", width: "6rem", cell: (r) => (r.cooldown > 0 ? `${fixed(r.cooldown)} s` : DASH) },
-  { label: "Per second", width: "6rem", metric: "perCooldown", cell: (r) => (r.perCooldown === null ? DASH : fixed(r.perCooldown)) },
-  { label: "Mana", width: "4.5rem", cell: (r) => (r.manaCost ? String(r.manaCost) : DASH) },
-  { label: "Per mana", width: "5.5rem", metric: "perMana", cell: (r) => (r.perMana === null ? DASH : fixed(r.perMana)) },
-  { label: "Next point", width: "6rem", metric: "nextPoint", cell: (r) => (r.nextPoint?.perCooldown ? `+${fixed(r.nextPoint.perCooldown)}` : DASH) },
-];
-const DASH = "—";
-
-function RankTable({ rows, value, best, metric }: { rows: RankedRow[]; value: (r: DamageRow) => number | null; best: number; metric: MetricId }) {
-  const { snapshot, href } = useApp();
-  return (
-    <div className="overflow-x-auto rounded-lg border border-line">
-      <table className="w-full min-w-[78rem] table-fixed text-sm">
-        <colgroup>
-          <col style={{ width: "2.75rem" }} />
-          <col />
-          <col style={{ width: "8rem" }} />
-          {COLUMNS.map((c) => <col key={c.label} style={{ width: c.width }} />)}
-        </colgroup>
-        <thead className="bg-panel/80 text-[11px] tracking-wide text-muted uppercase">
-          <tr>
-            <th className="px-3 py-2 text-right font-medium">#</th>
-            <th className="px-3 py-2 text-left font-medium">Attack</th>
-            <th className="px-3 py-2 text-left font-medium" aria-label="Relative to the best">Compared</th>
-            {COLUMNS.map((c) => (
-              <th key={c.label} className={cx("px-3 py-2 text-right font-medium whitespace-nowrap", c.metric === metric && "text-accent")}>{c.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, index) => {
-            const v = value(row);
-            const icon = row.skill?.entity.icon ? imageUrl(snapshot.assets.url, row.skill.entity.icon) : null;
-            return (
-              <tr key={row.key} className={cx("border-t border-line/60 hover:bg-raised/30", !row.usable && "opacity-50")}>
-                <td className="px-3 py-2 text-right font-mono text-xs text-muted tabular-nums">{index + 1}</td>
-                <td className="px-3 py-2">
-                  <div className="flex items-center gap-2.5">
-                    <AssetImage src={icon} alt="" size={26} />
-                    <div className="min-w-0">
-                      {row.skill ? (
-                        <a href={href({ view: "type", type: "SkillDefinition", key: row.skill.entity.key })} className="block truncate font-medium text-zinc-100 hover:underline">{row.name}</a>
-                      ) : (
-                        <span className="block truncate font-medium text-zinc-300">{row.name}</span>
-                      )}
-                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
-                        <span>{row.who}</span>
-                        <Badge tone={row.damageType === "Magic" ? "info" : "default"}>{row.damageType}</Badge>
-                        {row.note && <span className={row.usable ? "" : "text-rose-300"}>{row.note}</span>}
-                      </div>
-                    </div>
-                  </div>
-                </td>
-                <td className="px-3 py-2">
-                  <div className="h-2 overflow-hidden rounded-full bg-raised" title={v === null ? undefined : fixed(v)}>
-                    <div className={cx("h-full rounded-full", row.skill ? "bg-accent" : "bg-sky-400/70")} style={{ width: `${best > 0 && v ? (v / best) * 100 : 0}%` }} />
-                  </div>
-                </td>
-                {COLUMNS.map((c) => (
-                  <td
-                    key={c.label}
-                    className={cx("px-3 py-2 text-right font-mono text-xs whitespace-nowrap tabular-nums", c.metric === metric ? "font-semibold text-accent" : "text-zinc-300")}
-                  >
-                    {c.cell(row)}
-                  </td>
-                ))}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-/** One decimal everywhere, so decimal points line up down each column. */
-function fixed(value: number): string {
-  return value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 const round = (value: number) => Math.round(value * 10) / 10;
