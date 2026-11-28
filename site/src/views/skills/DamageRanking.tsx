@@ -106,17 +106,41 @@ function Summary({ rows }: { rows: RankedRow[] }) {
   );
 }
 
+type Column = { label: string; width: string; metric?: MetricId; cell: (row: DamageRow) => string };
+
+/** Numeric columns, in order. Header and cells come from the same entry, so they always line up. */
+const COLUMNS: Column[] = [
+  { label: "Rank", width: "4.5rem", cell: (r) => (r.skill ? `${r.rank}/${r.maxRank}` : DASH) },
+  { label: "Per hit", width: "5.5rem", metric: "perHit", cell: (r) => fixed(r.perHit) },
+  { label: "Hits × foes", width: "6.5rem", cell: (r) => `${r.hits} × ${r.targetsHit}` },
+  { label: "Per cast", width: "5.5rem", metric: "perCast", cell: (r) => fixed(r.perCast) },
+  { label: "Cooldown", width: "6rem", cell: (r) => (r.cooldown > 0 ? `${fixed(r.cooldown)} s` : DASH) },
+  { label: "Per second", width: "6rem", metric: "perCooldown", cell: (r) => (r.perCooldown === null ? DASH : fixed(r.perCooldown)) },
+  { label: "Mana", width: "4.5rem", cell: (r) => (r.manaCost ? String(r.manaCost) : DASH) },
+  { label: "Per mana", width: "5.5rem", metric: "perMana", cell: (r) => (r.perMana === null ? DASH : fixed(r.perMana)) },
+  { label: "Next point", width: "6rem", metric: "nextPoint", cell: (r) => (r.nextPoint?.perCooldown ? `+${fixed(r.nextPoint.perCooldown)}` : DASH) },
+];
+const DASH = "—";
+
 function RankTable({ rows, value, best, metric }: { rows: RankedRow[]; value: (r: DamageRow) => number | null; best: number; metric: MetricId }) {
   const { snapshot, href } = useApp();
   return (
     <div className="overflow-x-auto rounded-lg border border-line">
-      <table className="w-full text-sm">
-        <thead className="bg-panel/80 text-left text-[11px] tracking-wide text-muted uppercase">
+      <table className="w-full min-w-[78rem] table-fixed text-sm">
+        <colgroup>
+          <col style={{ width: "2.75rem" }} />
+          <col />
+          <col style={{ width: "8rem" }} />
+          {COLUMNS.map((c) => <col key={c.label} style={{ width: c.width }} />)}
+        </colgroup>
+        <thead className="bg-panel/80 text-[11px] tracking-wide text-muted uppercase">
           <tr>
-            <th className="w-8 px-2 py-2 text-right">#</th>
-            <th className="px-2 py-2">Attack</th>
-            <th className="w-[22%] px-2 py-2">{METRICS.find((m) => m.id === metric)?.label}</th>
-            {NUMERIC_COLUMNS.map((label) => <th key={label} className="px-2 py-2 text-right whitespace-nowrap">{label}</th>)}
+            <th className="px-3 py-2 text-right font-medium">#</th>
+            <th className="px-3 py-2 text-left font-medium">Attack</th>
+            <th className="px-3 py-2 text-left font-medium" aria-label="Relative to the best">Compared</th>
+            {COLUMNS.map((c) => (
+              <th key={c.label} className={cx("px-3 py-2 text-right font-medium whitespace-nowrap", c.metric === metric && "text-accent")}>{c.label}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
@@ -124,18 +148,18 @@ function RankTable({ rows, value, best, metric }: { rows: RankedRow[]; value: (r
             const v = value(row);
             const icon = row.skill?.entity.icon ? imageUrl(snapshot.assets.url, row.skill.entity.icon) : null;
             return (
-              <tr key={row.key} className={cx("border-t border-line/60", !row.usable && "opacity-50")}>
-                <td className="px-2 py-1.5 text-right font-mono text-xs text-muted">{index + 1}</td>
-                <td className="px-2 py-1.5">
-                  <div className="flex items-center gap-2">
-                    <AssetImage src={icon} alt="" size={24} />
+              <tr key={row.key} className={cx("border-t border-line/60 hover:bg-raised/30", !row.usable && "opacity-50")}>
+                <td className="px-3 py-2 text-right font-mono text-xs text-muted tabular-nums">{index + 1}</td>
+                <td className="px-3 py-2">
+                  <div className="flex items-center gap-2.5">
+                    <AssetImage src={icon} alt="" size={26} />
                     <div className="min-w-0">
                       {row.skill ? (
-                        <a href={href({ view: "type", type: "SkillDefinition", key: row.skill.entity.key })} className="font-medium text-zinc-100 hover:underline">{row.name}</a>
+                        <a href={href({ view: "type", type: "SkillDefinition", key: row.skill.entity.key })} className="block truncate font-medium text-zinc-100 hover:underline">{row.name}</a>
                       ) : (
-                        <span className="font-medium text-zinc-300">{row.name}</span>
+                        <span className="block truncate font-medium text-zinc-300">{row.name}</span>
                       )}
-                      <div className="flex flex-wrap gap-1 text-[11px] text-muted">
+                      <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
                         <span>{row.who}</span>
                         <Badge tone={row.damageType === "Magic" ? "info" : "default"}>{row.damageType}</Badge>
                         {row.note && <span className={row.usable ? "" : "text-rose-300"}>{row.note}</span>}
@@ -143,23 +167,19 @@ function RankTable({ rows, value, best, metric }: { rows: RankedRow[]; value: (r
                     </div>
                   </div>
                 </td>
-                <td className="px-2 py-1.5">
-                  <div className="flex items-center gap-2">
-                    <div className="h-2 flex-1 overflow-hidden rounded-full bg-raised">
-                      <div className={cx("h-full rounded-full", row.skill ? "bg-accent" : "bg-sky-400/70")} style={{ width: `${best > 0 && v ? (v / best) * 100 : 0}%` }} />
-                    </div>
-                    <span className="w-14 text-right font-mono text-xs text-zinc-100">{v === null ? "—" : formatNumber(round(v))}</span>
+                <td className="px-3 py-2">
+                  <div className="h-2 overflow-hidden rounded-full bg-raised" title={v === null ? undefined : fixed(v)}>
+                    <div className={cx("h-full rounded-full", row.skill ? "bg-accent" : "bg-sky-400/70")} style={{ width: `${best > 0 && v ? (v / best) * 100 : 0}%` }} />
                   </div>
                 </td>
-                <Num>{row.skill ? `${row.rank}/${row.maxRank}` : "—"}</Num>
-                <Num>{formatNumber(round(row.perHit))}</Num>
-                <Num>{`${row.hits} × ${row.targetsHit}`}</Num>
-                <Num>{formatNumber(round(row.perCast))}</Num>
-                <Num>{row.cooldown > 0 ? `${formatNumber(round(row.cooldown))} s` : "—"}</Num>
-                <Num>{row.perCooldown === null ? "—" : formatNumber(round(row.perCooldown))}</Num>
-                <Num>{row.manaCost || "—"}</Num>
-                <Num>{row.perMana === null ? "—" : formatNumber(round(row.perMana))}</Num>
-                <Num>{row.nextPoint?.perCooldown ? `+${formatNumber(round(row.nextPoint.perCooldown))}/s` : "—"}</Num>
+                {COLUMNS.map((c) => (
+                  <td
+                    key={c.label}
+                    className={cx("px-3 py-2 text-right font-mono text-xs whitespace-nowrap tabular-nums", c.metric === metric ? "font-semibold text-accent" : "text-zinc-300")}
+                  >
+                    {c.cell(row)}
+                  </td>
+                ))}
               </tr>
             );
           })}
@@ -169,10 +189,9 @@ function RankTable({ rows, value, best, metric }: { rows: RankedRow[]; value: (r
   );
 }
 
-const NUMERIC_COLUMNS = ["Rank", "Per hit", "Hits × foes", "Per cast", "Cooldown", "Per second", "Mana", "Per mana", "Next point"];
-
-function Num({ children }: { children: React.ReactNode }) {
-  return <td className="px-2 py-1.5 text-right font-mono text-xs whitespace-nowrap text-zinc-300">{children}</td>;
+/** One decimal everywhere, so decimal points line up down each column. */
+function fixed(value: number): string {
+  return value.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
 const round = (value: number) => Math.round(value * 10) / 10;
