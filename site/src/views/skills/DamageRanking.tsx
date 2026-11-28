@@ -8,6 +8,7 @@ import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
 import { usePersistentState } from "../../ui/hooks";
 import { Button } from "../../ui/primitives";
 import { Toggle } from "./BuildPanel";
+import { chartMetric, DamageByRankChart, TopAttacksChart } from "./DamageCharts";
 import { seriesColor, ShareBar, type Part } from "./charts";
 import { PlanPoints, RankSlider } from "./RankControls";
 import { sortRows, type ColumnId, type Sort } from "../../lib/skills/sort";
@@ -91,6 +92,11 @@ export function DamageRanking({ data, character, skills, target, onChange }: Pro
         {hint}. Click a column header to sort by it, and the arrow by a row's number to see it at every rank.
         {!mine && ` Every class uses ${build.compareRank === null ? "max ranks" : `rank ${build.compareRank}`} with your level, gear mode and target.`}
       </p>
+      {mine ? (
+        <DamageByRankChart data={data} rows={rows} metric={chartMetric(sort.column)} target={target} />
+      ) : (
+        <TopAttacksChart data={data} rows={visible} metric={chartMetric(sort.column)} />
+      )}
       <RankTable rows={sorted} sort={sort} onSort={setSort} onRank={mine ? setRank : undefined} data={data} target={target} />
     </div>
   );

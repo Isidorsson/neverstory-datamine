@@ -197,3 +197,10 @@ export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
 function diff(a: number | null, b: number | null): number | null {
   return a === null || b === null ? null : a - b;
 }
+
+export type CurveMetric = "perCooldown" | "perCast" | "perHit" | "perMana";
+
+/** One attack's metric at every rank from 0 (unlearned, 0) to max, the rest of the build held as it is. */
+export function damageByRank(character: Character, skill: Skill, constants: CombatConstants, target: Target, metric: CurveMetric): number[] {
+  return Array.from({ length: skill.maxRank + 1 }, (_, rank) => (rank === 0 ? 0 : (attackRow(character, skill, constants, target, rank)[metric] ?? 0)));
+}

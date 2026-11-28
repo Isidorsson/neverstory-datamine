@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, parseBuild, serializeBuild, type Build } from "./build";
 import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
-import { attackRow, basicAttack, basicAttackRow, targetCap } from "./damage";
+import { attackRow, basicAttack, basicAttackRow, damageByRank, targetCap } from "./damage";
 import { readConstants } from "./data";
 import { fixture } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
@@ -101,6 +101,17 @@ describe("damage", () => {
     expect(row.nextPoint?.perCast).toBeGreaterThan(0);
     expect(row.usable).toBe(true);
     expect(targetCap(slash)).toBe(3);
+  });
+  test("damage by rank starts at 0 and matches attackRow at each rank", () => {
+    const data = fixture();
+    const slash = data.skills.find((s) => s.id === "slash");
+    const character = resolveCharacter(data, warrior);
+    if (!slash || !character) throw new Error("fixture");
+    const curve = damageByRank(character, slash, data.constants, { defense: 0 }, "perCast");
+    expect(curve).toHaveLength(11);
+    expect(curve[0]).toBe(0);
+    expect(curve[4]).toBeCloseTo(attackRow(character, slash, data.constants, { defense: 0 }, 4).perCast);
+    expect(curve[10]).toBeGreaterThan(curve[1] ?? 0);
   });
   test("an unlearned skill's next point is its whole rank-1 value", () => {
     const data = fixture();
