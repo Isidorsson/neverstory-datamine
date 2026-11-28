@@ -50,6 +50,7 @@ function Caveat() {
         <li>Online, the server computes final damage and may differ. The tooltip's +8% per rank is applied by default; turn it off in the build panel if you think the server ignores it.</li>
         <li>"Per second" means per second of cooldown: the most a skill adds if cast every time it is ready. Animation length is not in the data, so casting time is not counted.</li>
         <li>Base attack and spell power are 6 + 2 per level, plus gear. Class stat bonuses from the server are not included.</li>
+        <li>Skill points come from the server, so the client has no rule for them. The planner assumes one point per level from level 2: levels 2 to 9 go to Adventurer skills, later levels to your job's skills, and each pool is spent only on its own skills.</li>
         <li>The build order counts each buff for the share of time it can be kept up (duration ÷ cooldown). Survival assumes physical hits from an enemy at the target's level (your level with no target). Dodge is not counted: the client never applies it.</li>
         <li>Recovery assumes you rest by your own campfire when you have Campfire. The client scales out-of-combat health regen by max mana, and the planner copies that as written.</li>
       </ul>

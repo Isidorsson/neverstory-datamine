@@ -1,10 +1,11 @@
-// The planner's main view: pick a goal and a number of points, get the order to spend them in.
+// The planner's main view: pick a goal, get the order to spend the level's skill points in.
 import { useMemo, useState } from "react";
 import type { Build } from "../../lib/skills/build";
 import type { Character } from "../../lib/skills/character";
 import type { Target } from "../../lib/skills/damage";
 import type { Skill, SkillData } from "../../lib/skills/data";
 import { buildOrder, skippedSkills, type BuildOrder, type OrderStart, type SkipReason } from "../../lib/skills/order";
+import { skillTier } from "../../lib/skills/points";
 import { goalInfo, isGoal, type Goal } from "../../lib/skills/value";
 import { usePersistentState } from "../../ui/hooks";
 import { cx } from "../../ui/primitives";
@@ -12,13 +13,10 @@ import { GoalPicker } from "./goals";
 import { OrderGrid } from "./OrderGrid";
 import { PointDetail } from "./PointDetail";
 
-const MAX_POINTS = 120;
-const DEFAULT_POINTS = 30;
 const STARTS: { id: OrderStart; label: string; hint: string }[] = [
   { id: "scratch", label: "From scratch", hint: "Plan every point, starting with nothing learned" },
   { id: "current", label: "From my ranks", hint: "Continue from the ranks in the build panel" },
 ];
-const isPoints = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= MAX_POINTS;
 const isStart = (v: unknown): v is OrderStart => STARTS.some((s) => s.id === v);
 
 type Props = { data: SkillData; character: Character; skills: Skill[]; target: Target; onChange: (build: Build) => void };
@@ -26,11 +24,10 @@ type Props = { data: SkillData; character: Character; skills: Skill[]; target: T
 export function BuildOrderView({ data, character, skills, target, onChange }: Props) {
   const { build } = character;
   const [goal, setGoal] = usePersistentState<Goal>("skills.goal", "damage", isGoal);
-  const [points, setPoints] = usePersistentState("skills.points", DEFAULT_POINTS, isPoints);
   const [start, setStart] = usePersistentState<OrderStart>("skills.start", "scratch", isStart);
   const [picked, setPicked] = useState<number | null>(null);
   // Planning runs the damage model hundreds of times; picking a column must not redo it.
-  const order = useMemo(() => buildOrder(data, build, target, goal, points, start), [data, build, target, goal, points, start]);
+  const order = useMemo(() => buildOrder(data, build, target, goal, start), [data, build, target, goal, start]);
   const n = order.steps.length;
   const point = picked !== null && picked <= n ? picked : n;
   const choose = <T,>(set: (value: T) => void) => (value: T) => {
@@ -42,19 +39,6 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg border border-line bg-panel/50 px-4 py-3 text-sm">
         <GoalPicker goal={goal} onPick={choose(setGoal)} />
-        <label className="flex items-center gap-2 text-muted">
-          Plan
-          <input
-            type="number"
-            min={1}
-            max={MAX_POINTS}
-            value={points}
-            onChange={(e) => choose(setPoints)(Math.max(1, Math.min(MAX_POINTS, Math.round(Number(e.target.value)) || 1)))}
-            className="h-7 w-16 rounded-md border border-line bg-surface px-2 text-right font-mono text-zinc-100"
-            aria-label="Points to plan"
-          />
-          points
-        </label>
         <div className="flex gap-1" role="group" aria-label="Start from">
           {STARTS.map((s) => (
             <button key={s.id} type="button" title={s.hint} onClick={() => choose(setStart)(s.id)} className={cx("rounded-md border px-2 py-1", start === s.id ? "border-accent/60 bg-accent/15 text-accent" : "border-line bg-surface hover:bg-raised")}>
@@ -63,11 +47,14 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
           ))}
         </div>
         <CopyOrder order={order} />
+        <Budget order={order} level={build.level} start={start} />
       </div>
 
       {n === 0 ? (
         <p className="rounded-lg border border-line px-4 py-6 text-center text-sm text-muted">
-          No point helps {goalInfo(goal).label.toLowerCase()} {start === "current" ? "from your current ranks" : "for this build"}.
+          {order.budget.every((b) => b.points === 0)
+            ? `No skill points ${start === "current" ? "left" : "yet"} at level ${build.level}.`
+            : `No point helps ${goalInfo(goal).label.toLowerCase()} ${start === "current" ? "from your current ranks" : "for this build"}.`}
         </p>
       ) : (
         <>
@@ -78,6 +65,22 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
       <Skipped data={data} character={character} order={order} goal={goal} />
     </div>
   );
+}
+
+/** "Level 15 gives 8 Adventurer and 6 Warrior points": what the order spends, one point per level from level 2. */
+function Budget({ order, level, start }: { order: BuildOrder; level: number; start: OrderStart }) {
+  const parts = order.budget.map((b) => `${b.points} ${b.tier.name}`);
+  const list = parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : (parts[0] ?? "no");
+  return (
+    <p className="w-full text-xs text-muted" title="One skill point per level from level 2. Levels 2 to 9 go to Adventurer skills, later levels to your job's skills; each pool is spent only on its own skills.">
+      {start === "scratch" ? `Level ${level} gives ${list} points.` : `${list} points left at level ${level}.`}
+    </p>
+  );
+}
+
+function tierName(character: Character, skill: Skill): string {
+  const key = skillTier(character, skill);
+  return character.lineage.find((t) => t.entity.key === key)?.name ?? "skill";
 }
 
 function CopyOrder({ order }: { order: BuildOrder }) {
@@ -100,16 +103,21 @@ function CopyOrder({ order }: { order: BuildOrder }) {
 
 function Skipped({ data, character, order, goal }: { data: SkillData; character: Character; order: BuildOrder; goal: Goal }) {
   const skipped = skippedSkills(data, character, order);
-  if (!skipped.length && !order.leftover) return null;
+  const leftovers = order.budget.flatMap((b) => {
+    const left = order.left[b.tier.entity.key] ?? 0;
+    return left > 0 ? [`${left} ${b.tier.name} point${left === 1 ? "" : "s"}`] : [];
+  });
+  if (!skipped.length && !leftovers.length) return null;
   const why: Record<SkipReason, (s: Skill) => string> = {
     level: (s) => `unlocks at level ${s.requiredLevel}`,
     weapon: (s) => `needs ${s.weapons.map((w) => data.weaponName(w)).join(" or ")}`,
+    points: (s) => `no ${tierName(character, s)} points left`,
     "no-gain": () => `doesn't help ${goalInfo(goal).label.toLowerCase()}`,
   };
   return (
     <p className="text-xs text-muted">
       {skipped.length > 0 && `Not in this order: ${skipped.map((s) => `${s.skill.name} (${why[s.reason](s.skill)})`).join(", ")}.`}
-      {order.leftover > 0 && ` After point ${order.steps.length} nothing else helps, so the last ${order.leftover} points are left over.`}
+      {leftovers.length > 0 && ` Left over: ${leftovers.join(" and ")}, since no skill of that tier helps ${goalInfo(goal).label.toLowerCase()} any further.`}
     </p>
   );
 }

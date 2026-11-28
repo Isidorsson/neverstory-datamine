@@ -1,9 +1,10 @@
-// Build order: the planner's point-by-point plan for one goal, with every goal's value tracked along the way.
+// Build order: the planner's point-by-point plan for one goal, spending the points the level gives, with every goal's value tracked along the way.
 import type { Build } from "./build";
 import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
 import type { Target } from "./damage";
-import type { Skill, SkillData } from "./data";
+import type { GameClass, Skill, SkillData } from "./data";
 import { nextPoints, planPoints, type PlanStep } from "./planner";
+import { earnedPoints, pointsLeft, skillTier, spentPoints, type Budget } from "./points";
 import { goalScores, upgrades, type Goal } from "./value";
 
 /** "scratch": nothing learned yet. "current": continue from the build's ranks. */
@@ -12,19 +13,25 @@ export type Ranks = Record<string, number>;
 
 export type BuildOrder = {
   steps: PlanStep[];
-  /** Points that help nothing for the goal, so the order stops early. */
+  /** The points this order spends, per tier: all the level gives from scratch, what is left from current ranks. */
+  budget: { tier: GameClass; points: number }[];
+  /** Points no skill of their tier could use for the goal, so the order stops early. */
+  left: Budget;
   leftover: number;
   startRanks: Ranks;
   /** Every goal's value before the first point (index 0) and after each point. */
   totals: Record<Goal, number>[];
 };
 
-export function buildOrder(data: SkillData, build: Build, target: Target, goal: Goal, points: number, start: OrderStart): BuildOrder {
-  const plan = start === "scratch" ? planPoints(data, build, points, target, goal) : nextPoints(data, build, points, target, goal);
+export function buildOrder(data: SkillData, build: Build, target: Target, goal: Goal, start: OrderStart): BuildOrder {
   const character = resolveCharacter(data, build);
   const own = character ? skillsFor(data, character.lineage) : [];
   const startRanks = Object.fromEntries(own.map((s) => [s.id, start === "scratch" ? 0 : rankOf(build, s)]));
-  const order = { steps: plan.steps, leftover: plan.leftover, startRanks, totals: [] };
+  const earned = character ? earnedPoints(character) : {};
+  const budget = character && start === "current" ? pointsLeft(earned, spentPoints(character, own, startRanks)) : earned;
+  const plan = start === "scratch" ? planPoints(data, build, budget, target, goal) : nextPoints(data, build, budget, target, goal);
+  const tiers = (character?.lineage ?? []).map((tier) => ({ tier, points: budget[tier.entity.key] ?? 0 }));
+  const order = { steps: plan.steps, budget: tiers, left: plan.left, leftover: plan.leftover, startRanks, totals: [] };
   const totals = Array.from({ length: plan.steps.length + 1 }, (_, k) => goalScores(data, { ...build, ranks: ranksAfter(order, k) }, target));
   return { ...order, totals };
 }
@@ -36,19 +43,32 @@ export function ranksAfter(order: Pick<BuildOrder, "steps" | "startRanks">, k: n
   return ranks;
 }
 
+/** Each tier's points still unspent after the first k points of the order. */
+function pointsAt(character: Character, order: BuildOrder, k: number): Budget {
+  const left: Budget = Object.fromEntries(order.budget.map((b) => [b.tier.entity.key, b.points]));
+  for (const step of order.steps.slice(0, k)) {
+    const tier = skillTier(character, step.skill);
+    left[tier] = (left[tier] ?? 0) - 1;
+  }
+  return left;
+}
+
 export type RunnerUp = { skill: Skill; gain: number };
 
 /** What else would have helped at point k (1-based), best first: the close calls behind the pick. */
 export function runnersUp(data: SkillData, build: Build, target: Target, goal: Goal, order: BuildOrder, k: number, limit = 3): RunnerUp[] {
+  const character = resolveCharacter(data, build);
+  if (!character) return [];
   const picked = order.steps[k - 1]?.skill.id;
+  const left = pointsAt(character, order, k - 1);
   return upgrades(data, { ...build, ranks: ranksAfter(order, k - 1) }, target, goal)
-    .filter((u) => u.learnable && u.skill.id !== picked && (u.next ?? 0) > 0)
+    .filter((u) => u.learnable && u.skill.id !== picked && (u.next ?? 0) > 0 && (left[skillTier(character, u.skill)] ?? 0) > 0)
     .map((u) => ({ skill: u.skill, gain: u.next ?? 0 }))
     .sort((a, b) => b.gain - a.gain)
     .slice(0, limit);
 }
 
-export type SkipReason = "level" | "weapon" | "no-gain";
+export type SkipReason = "level" | "weapon" | "points" | "no-gain";
 
 /** Skills the order never puts a point in, and why. */
 export function skippedSkills(data: SkillData, character: Character, order: BuildOrder): { skill: Skill; reason: SkipReason }[] {
@@ -57,6 +77,12 @@ export function skippedSkills(data: SkillData, character: Character, order: Buil
     .filter((s) => !used.has(s.id))
     .map((skill) => ({
       skill,
-      reason: character.build.level < skill.requiredLevel ? "level" : !weaponAllows(skill, character.weapon) ? "weapon" : "no-gain",
+      reason: skipReason(character, skill, order),
     }));
+}
+
+function skipReason(character: Character, skill: Skill, order: BuildOrder): SkipReason {
+  if (character.build.level < skill.requiredLevel) return "level";
+  if (!weaponAllows(skill, character.weapon)) return "weapon";
+  return (order.left[skillTier(character, skill)] ?? 0) <= 0 ? "points" : "no-gain";
 }

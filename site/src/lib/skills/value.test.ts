@@ -91,15 +91,21 @@ describe("upgrades", () => {
     expect(rows.every((r) => r.next === null && r.perPointToMax === null)).toBe(true);
   });
   test("the planner follows the goal", () => {
-    const plan = planPoints(data, build({}), 5, { defense: 0 }, "recovery");
+    const plan = planPoints(data, build({}), { CLS_warrior: 5 }, { defense: 0 }, "recovery");
     expect(plan.steps[0]?.skill.id).toBe("rest");
-    const mana = planPoints(data, build({}), 3, { defense: 0 }, "mana");
+    const mana = planPoints(data, build({}), { CLS_warrior: 3 }, { defense: 0 }, "mana");
     expect(mana.ranks.flow).toBe(3);
   });
   test("next points start from the current ranks and skip maxed skills", () => {
-    const plan = nextPoints(data, build({ flow: 9 }), 3, { defense: 0 }, "mana");
+    const plan = nextPoints(data, build({ flow: 9 }), { CLS_warrior: 3 }, { defense: 0 }, "mana");
     expect(plan.steps.map((s) => [s.skill.id, s.rank])).toEqual([["flow", 10]]);
     expect(plan.leftover).toBe(2);
+  });
+  test("a tier's points only go to that tier's skills", () => {
+    const plan = planPoints(data, build({}), { CLS_novice: 5, CLS_warrior: 0 }, { defense: 0 }, "damage");
+    expect(plan.steps.every((s) => s.skill.id === "eye")).toBe(true);
+    expect(plan.ranks.eye).toBe(5);
+    expect(plan.left).toEqual({ CLS_novice: 0, CLS_warrior: 0 });
   });
 });
 

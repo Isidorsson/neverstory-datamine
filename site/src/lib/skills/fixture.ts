@@ -12,7 +12,7 @@ export function fixture(extra: Record<string, Rec[]> = {}): SkillData {
   const base: [string, Rec[]][] = [
       ["ClassDefinition", [
         { m_Name: "CLS_novice", id: "novice", displayName: "Adventurer", parent: null, weapons: [] },
-        { m_Name: "CLS_warrior", id: "warrior", displayName: "Warrior", parent: "MonoBehaviour:CLS_novice", weapons: [1, 4] },
+        { m_Name: "CLS_warrior", id: "warrior", displayName: "Warrior", parent: "MonoBehaviour:CLS_novice", requiredLevel: 10, weapons: [1, 4] },
       ]],
       ["SkillDefinition", [
         skill("slash", { requiredClass: "MonoBehaviour:CLS_warrior", effect: 1, damage: 68, damagePercent: 200, cooldown: 5, manaCost: 10, requiredWeapons: [1], maxTargets: 3 }),

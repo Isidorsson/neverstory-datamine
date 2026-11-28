@@ -7,7 +7,7 @@ import { goalScores } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
-  ClassDefinition: [{ m_Name: "CLS_mage", id: "mage", displayName: "Mage", parent: "MonoBehaviour:CLS_novice", weapons: [5] }],
+  ClassDefinition: [{ m_Name: "CLS_mage", id: "mage", displayName: "Mage", parent: "MonoBehaviour:CLS_novice", requiredLevel: 10, weapons: [5] }],
   SkillDefinition: [
     skill("bolt", { requiredClass: "MonoBehaviour:CLS_mage", effect: 1, damage: 50, cooldown: 3 }),
     skill("tough", { requiredClass: W, effect: 7, passive: { hpPercent: 4 }, passivePerRank: { hpPercent: 1.5 } }),
@@ -16,20 +16,24 @@ const data = fixture({
 });
 const target = { defense: 0 };
 
-/** Level 10, sword, no gear, everything unlearned except what the test names. */
-function build(ranks: Record<string, number> = {}): Build {
+/** Sword, no gear, everything unlearned except what the test names. Level 15: 8 novice and 6 warrior points. */
+function build(ranks: Record<string, number> = {}, level = 15): Build {
   const none = Object.fromEntries(data.skills.map((s) => [s.id, 0]));
-  return { ...DEFAULT_BUILD, classKey: "CLS_warrior", level: 10, weapon: 1, gear: "none", ranks: { ...none, ...ranks } };
+  return { ...DEFAULT_BUILD, classKey: "CLS_warrior", level, weapon: 1, gear: "none", ranks: { ...none, ...ranks } };
 }
 
-describe("buildOrder", () => {
-  const order = buildOrder(data, build({ slash: 4 }), target, "damage", 8, "scratch");
+const tierOf = (id: string) => (id === "eye" ? "novice" : "warrior");
 
-  test("from scratch starts with nothing learned and spends one point per step", () => {
+describe("buildOrder", () => {
+  const order = buildOrder(data, build({ slash: 4 }), target, "damage", "scratch");
+
+  test("from scratch spends the points the level gives, each tier on its own skills", () => {
     expect(Object.values(order.startRanks).every((r) => r === 0)).toBe(true);
     expect(Object.keys(order.startRanks).sort()).toEqual(["cleave", "cry", "eye", "late", "slash", "tough"]);
-    expect(order.steps.length + order.leftover).toBe(8);
-    expect(order.steps[0]?.rank).toBe(1);
+    expect(order.budget.map((b) => [b.tier.entity.key, b.points])).toEqual([["CLS_novice", 8], ["CLS_warrior", 6]]);
+    expect(order.steps.length + order.leftover).toBe(14);
+    expect(order.steps.filter((s) => tierOf(s.skill.id) === "warrior").length).toBeLessThanOrEqual(6);
+    expect(order.steps.filter((s) => tierOf(s.skill.id) === "novice").length).toBeLessThanOrEqual(8);
   });
 
   test("totals hold every goal before the first point and after each one", () => {
@@ -45,18 +49,25 @@ describe("buildOrder", () => {
     });
   });
 
-  test("from current ranks continues the build", () => {
-    const next = buildOrder(data, build({ slash: 4 }), target, "damage", 3, "current");
+  test("from current ranks continues the build with the points still unspent", () => {
+    const next = buildOrder(data, build({ slash: 4, eye: 2 }), target, "damage", "current");
     expect(next.startRanks.slash).toBe(4);
+    expect(next.budget.map((b) => b.points)).toEqual([6, 2]);
     expect(next.steps.length).toBeGreaterThan(0);
     for (const id of new Set(next.steps.map((s) => s.skill.id))) {
       expect(next.steps.find((s) => s.skill.id === id)?.rank).toBe((next.startRanks[id] ?? 0) + 1);
     }
   });
+
+  test("ranks beyond what the level gives leave no points to plan", () => {
+    const over = buildOrder(data, build({ slash: 10 }), target, "damage", "current");
+    expect(over.budget.find((b) => b.tier.entity.key === "CLS_warrior")?.points).toBe(0);
+    expect(over.steps.some((s) => tierOf(s.skill.id) === "warrior")).toBe(false);
+  });
 });
 
 describe("ranksAfter", () => {
-  const order = buildOrder(data, build(), target, "survival", 5, "scratch");
+  const order = buildOrder(data, build(), target, "survival", "scratch");
 
   test("replays the order one point at a time", () => {
     expect(ranksAfter(order, 0)).toEqual(order.startRanks);
@@ -72,7 +83,7 @@ describe("ranksAfter", () => {
 });
 
 describe("runnersUp", () => {
-  const order = buildOrder(data, build(), target, "damage", 6, "scratch");
+  const order = buildOrder(data, build(), target, "damage", "scratch");
 
   test("lists other skills that also help at that point, best first, never above the pick", () => {
     for (let k = 1; k <= order.steps.length; k++) {
@@ -83,18 +94,34 @@ describe("runnersUp", () => {
       expect(others.map((r) => r.gain)).toEqual([...others.map((r) => r.gain)].sort((a, b) => b - a));
     }
   });
+
+  test("never offers a skill whose tier has no points left", () => {
+    const lastWarrior = order.steps.findLastIndex((s) => tierOf(s.skill.id) === "warrior") + 1;
+    expect(lastWarrior).toBeGreaterThan(0);
+    expect(lastWarrior).toBeLessThan(order.steps.length);
+    expect(runnersUp(data, build(), target, "damage", order, lastWarrior + 1).every((r) => tierOf(r.skill.id) === "novice")).toBe(true);
+  });
 });
 
 describe("skippedSkills", () => {
-  test("says why a skill is not in the order", () => {
-    const character = resolveCharacter(data, build());
+  const reasonsAt = (level: number) => {
+    const b = build({}, level);
+    const character = resolveCharacter(data, b);
     if (!character) throw new Error("no character");
-    const order = buildOrder(data, build(), target, "damage", 40, "scratch");
-    const reasons = Object.fromEntries(skippedSkills(data, character, order).map((s) => [s.skill.id, s.reason]));
+    const order = buildOrder(data, b, target, "damage", "scratch");
+    return Object.fromEntries(skippedSkills(data, character, order).map((s) => [s.skill.id, s.reason]));
+  };
+
+  test("says why a skill is not in the order", () => {
+    const reasons = reasonsAt(15);
     expect(reasons.late).toBe("level");
     expect(reasons.cleave).toBe("weapon");
-    expect(reasons.tough).toBe("no-gain");
+    expect(reasons.tough).toBe("points");
     expect(reasons.slash).toBeUndefined();
     expect(reasons.bolt).toBeUndefined();
+  });
+
+  test("with points to spare, a skill that does not help is called out as such", () => {
+    expect(reasonsAt(60).tough).toBe("no-gain");
   });
 });

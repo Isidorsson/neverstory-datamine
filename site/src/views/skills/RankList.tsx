@@ -1,7 +1,8 @@
-// "Your ranks": every skill of the class line with − / + to set its rank by hand, grouped by class tier.
+// "Your ranks": every skill of the class line with − / + to set its rank by hand, grouped by class tier with its points.
 import type { Build } from "../../lib/skills/build";
 import { rankOf, weaponAllows, type Character } from "../../lib/skills/character";
 import type { Skill } from "../../lib/skills/data";
+import { earnedPoints, spentPoints } from "../../lib/skills/points";
 import { cx } from "../../ui/primitives";
 import { SkillIcon } from "./SkillIcon";
 
@@ -11,11 +12,11 @@ export function RankList({ character, skills, onChange }: Props) {
   const { build } = character;
   const setRanks = (ranks: Record<string, number>) => onChange({ ...build, ranks: { ...build.ranks, ...ranks } });
   const all = (rank: (s: Skill) => number) => setRanks(Object.fromEntries(skills.map((s) => [s.id, rank(s)])));
-  const spent = skills.reduce((total, s) => total + rankOf(build, s), 0);
+  const earned = earnedPoints(character);
+  const spent = spentPoints(character, skills, build.ranks);
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-1.5 text-xs text-muted">
-        <span><span className="font-mono text-accent">{spent}</span> points spent</span>
         <button type="button" onClick={() => all((s) => s.maxRank)} className="ml-auto rounded border border-line px-1.5 py-0.5 hover:bg-raised">Max all</button>
         <button type="button" onClick={() => all(() => 0)} className="rounded border border-line px-1.5 py-0.5 hover:bg-raised">Clear</button>
       </div>
@@ -24,7 +25,7 @@ export function RankList({ character, skills, onChange }: Props) {
         if (!tierSkills.length) return null;
         return (
           <div key={tier.entity.key}>
-            <div className="text-[11px] text-muted">{tier.name}</div>
+            <TierHeader name={tier.name} spent={spent[tier.entity.key] ?? 0} earned={earned[tier.entity.key] ?? 0} level={build.level} />
             <ul>
               {tierSkills.map((s) => {
                 const usable = build.level >= s.requiredLevel && weaponAllows(s, character.weapon);
@@ -41,6 +42,18 @@ export function RankList({ character, skills, onChange }: Props) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+function TierHeader({ name, spent, earned, level }: { name: string; spent: number; earned: number; level: number }) {
+  const over = spent > earned;
+  return (
+    <div className="flex items-baseline justify-between text-[11px] text-muted" title={over ? `Level ${level} gives only ${earned} ${name} points` : `${earned - spent} of ${earned} ${name} points left`}>
+      <span>{name}</span>
+      <span className={cx("font-mono", over ? "text-rose-300" : "text-muted")}>
+        {spent}/{earned} points{over && " · too many"}
+      </span>
     </div>
   );
 }
