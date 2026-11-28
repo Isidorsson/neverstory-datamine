@@ -1,17 +1,18 @@
 // Best next point: pick a goal (damage, survival, mana, recovery) and see which skill rank helps it most.
 import { formatNumber } from "../../lib/format";
 import type { Build } from "../../lib/skills/build";
-import { resolveCharacter, type Character } from "../../lib/skills/character";
+import { resolveCharacter, skillsFor, type Character } from "../../lib/skills/character";
 import type { Target } from "../../lib/skills/damage";
 import type { Skill, SkillData } from "../../lib/skills/data";
-import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
+import { highestRank, nextPoints, ranksAt, sharedRank } from "../../lib/skills/planner";
 import { skillKind } from "../../lib/skills/support";
-import { GOALS, goalInfo, goalScore, isGoal, rotationManaPerMinute, upgrades, type Goal, type Upgrade } from "../../lib/skills/value";
+import { GOALS, goalInfo, goalScore, isGoal, rankCurve, rotationManaPerMinute, upgrades, type Goal, type Upgrade } from "../../lib/skills/value";
 import { useApp } from "../../ui/context";
 import { usePersistentState } from "../../ui/hooks";
 import { AssetImage, Badge, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
 import { Toggle } from "./BuildPanel";
+import { MAX_SERIES, RankCurveChart, seriesColor, type Series } from "./charts";
 import { PlanPoints, RankSlider, RankStepper } from "./RankControls";
 
 type Props = { data: SkillData; character: Character; skills: Skill[]; target: Target; onChange: (build: Build) => void };
@@ -24,6 +25,8 @@ const SORT_COLUMNS: { id: SortColumn; label: string; hint: string }[] = [
 ];
 const isSortColumn = (v: unknown): v is SortColumn => SORT_COLUMNS.some((c) => c.id === v);
 const isBool = (v: unknown): v is boolean => typeof v === "boolean";
+const PATH_LENGTHS = [3, 5, 10] as const;
+const isPathLength = (v: unknown): v is number => PATH_LENGTHS.some((n) => n === v);
 
 export function UpgradeView({ data, character, skills, target, onChange }: Props) {
   const [goal, setGoal] = usePersistentState<Goal>("skills.goal", "damage", isGoal);
@@ -37,10 +40,19 @@ export function UpgradeView({ data, character, skills, target, onChange }: Props
     onChange({ ...build, ranks: { ...build.ranks, [skill.id]: Math.min(skill.maxRank, Math.max(0, rank)) } });
   const info = goalInfo(goal);
   const allMaxed = rows.every((r) => r.next === null);
+  const series = curveSeries(data, character, target, goal);
+  const colorOf = new Map(series.map((s) => [s.id, s.color]));
 
   return (
     <div className="space-y-4">
+      <ol className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
+        <li><span className="text-accent">1.</span> Pick what you want to get better at.</li>
+        <li><span className="text-accent">2.</span> Follow the path below, or apply it in one click.</li>
+        <li><span className="text-accent">3.</span> The chart and table show why.</li>
+      </ol>
       <GoalCards data={data} character={character} target={target} goal={goal} onGoal={setGoal} />
+      <NextPath data={data} build={build} target={target} goal={goal} allMaxed={allMaxed} onApply={(ranks) => onChange({ ...build, ranks })} />
+      {series.length > 0 && <RankCurveChart series={series} format={(v) => formatValue(goal, v)} title={`What each skill gives for ${info.label.toLowerCase()}, by rank (${info.unit})`} />}
       <div className="flex flex-wrap items-center gap-2">
         <RankSlider label="Every skill at rank" value={sharedRank(build, skills)} max={highestRank(skills)} onChange={(n) => onChange({ ...build, ranks: ranksAt(skills, n) })} />
         <PlanPoints key={goal} data={data} build={build} target={target} goal={goal} onApply={(ranks) => onChange({ ...build, ranks })} />
@@ -52,8 +64,83 @@ export function UpgradeView({ data, character, skills, target, onChange }: Props
         {info.hint}. Every skill is ranked by what it adds to that.
         {allMaxed && " Everything is at max rank, so there is no next point: lower ranks with the slider or the − buttons, or plan a number of points."}
       </p>
-      <UpgradeTable rows={sorted} goal={goal} level={build.level} sort={sort} onSort={setSort} onRank={setRank} />
+      <UpgradeTable rows={sorted} goal={goal} level={build.level} colorOf={colorOf} sort={sort} onSort={setSort} onRank={setRank} />
     </div>
+  );
+}
+
+/** One line per skill that moves the goal, colored by its place in the class's skill list so colors stay put. */
+function curveSeries(data: SkillData, character: Character, target: Target, goal: Goal): Series[] {
+  const { build } = character;
+  const curves = skillsFor(data, character.lineage)
+    .filter((skill) => build.level >= skill.requiredLevel)
+    .map((skill) => ({ skill, values: rankCurve(data, build, target, goal, skill) }))
+    .filter((c) => c.values.some((v) => v > 0))
+    .slice(0, MAX_SERIES);
+  return curves.map(({ skill, values }, i) => ({
+    id: skill.id,
+    name: skill.name,
+    color: seriesColor(i),
+    values,
+    current: Math.min(values.length - 1, build.ranks[skill.id] ?? skill.maxRank),
+  }));
+}
+
+type PathProps = { data: SkillData; build: Build; target: Target; goal: Goal; allMaxed: boolean; onApply: (ranks: Record<string, number>) => void };
+
+/** The plain answer: where your next few points should go, in order. */
+function NextPath({ data, build, target, goal, allMaxed, onApply }: PathProps) {
+  const { snapshot } = useApp();
+  const [count, setCount] = usePersistentState<number>("skills.pathLength", 5, isPathLength);
+  const plan = nextPoints(data, build, count, target, goal);
+  const info = goalInfo(goal);
+  const first = plan.steps[0];
+  const total = plan.steps.reduce((sum, step) => sum + step.gain, 0);
+  return (
+    <section className="rounded-lg border border-accent/40 bg-accent/5 p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-sm text-zinc-200">
+          {first ? (
+            <>Put your next point into <strong className="text-white">{first.skill.name}</strong>: <span className="font-mono text-accent">{formatGain(goal, first.gain)}</span></>
+          ) : allMaxed ? (
+            "Every skill is at max rank. Lower some ranks to see where points should go first."
+          ) : (
+            `Nothing you can learn right now helps ${info.label.toLowerCase()}.`
+          )}
+        </h2>
+        <div className="ml-auto flex items-center gap-1 text-xs text-muted" role="group" aria-label="Points to plan">
+          Next
+          {PATH_LENGTHS.map((n) => (
+            <button key={n} type="button" onClick={() => setCount(n)} aria-pressed={count === n} className={cx("rounded px-1.5 py-0.5 font-mono", count === n ? "bg-accent/20 text-accent" : "hover:text-zinc-200")}>{n}</button>
+          ))}
+          points
+        </div>
+      </div>
+      {plan.steps.length > 0 && (
+        <>
+          <ol className="mt-2 flex flex-wrap items-center gap-1.5">
+            {plan.steps.map((step, i) => (
+              <li key={i} className="flex items-center gap-1.5">
+                {i > 0 && <span className="text-muted" aria-hidden>›</span>}
+                <span className="flex items-center gap-1.5 rounded-md border border-line bg-panel px-2 py-1 text-xs" title={formatGain(goal, step.gain)}>
+                  <span className="font-mono text-muted">{i + 1}</span>
+                  <AssetImage src={step.skill.entity.icon ? imageUrl(snapshot.assets.url, step.skill.entity.icon) : null} alt="" size={18} />
+                  <span className="text-zinc-100">{step.skill.name}</span>
+                  <span className="font-mono text-muted">→ {step.rank}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted">
+            <span>Together: <span className="font-mono text-zinc-200">{formatGain(goal, total)}</span></span>
+            {plan.leftover > 0 && <span className="text-amber-300">The last {plan.leftover} would not help {info.label.toLowerCase()}.</span>}
+            <button type="button" onClick={() => onApply(plan.ranks)} className="ml-auto rounded-md border border-accent/50 px-2.5 py-1 font-medium text-accent hover:bg-accent/10">
+              Apply these {plan.steps.length} points
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   );
 }
 
@@ -101,9 +188,9 @@ function GoalCards({ data, character, target, goal, onGoal }: { data: SkillData;
   );
 }
 
-type TableProps = { rows: Upgrade[]; goal: Goal; level: number; sort: SortColumn; onSort: (column: SortColumn) => void; onRank: (skill: Skill, rank: number) => void };
+type TableProps = { rows: Upgrade[]; goal: Goal; level: number; colorOf: Map<string, string>; sort: SortColumn; onSort: (column: SortColumn) => void; onRank: (skill: Skill, rank: number) => void };
 
-function UpgradeTable({ rows, goal, level, sort, onSort, onRank }: TableProps) {
+function UpgradeTable({ rows, goal, level, colorOf, sort, onSort, onRank }: TableProps) {
   const { snapshot, href } = useApp();
   const best = Math.max(0, ...rows.map((r) => r[sort] ?? 0));
   if (!rows.length) return <p className="rounded-lg border border-line px-4 py-6 text-center text-sm text-muted">No skill in this class line helps {goalInfo(goal).label.toLowerCase()}.</p>;
@@ -146,6 +233,7 @@ function UpgradeTable({ rows, goal, level, sort, onSort, onRank }: TableProps) {
                     <div className="min-w-0">
                       <a href={href({ view: "type", type: "SkillDefinition", key: skill.entity.key })} className="block truncate font-medium text-zinc-100 hover:underline">{skill.name}</a>
                       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted">
+                        {colorOf.has(skill.id) && <span className="size-2 rounded-full" style={{ background: colorOf.get(skill.id) }} aria-hidden />}
                         <Badge>{skillKind(skill)}</Badge>
                         {!row.learnable && <span className="text-rose-300">{level < skill.requiredLevel ? `Needs level ${skill.requiredLevel}` : "Needs another weapon"}</span>}
                       </div>

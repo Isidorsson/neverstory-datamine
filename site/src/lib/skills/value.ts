@@ -12,7 +12,7 @@ export type Goal = "damage" | "survival" | "mana" | "recovery";
 
 export const GOALS: { id: Goal; label: string; unit: string; digits: number; lowerIsBetter: boolean; hint: string }[] = [
   { id: "damage", label: "Damage", unit: "dmg/s", digits: 1, lowerIsBetter: false, hint: "Damage per second: basic attacks plus every attack skill cast on cooldown" },
-  { id: "survival", label: "Survival", unit: "eHP", digits: 0, lowerIsBetter: false, hint: "Effective HP: raw damage you can take from full health, after defense, damage reduction and Mana Shield" },
+  { id: "survival", label: "Survival", unit: "effective HP", digits: 0, lowerIsBetter: false, hint: "Effective HP: raw damage you can take from full health, after defense, damage reduction and Mana Shield" },
   { id: "mana", label: "Mana", unit: "MP/min", digits: 1, lowerIsBetter: false, hint: "Mana regained per minute in combat" },
   { id: "recovery", label: "Recovery", unit: "s", digits: 1, lowerIsBetter: true, hint: "Seconds of resting to refill HP and MP from empty after a fight" },
 ];
@@ -189,6 +189,13 @@ export function upgrades(data: SkillData, build: Build, target: Target, goal: Go
       perPointToMax: room > 0 ? improvement(goal, current, at(skill, skill.maxRank)) / room : null,
     };
   });
+}
+
+/** What the skill gives at every rank from 0 to max, with the rest of the build held as it is. */
+export function rankCurve(data: SkillData, build: Build, target: Target, goal: Goal, skill: Skill): number[] {
+  const at = (rank: number) => goalScore(data, { ...build, ranks: { ...build.ranks, [skill.id]: rank } }, target, goal) ?? 0;
+  const base = at(0);
+  return Array.from({ length: skill.maxRank + 1 }, (_, rank) => (rank === 0 ? 0 : improvement(goal, base, at(rank))));
 }
 
 function isLearned(character: Character, skill: Skill): boolean {

@@ -8,6 +8,7 @@ import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
 import { usePersistentState } from "../../ui/hooks";
 import { Button } from "../../ui/primitives";
 import { Toggle } from "./BuildPanel";
+import { seriesColor, ShareBar, type Part } from "./charts";
 import { PlanPoints, RankSlider } from "./RankControls";
 import { sortRows, type ColumnId, type Sort } from "../../lib/skills/sort";
 import { COLUMNS, RankTable, type RankedRow } from "./RankTable";
@@ -49,6 +50,7 @@ export function DamageRanking({ data, character, skills, target, onChange }: Pro
   return (
     <div className="space-y-4">
       {mine && <Summary rows={rows} />}
+      {mine && <ShareBar parts={damageParts(rows)} format={(v) => `${formatNumber(round(v))}/s`} title="Where your damage per second comes from" />}
       <div className="flex flex-wrap items-center gap-2">
         {mine ? (
           <RankSlider
@@ -110,6 +112,13 @@ function everyClassRows(data: SkillData, character: Character, target: Target): 
       const rows = [basicAttackRow(other, data.constants, target), ...attackRows(other, skillsFor(data, other.lineage), data.constants, target)];
       return rows.filter((r) => r.usable || r.note !== "Needs another weapon").map((r) => ({ ...r, key: `${who}:${r.key}`, who, character: other }));
     }),
+  );
+}
+
+/** Basic attack and each attack skill, colored by their place in the list (basic first), so colors never follow rank. */
+function damageParts(rows: RankedRow[]): Part[] {
+  return rows.flatMap((row, i): Part[] =>
+    row.usable && (row.perCooldown ?? 0) > 0 ? [{ id: row.key, name: row.name, color: seriesColor(i), value: row.perCooldown ?? 0 }] : [],
   );
 }
 

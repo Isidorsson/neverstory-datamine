@@ -35,14 +35,26 @@ export type Plan = { ranks: Record<string, number>; steps: PlanStep[]; leftover:
 export function planPoints(data: SkillData, build: Build, points: number, target: Target, goal: Goal = "damage"): Plan {
   const character = resolveCharacter(data, build);
   if (!character) return { ranks: {}, steps: [], leftover: points };
-  const candidates = skillsFor(data, character.lineage).filter(
-    (s) => build.level >= s.requiredLevel && weaponAllows(s, character.weapon),
-  );
-  const allSkills = skillsFor(data, character.lineage);
-  let ranks: Record<string, number> = Object.fromEntries(allSkills.map((s) => [s.id, 0]));
-  const steps: PlanStep[] = [];
+  const unlearned = Object.fromEntries(skillsFor(data, character.lineage).map((s) => [s.id, 0]));
+  return spend(data, build, unlearned, points, target, goal);
+}
+
+/** The same greedy spend, but from the build's current ranks: "where do my next points go?" */
+export function nextPoints(data: SkillData, build: Build, points: number, target: Target, goal: Goal): Plan {
+  const character = resolveCharacter(data, build);
+  if (!character) return { ranks: build.ranks, steps: [], leftover: points };
+  const current = Object.fromEntries(skillsFor(data, character.lineage).map((s) => [s.id, rankOf(build, s)]));
+  return spend(data, build, current, points, target, goal);
+}
+
+function spend(data: SkillData, build: Build, start: Record<string, number>, points: number, target: Target, goal: Goal): Plan {
+  const character = resolveCharacter(data, build);
+  if (!character) return { ranks: start, steps: [], leftover: points };
+  const candidates = skillsFor(data, character.lineage).filter((s) => build.level >= s.requiredLevel && weaponAllows(s, character.weapon));
   const scoreWith = (r: Record<string, number>) => goalScore(data, { ...build, ranks: r }, target, goal) ?? 0;
+  let ranks = start;
   let current = scoreWith(ranks);
+  const steps: PlanStep[] = [];
   for (let spent = 0; spent < points; spent++) {
     let best: { skill: Skill; score: number; gain: number } | null = null;
     for (const skill of candidates) {

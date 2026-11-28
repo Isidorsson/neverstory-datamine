@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, type Build } from "./build";
 import { resolveCharacter } from "./character";
 import { fixture, skill } from "./fixture";
-import { planPoints } from "./planner";
-import { effectiveHp, goalScore, improvement, recoveryTime, upgrades, vitals } from "./value";
+import { nextPoints, planPoints } from "./planner";
+import { effectiveHp, goalScore, improvement, rankCurve, recoveryTime, upgrades, vitals } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
@@ -94,5 +94,18 @@ describe("upgrades", () => {
     expect(plan.steps[0]?.skill.id).toBe("rest");
     const mana = planPoints(data, build({}), 3, { defense: 0 }, "mana");
     expect(mana.ranks.flow).toBe(3);
+  });
+  test("next points start from the current ranks and skip maxed skills", () => {
+    const plan = nextPoints(data, build({ flow: 9 }), 3, { defense: 0 }, "mana");
+    expect(plan.steps.map((s) => [s.skill.id, s.rank])).toEqual([["flow", 10]]);
+    expect(plan.leftover).toBe(2);
+  });
+  test("rank curve starts at 0 and grows with rank", () => {
+    const tough = data.skills.find((s) => s.id === "tough");
+    if (!tough) throw new Error("no tough");
+    const curve = rankCurve(data, build({}), { defense: 0 }, "survival", tough);
+    expect(curve).toHaveLength(11);
+    expect(curve[0]).toBe(0);
+    expect(curve[10]).toBeGreaterThan(curve[1] ?? 0);
   });
 });

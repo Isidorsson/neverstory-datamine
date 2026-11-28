@@ -18,7 +18,10 @@ export function TalentWindow({ data, character, skills, onChange }: Props) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center gap-2 text-xs text-muted">
-        <span>Click + / − to rank skills. Shift-click jumps to max or 0. Every number below updates with your ranks.</span>
+        <span className="rounded-md border border-line bg-panel/60 px-2 py-1 text-zinc-200">
+          <span className="font-mono text-accent">{skills.reduce((total, s) => total + rankOf(build, s), 0)}</span> points spent
+        </span>
+        <span>Click + / − to rank skills. Shift-click jumps to max or 0. Not sure where to start? The Best next point tab tells you.</span>
         <span className="ml-auto">
           <RankSlider label="Every skill at rank" value={sharedRank(build, skills)} max={highestRank(skills)} onChange={(n) => setRanks(ranksAt(skills, n))} />
         </span>
