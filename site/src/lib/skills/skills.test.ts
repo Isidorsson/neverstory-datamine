@@ -1,10 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { buildSnapshot, makeAssetCatalog } from "../model";
-import { typeInfo, versionEntry } from "../testing";
 import { DEFAULT_BUILD, parseBuild, serializeBuild, type Build } from "./build";
 import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
 import { attackRow, basicAttack, basicAttackRow, targetCap } from "./damage";
-import { loadSkillData, readConstants, type SkillData } from "./data";
+import { readConstants } from "./data";
+import { fixture } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
 import { highestRank, planPoints, ranksAt, sharedRank } from "./planner";
 import { nextPointLines, skillLines, supportRows } from "./support";
@@ -52,39 +51,6 @@ describe("build URL", () => {
     expect(build.ranks).toEqual({ b: 2 });
   });
 });
-
-const skill = (id: string, fields: Record<string, unknown>) => ({ m_Name: `SK_${id}`, id, displayName: id, maxRank: 10, minCooldownFraction: 1, hits: 1, requiredLevel: 1, ...fields });
-
-function fixture(): SkillData {
-  const snapshot = buildSnapshot({
-    entry: versionEntry("1"),
-    data: new Map([
-      ["ClassDefinition", [
-        { m_Name: "CLS_novice", id: "novice", displayName: "Adventurer", parent: null, weapons: [] },
-        { m_Name: "CLS_warrior", id: "warrior", displayName: "Warrior", parent: "MonoBehaviour:CLS_novice", weapons: [1, 4] },
-      ]],
-      ["SkillDefinition", [
-        skill("slash", { requiredClass: "MonoBehaviour:CLS_warrior", effect: 1, damage: 68, damagePercent: 200, cooldown: 5, manaCost: 10, requiredWeapons: [1], maxTargets: 3 }),
-        skill("cleave", { requiredClass: "MonoBehaviour:CLS_warrior", effect: 1, damagePercent: 100, hits: 3, cooldown: 10, requiredWeapons: [4] }),
-        skill("cry", { requiredClass: "MonoBehaviour:CLS_warrior", effect: 2, cooldown: 60, statusEffect: "MonoBehaviour:SE_cry" }),
-        skill("eye", { requiredClass: "MonoBehaviour:CLS_novice", effect: 7, passive: { crit: 5 }, passivePerRank: { crit: 1 } }),
-      ]],
-      ["StatusEffectDefinition", [{ m_Name: "SE_cry", displayName: "Cry", duration: 30, attackPercent: 10 }]],
-      ["EquipmentDefinition", [
-        { m_Name: "EQ_sword", displayName: "Sword", slot: 6, weaponType: 1, requiredLevel: 1, classId: "warrior", stats: { attackPower: 5 } },
-        { m_Name: "EQ_big", displayName: "Big sword", slot: 6, weaponType: 1, requiredLevel: 20, classId: "warrior", stats: { attackPower: 50 } },
-        { m_Name: "EQ_great", displayName: "Greatsword", slot: 6, weaponType: 4, requiredLevel: 1, stats: { attackPower: 9 } },
-        { m_Name: "EQ_hat", displayName: "Hat", slot: 2, requiredLevel: 1, stats: { meleePower: 2 } },
-        { m_Name: "EQ_wig", displayName: "Wig", slot: 0, requiredLevel: 1, cosmetic: true, stats: { attackPower: 99 } },
-      ]],
-    ]),
-    scenes: [],
-    typeInfo,
-    assets: makeAssetCatalog(null, new Map()),
-  });
-  const data = loadSkillData(snapshot);
-  return { ...data, slotName: (slot) => (slot === 6 ? "MainHand" : slot === 5 ? "OffHand" : `Slot${slot}`) };
-}
 
 const warrior: Build = { ...DEFAULT_BUILD, classKey: "CLS_warrior", level: 10 };
 
@@ -202,10 +168,11 @@ describe("planner", () => {
     const plan = planPoints(data, warrior, 40, { defense: 0 });
     expect(plan.steps[0]?.skill.id).toBe("slash");
     expect(plan.steps.every((s) => s.gain > 0)).toBe(true);
-    expect(plan.ranks.cry).toBe(0);
     expect(plan.ranks.cleave).toBe(0);
     expect(plan.ranks.slash).toBe(10);
     expect(plan.ranks.eye).toBe(10);
-    expect(plan.leftover).toBe(20);
+    // The attack buff counts for its uptime whether or not it is ticked active.
+    expect(plan.ranks.cry).toBe(10);
+    expect(plan.leftover).toBe(10);
   });
 });

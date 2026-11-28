@@ -1,8 +1,9 @@
-// Rank helpers for whole builds: set every skill at once, total build damage, and an automatic point planner.
+// Rank helpers for whole builds: set every skill at once, and an automatic point planner for any goal.
 import type { Build } from "./build";
-import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
-import { attackRow, basicAttackRow, isAttack, type DamageRow, type Target } from "./damage";
+import { rankOf, resolveCharacter, skillsFor, weaponAllows } from "./character";
+import type { Target } from "./damage";
 import type { Skill, SkillData } from "./data";
+import { goalScore, improvement, type Goal } from "./value";
 
 /** Ranks with every skill at n (each capped at its own max). n at or above every max means "all max": {}. */
 export function ranksAt(skills: Skill[], n: number): Record<string, number> {
@@ -24,21 +25,14 @@ export function highestRank(skills: Skill[]): number {
   return Math.max(1, ...skills.map((s) => s.maxRank));
 }
 
-/** Basic attacks plus every usable attack skill cast on cooldown, in damage per second. */
-export function buildDamage(data: SkillData, character: Character, target: Target): number {
-  const skills = skillsFor(data, character.lineage).filter(isAttack);
-  const rows: DamageRow[] = [basicAttackRow(character, data.constants, target), ...skills.map((s) => attackRow(character, s, data.constants, target))];
-  return rows.filter((r) => r.usable).reduce((total, r) => total + (r.perCooldown ?? 0), 0);
-}
-
 export type PlanStep = { skill: Skill; rank: number; gain: number };
 export type Plan = { ranks: Record<string, number>; steps: PlanStep[]; leftover: number };
 
 /**
- * Spends points one at a time on whichever skill raises build damage the most, starting from nothing learned.
- * Skills that add no damage (mobility, utility, buffs that are switched off) get no points; those points are left over.
+ * Spends points one at a time on whichever skill helps the goal most, starting from nothing learned.
+ * Skills that do nothing for the goal get no points; those points are left over.
  */
-export function planPoints(data: SkillData, build: Build, points: number, target: Target): Plan {
+export function planPoints(data: SkillData, build: Build, points: number, target: Target, goal: Goal = "damage"): Plan {
   const character = resolveCharacter(data, build);
   if (!character) return { ranks: {}, steps: [], leftover: points };
   const candidates = skillsFor(data, character.lineage).filter(
@@ -47,24 +41,22 @@ export function planPoints(data: SkillData, build: Build, points: number, target
   const allSkills = skillsFor(data, character.lineage);
   let ranks: Record<string, number> = Object.fromEntries(allSkills.map((s) => [s.id, 0]));
   const steps: PlanStep[] = [];
-  const damageWith = (r: Record<string, number>) => {
-    const c = resolveCharacter(data, { ...build, ranks: r });
-    return c ? buildDamage(data, c, target) : 0;
-  };
-  let current = damageWith(ranks);
+  const scoreWith = (r: Record<string, number>) => goalScore(data, { ...build, ranks: r }, target, goal) ?? 0;
+  let current = scoreWith(ranks);
   for (let spent = 0; spent < points; spent++) {
-    let best: { skill: Skill; damage: number } | null = null;
+    let best: { skill: Skill; score: number; gain: number } | null = null;
     for (const skill of candidates) {
       const rank = ranks[skill.id] ?? 0;
       if (rank >= skill.maxRank) continue;
-      const damage = damageWith({ ...ranks, [skill.id]: rank + 1 });
-      if (damage > current + 1e-9 && (!best || damage > best.damage)) best = { skill, damage };
+      const score = scoreWith({ ...ranks, [skill.id]: rank + 1 });
+      const gain = improvement(goal, current, score);
+      if (gain > 0 && (!best || gain > best.gain)) best = { skill, score, gain };
     }
     if (!best) return { ranks, steps, leftover: points - spent };
     const rank = (ranks[best.skill.id] ?? 0) + 1;
     ranks = { ...ranks, [best.skill.id]: rank };
-    steps.push({ skill: best.skill, rank, gain: best.damage - current });
-    current = best.damage;
+    steps.push({ skill: best.skill, rank, gain: best.gain });
+    current = best.score;
   }
   return { ranks, steps, leftover: 0 };
 }

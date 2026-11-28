@@ -68,7 +68,7 @@ export function DamageRanking({ data, character, skills, target, onChange }: Pro
             hint="Each skill is capped at its own max rank"
           />
         )}
-        {mine && <PlanPoints data={data} build={build} target={target} onApply={(ranks) => onChange({ ...build, ranks })} />}
+        {mine && <PlanPoints data={data} build={build} target={target} goal="damage" onApply={(ranks) => onChange({ ...build, ranks })} />}
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <div className="flex gap-1" role="group" aria-label="Rank by">

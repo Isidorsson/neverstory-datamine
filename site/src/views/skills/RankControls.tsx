@@ -5,6 +5,7 @@ import type { Build } from "../../lib/skills/build";
 import type { Target } from "../../lib/skills/damage";
 import type { SkillData } from "../../lib/skills/data";
 import { planPoints, type Plan } from "../../lib/skills/planner";
+import { goalInfo, type Goal } from "../../lib/skills/value";
 import { Button } from "../../ui/primitives";
 
 /** value null means the skills are at different ranks. */
@@ -31,18 +32,34 @@ export function RankSlider({ label, value, min = 0, max, onChange, hint }: Slide
   );
 }
 
-type PlanProps = { data: SkillData; build: Build; target: Target; onApply: (ranks: Record<string, number>) => void };
+type StepperProps = { name: string; rank: number; maxRank: number; onChange: (rank: number) => void };
 
-/** "I have N points: spend them for the most damage." */
-export function PlanPoints({ data, build, target, onApply }: PlanProps) {
+/** − rank + buttons. Shift-click jumps to 0 or max. */
+export function RankStepper({ name, rank, maxRank, onChange }: StepperProps) {
+  const step = (delta: number) => (event: React.MouseEvent) => onChange(event.shiftKey ? (delta > 0 ? maxRank : 0) : rank + delta);
+  const button = "grid size-5 place-items-center rounded border border-line bg-surface text-[11px] hover:bg-raised disabled:opacity-30";
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <button type="button" className={button} disabled={rank <= 0} onClick={step(-1)} aria-label={`Lower ${name}`}>−</button>
+      <span className="w-9 text-center">{rank}/{maxRank}</span>
+      <button type="button" className={button} disabled={rank >= maxRank} onClick={step(1)} aria-label={`Raise ${name}`}>+</button>
+    </span>
+  );
+}
+
+type PlanProps = { data: SkillData; build: Build; target: Target; goal: Goal; onApply: (ranks: Record<string, number>) => void };
+
+/** "I have N points: spend them where they help the goal most." */
+export function PlanPoints({ data, build, target, goal, onApply }: PlanProps) {
   const [points, setPoints] = useState(20);
   const [plan, setPlan] = useState<Plan | null>(null);
   const run = () => {
-    const result = planPoints(data, build, points, target);
+    const result = planPoints(data, build, points, target, goal);
     setPlan(result);
     onApply(result.ranks);
   };
   const totals = plan ? summarize(plan) : [];
+  const label = goalInfo(goal).label.toLowerCase();
   return (
     <div className="rounded-lg border border-line bg-panel/60 px-3 py-1.5">
       <div className="flex items-center gap-2">
@@ -56,12 +73,12 @@ export function PlanPoints({ data, build, target, onApply }: PlanProps) {
           className="h-7 w-16 rounded-md border border-line bg-surface px-2 text-right font-mono"
           aria-label="Skill points to spend"
         />
-        <Button onClick={run} title="Spends one point at a time on whatever adds the most damage per second, from scratch">Plan for damage</Button>
+        <Button onClick={run} title={`Starts from nothing learned and spends one point at a time on whatever helps ${label} most`}>Plan for {label}</Button>
       </div>
       {plan && (
         <p className="mt-1 max-w-xl text-[11px] text-muted">
           {totals.length ? totals.map(([name, rank]) => `${name} ${rank}`).join(", ") : "Nothing to spend on"}
-          {plan.leftover > 0 && <span className="text-amber-300"> · {formatNumber(plan.leftover)} left: nothing else adds damage</span>}
+          {plan.leftover > 0 && <span className="text-amber-300"> · {formatNumber(plan.leftover)} left: nothing else helps {label}</span>}
         </p>
       )}
     </div>

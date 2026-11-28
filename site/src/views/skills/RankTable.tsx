@@ -7,6 +7,7 @@ import { sortValue, type ColumnId, type Sort } from "../../lib/skills/sort";
 import { useApp } from "../../ui/context";
 import { AssetImage, Badge, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
+import { RankStepper } from "./RankControls";
 
 export type RankedRow = DamageRow & { who: string; character: Character };
 
@@ -109,7 +110,7 @@ export function RankTable({ rows, sort, onSort, onRank, data, target }: Props) {
                   </td>
                   {COLUMNS.map((c) => (
                     <td key={c.id} className={cx("px-3 py-2 text-right font-mono text-xs whitespace-nowrap tabular-nums", sort.column === c.id ? "font-semibold text-accent" : "text-zinc-300")}>
-                      {c.id === "rank" && onRank && row.skill ? <Stepper row={row} skill={row.skill} onRank={onRank} /> : c.cell(row)}
+                      {c.id === "rank" && onRank && row.skill ? <RankStepper name={row.name} rank={row.rank} maxRank={row.maxRank} onChange={(rank) => row.skill && onRank(row.skill, rank)} /> : c.cell(row)}
                     </td>
                   ))}
                 </tr>
@@ -126,18 +127,6 @@ export function RankTable({ rows, sort, onSort, onRank, data, target }: Props) {
         </tbody>
       </table>
     </div>
-  );
-}
-
-function Stepper({ row, skill, onRank }: { row: DamageRow; skill: Skill; onRank: (skill: Skill, rank: number) => void }) {
-  const step = (delta: number) => (event: React.MouseEvent) => onRank(skill, event.shiftKey ? (delta > 0 ? skill.maxRank : 0) : row.rank + delta);
-  const button = "grid size-5 place-items-center rounded border border-line bg-surface text-[11px] hover:bg-raised disabled:opacity-30";
-  return (
-    <span className="inline-flex items-center gap-1.5">
-      <button type="button" className={button} disabled={row.rank <= 0} onClick={step(-1)} aria-label={`Lower ${skill.name}`}>−</button>
-      <span className="w-9 text-center">{row.rank}/{row.maxRank}</span>
-      <button type="button" className={button} disabled={row.rank >= row.maxRank} onClick={step(1)} aria-label={`Raise ${skill.name}`}>+</button>
-    </span>
   );
 }
 

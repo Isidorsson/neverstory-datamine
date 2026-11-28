@@ -121,6 +121,12 @@ export function supportRows(data: SkillData, character: Character, skills: Skill
   });
 }
 
+export type SkillKind = SupportRow["kind"] | "Attack";
+
+export function skillKind(skill: Skill): SkillKind {
+  return skill.effect === "Strike" || skill.effect === "Shot" ? "Attack" : (supportKind(skill) ?? "Control");
+}
+
 function supportKind(skill: Skill): SupportRow["kind"] | null {
   switch (skill.effect) {
     case "Buff":

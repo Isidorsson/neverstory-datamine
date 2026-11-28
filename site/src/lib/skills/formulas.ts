@@ -13,6 +13,22 @@ export const BASE_CRIT_DAMAGE = 1.5;
 /** CombatMath mitigation: K = max(MITIGATION_FLOOR, MITIGATION_PER_LEVEL * attacker level). */
 export const MITIGATION_FLOOR = 60;
 export const MITIGATION_PER_LEVEL = 4;
+/** PlayerStats / PlayerMana: level-1 base values and growth per level. */
+export const BASE_HEALTH = 110;
+export const HEALTH_PER_LEVEL = 14;
+export const BASE_MANA = 60;
+export const MANA_PER_LEVEL = 5;
+export const BASE_DEFENSE = 2;
+export const DEFENSE_PER_LEVEL = 1;
+/** RegenClock.Interval: every regen and rest tick lands once per this many seconds. */
+export const REGEN_INTERVAL = 5;
+/** Shares of max regenerated per tick: PlayerStats.regenPer5 (out of combat) and PlayerMana regen in / out of combat. */
+export const HP_REGEN_OUT_OF_COMBAT = 0.03;
+export const MP_REGEN_IN_COMBAT = 0.015;
+export const MP_REGEN_OUT_OF_COMBAT = 0.03;
+/** PlayerEffects.Filter: damage taken never drops below 10%, and Mana Shield takes at most 90% of a hit. */
+export const MIN_DAMAGE_TAKEN = 0.1;
+export const MAX_MANA_SHIELD = 0.9;
 /** Gear cooldown reduction is clamped to this (PlayerStats.cs). */
 export const MAX_GEAR_COOLDOWN = 0.25;
 

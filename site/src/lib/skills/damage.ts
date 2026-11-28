@@ -11,7 +11,8 @@ import {
   type DamageType,
 } from "./formulas";
 
-export type Target = { defense: number };
+/** The enemy you fight: its defense mitigates your hits; its level and attack (when known) set how hard it hits you. */
+export type Target = { defense: number; level?: number; attackDamage?: number };
 
 export type DamageRow = {
   key: string;

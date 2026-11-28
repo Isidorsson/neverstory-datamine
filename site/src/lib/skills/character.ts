@@ -13,6 +13,8 @@ export type Character = {
   gear: Gear[];
   gearStats: StatBlock;
   activeEffects: { skill: Skill; effect: StatusEffect }[];
+  /** Summed passive bonuses of learned skills, by PassiveBonus field (hpPercent, mpPer5, ...). */
+  passives: Record<string, number>;
   bonuses: Bonuses;
   stats: PlayerStats;
 };
@@ -79,8 +81,9 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
     const effect = skill.statusEffectKey ? data.effects.get(skill.statusEffectKey) : undefined;
     return effect && build.buffs.includes(skill.id) ? [{ skill, effect: scaledEffect(effect, rankOf(build, skill)) }] : [];
   });
-  const bonuses = bonusesFrom(build, skills, activeEffects.map((a) => a.effect));
-  return { ...base, activeEffects, bonuses, stats: playerStats(build.level, gearStats, bonuses) };
+  const passives = passiveTotals(build, skills);
+  const bonuses = bonusesFrom(passives, activeEffects.map((a) => a.effect));
+  return { ...base, activeEffects, passives, bonuses, stats: playerStats(build.level, gearStats, bonuses) };
 }
 
 /** Tooltip scaling of a buff at a rank: combat stats grow with rank power, utility values and duration do not. */
@@ -97,15 +100,22 @@ export function scaledEffect(effect: StatusEffect, rank: number): StatusEffect {
   };
 }
 
-function bonusesFrom(build: Build, skills: Skill[], effects: StatusEffect[]): Bonuses {
-  const passives = skills.filter((s) => s.effect === "Passive");
-  const sumPassive = (field: string) =>
-    passives.reduce((total, s) => total + perRank(s.passive[field] ?? 0, s.passivePerRank[field] ?? 0, rankOf(build, s)), 0);
+function passiveTotals(build: Build, skills: Skill[]): Record<string, number> {
+  const totals: Record<string, number> = {};
+  for (const s of skills.filter((skill) => skill.effect === "Passive")) {
+    for (const field of new Set([...Object.keys(s.passive), ...Object.keys(s.passivePerRank)])) {
+      totals[field] = (totals[field] ?? 0) + perRank(s.passive[field] ?? 0, s.passivePerRank[field] ?? 0, rankOf(build, s));
+    }
+  }
+  return totals;
+}
+
+function bonusesFrom(passives: Record<string, number>, effects: StatusEffect[]): Bonuses {
   return {
     attackPercent: effects.reduce((total, e) => total + e.attackPercent, 0),
     critPercent: effects.reduce((total, e) => total + e.critPercent, 0),
-    passiveCrit: sumPassive("crit"),
-    passiveCritDamage: sumPassive("critDamage"),
+    passiveCrit: passives.crit ?? 0,
+    passiveCritDamage: passives.critDamage ?? 0,
   };
 }
 
