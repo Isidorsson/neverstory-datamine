@@ -32,7 +32,7 @@ function LootTableView({ table }: { table: Entity }) {
       <div className="flex items-center gap-3">
         {num(record.goldChance) > 0 && (
           <p className="text-sm">
-            <span className="text-amber-300">Gold</span> {formatNumber(num(record.goldMin))} to {formatNumber(num(record.goldMax))},{" "}
+            <span className="text-zinc-100">Gold</span> {formatNumber(num(record.goldMin))} to {formatNumber(num(record.goldMax))},{" "}
             {formatPercent(num(record.goldChance))} of kills
           </p>
         )}
@@ -165,7 +165,7 @@ function ItemSourcesSection({ entity }: SectionProps) {
           <li key={shop.key} className="flex items-center gap-2">
             <Badge tone="good">shop</Badge>
             <EntityLink entity={shop} />
-            <span className="ml-auto font-mono text-xs text-amber-300">{typeof price === "number" ? `${formatNumber(price)}g` : ""}</span>
+            <span className="ml-auto font-mono text-xs text-zinc-100">{typeof price === "number" ? `${formatNumber(price)}g` : ""}</span>
           </li>
         ))}
         {quests.map((q, i) => (
@@ -198,7 +198,7 @@ function ShopSection({ entity }: SectionProps) {
           return (
             <li key={i} className="flex items-center gap-2">
               {item ? <EntityLink entity={item} /> : <RefChip value={String(row.item)} />}
-              <span className="ml-auto font-mono text-amber-300">{formatNumber(num(row.price))}g</span>
+              <span className="ml-auto font-mono text-zinc-100">{formatNumber(num(row.price))}g</span>
             </li>
           );
         })}

@@ -26,14 +26,14 @@ export function OrderGrid({ order, skills, goal, point, onPick }: Props) {
         <div className="sticky-name px-3 pt-2 text-[11px] leading-tight text-muted">
           What each point adds
           <br />
-          <span className="text-muted/70">taller is better · lines below: up is better</span>
+          <span className="text-subtle">taller is better · lines below: up is better</span>
         </div>
         <GainBars order={order} goal={goal} point={point} onPick={onPick} />
 
         <div className="sticky-name-head border-y border-line px-3 py-1 text-[11px] text-muted uppercase">Point</div>
         <div className="flex border-y border-line bg-panel">
           {order.steps.map((_, i) => (
-            <button key={i} type="button" onClick={() => onPick(i + 1)} style={{ width: CELL }} className={cx("py-1 text-center font-mono text-[10px]", point === i + 1 ? "bg-accent/25 text-accent" : "text-muted hover:text-zinc-100")}>
+            <button key={i} type="button" onClick={() => onPick(i + 1)} style={{ width: CELL }} className={cx("py-1 text-center font-mono text-[10px]", point === i + 1 ? "bg-accent/20 text-accent" : "text-muted hover:text-zinc-100")}>
               {i + 1}
             </button>
           ))}

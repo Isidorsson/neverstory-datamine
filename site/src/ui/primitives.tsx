@@ -7,14 +7,14 @@ export function cx(...parts: (string | false | null | undefined)[]): string {
 
 export function Badge({ children, tone = "default", title }: { children: ReactNode; tone?: "default" | "accent" | "good" | "bad" | "info"; title?: string }) {
   const tones = {
-    default: "bg-raised text-zinc-300 ring-line",
-    accent: "bg-accent/15 text-accent ring-accent/30",
-    good: "bg-emerald-500/15 text-emerald-300 ring-emerald-500/30",
-    bad: "bg-rose-500/15 text-rose-300 ring-rose-500/30",
-    info: "bg-sky-500/15 text-sky-300 ring-sky-500/30",
+    default: "border-line bg-raised/40 text-zinc-300",
+    accent: "border-accent/70 bg-accent/10 text-accent",
+    good: "border-emerald-500/70 bg-emerald-500/10 text-emerald-300",
+    bad: "border-rose-500/70 bg-rose-500/10 text-rose-300",
+    info: "border-sky-400/70 bg-sky-400/10 text-sky-300",
   };
   return (
-    <span title={title} className={cx("inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium ring-1 ring-inset whitespace-nowrap", tones[tone])}>
+    <span title={title} className={cx("chip", tones[tone])}>
       {children}
     </span>
   );
@@ -24,10 +24,32 @@ export function Kbd({ children }: { children: ReactNode }) {
   return <kbd className="rounded border border-line bg-raised px-1.5 py-px font-mono text-[10px] text-muted">{children}</kbd>;
 }
 
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonSize = "sm" | "md";
+
+const BUTTON_VARIANT: Record<ButtonVariant, string> = { primary: "btn-primary", secondary: "btn-secondary", ghost: "btn-ghost" };
+const BUTTON_SIZE: Record<ButtonSize, string> = {
+  sm: "btn-sm h-7 gap-1.5 px-2.5 text-[11px]",
+  md: "h-9 gap-2 px-4 text-sm",
+};
+
+/** Hytale-style button classes, for elements that look like buttons but are not <Button>, such as links. */
+export function buttonClass(variant: ButtonVariant = "secondary", size: ButtonSize = "sm"): string {
+  return cx(buttonLook(variant), "inline-flex shrink-0 items-center justify-center whitespace-nowrap", BUTTON_SIZE[size]);
+}
+
+/** The button look alone (frame, fill, type), for buttons that set their own size and layout. */
+export function buttonLook(variant: ButtonVariant = "secondary"): string {
+  return cx("btn", BUTTON_VARIANT[variant]);
+}
+
+/** active: a toggle that is on; it takes the primary look, as Hytale's selected filters do. */
 export function Button({
   children,
   onClick,
   active,
+  variant = "secondary",
+  size = "sm",
   title,
   disabled,
   className,
@@ -35,6 +57,8 @@ export function Button({
   children: ReactNode;
   onClick?: () => void;
   active?: boolean;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   title?: string;
   disabled?: boolean;
   className?: string;
@@ -45,11 +69,8 @@ export function Button({
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={cx(
-        "inline-flex h-7 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors disabled:opacity-40",
-        active ? "border-accent/50 bg-accent/15 text-accent" : "border-line bg-panel text-zinc-300 hover:bg-raised hover:text-white",
-        className,
-      )}
+      aria-pressed={active}
+      className={cx(buttonClass(active ? "primary" : variant, size), className)}
     >
       {children}
     </button>
@@ -118,7 +139,7 @@ export function Section({ title, count, children, actions }: { title: string; co
     <section className="border-t border-line px-5 py-4">
       <header className="mb-2.5 flex items-center gap-2">
         <h3 className="text-[11px] font-semibold tracking-wider text-muted uppercase">{title}</h3>
-        {count !== undefined && <span className="text-[11px] text-muted/70">{count}</span>}
+        {count !== undefined && <span className="text-[11px] text-subtle">{count}</span>}
         <div className="ml-auto flex gap-1.5">{actions}</div>
       </header>
       {children}

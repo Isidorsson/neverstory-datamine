@@ -1,21 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  /* Hytale's faces, both SIL OFL and loaded from @fontsource-variable in main.tsx: Nunito Sans for text and buttons, Lexend for headings and tabs. */
+  --font-sans: "Nunito Sans Variable", "Nunito Sans", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  --font-display: "Lexend Variable", "Lexend", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
-  --color-surface: oklch(0.17 0.006 260);
-  --color-panel: oklch(0.205 0.007 260);
-  --color-raised: oklch(0.25 0.009 260);
-  --color-line: oklch(0.3 0.01 260);
-  --color-muted: oklch(0.68 0.012 260);
-  --color-accent: oklch(0.78 0.13 75);
+  --color-void: #0b1621;
+  --color-surface: #151e2c;
+  /* Panel is the reference frost, rgba(210 233 247 / 4%), flattened onto surface so sticky cells stay opaque. */
+  --color-panel: #1d2634;
+  --color-raised: #1d3150;
+  --color-line: #36455c;
+  --color-muted: #9eb2c0;
+  /* Explicit steps instead of text-muted/NN, so every text level has a known contrast. */
+  --color-subtle: oklch(0.69 0.03 238);
+  --color-faint: oklch(0.575 0.03 240);
+  --color-accent: #79b8ff;
+  /* Frosty navy text and quieter link blues, applied through the stock class names. */
+  --color-zinc-100: #eaf6ff;
+  --color-zinc-200: #dce8eb;
+  --color-zinc-300: #b7cedd;
+  --color-sky-200: #cfe0f2;
+  --color-sky-300: #a0c4e8;
+  /* Button fills and frames: hytale.com's own values. */
+  --color-btn: #273349;
+  --color-btn-hover: #18283c;
+  --color-btn-press: #253f60;
+  --color-frame: #47516b;
+  --color-frame-hi: #576c95;
+  --color-frame-cta: #598ac3;
+  --color-cta-from: #465da9;
+  --color-cta-to: #4578aa;
+  --color-cta-hover: #20578e;
+  --color-cta-press: #2a74bd;
+  --color-focus: #7ba9d9;
+  --color-off: #39424d;
+  --color-off-frame: #464e58;
   --color-rarity-0: oklch(0.82 0.01 260);
   --color-rarity-1: oklch(0.78 0.16 145);
   --color-rarity-2: oklch(0.72 0.14 245);
   --color-rarity-3: oklch(0.7 0.18 310);
   --color-rarity-4: oklch(0.8 0.15 70);
   --color-rarity-5: oklch(0.85 0.1 200);
-  --color-rarity-6: oklch(0.65 0.2 25);
+  --color-rarity-6: oklch(0.69 0.19 22);
 }
 
 @layer base {
@@ -31,6 +58,11 @@
   body {
     @apply bg-surface text-zinc-200 antialiased;
     font-feature-settings: "tnum" 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
   }
   ::selection {
     @apply bg-accent/30;
@@ -49,8 +81,8 @@
 }
 
 @utility checkerboard {
-  background-color: oklch(0.22 0.006 260);
-  background-image: conic-gradient(oklch(0.26 0.006 260) 25%, transparent 0 50%, oklch(0.26 0.006 260) 0 75%, transparent 0);
+  background-color: var(--color-panel);
+  background-image: conic-gradient(var(--color-raised) 25%, transparent 0 50%, var(--color-raised) 0 75%, transparent 0);
   background-size: 16px 16px;
 }
 
@@ -61,7 +93,7 @@
 }
 
 @utility row-selected {
-  --row-tint: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  --row-tint: color-mix(in oklab, var(--color-accent) 16%, transparent);
   background-color: var(--row-tint);
 }
 
@@ -82,3 +114,159 @@
   box-shadow: inset -1px 0 0 var(--color-line);
 }
 
+/* Buttons, tabs, chips and tiles in hytale.com's style: its own button colours (no gold there), gold accents swapped for blue. */
+/* Look only. Callers set display, height, padding and font size, so these never fight layout utilities.
+   Variants only set --btn-* variables, so utility order in the output cannot matter. */
+@utility btn {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--btn-track, 0.01em);
+  color: var(--color-white);
+  background-color: var(--btn-bg, var(--color-btn));
+  background-image: var(--btn-image, none);
+  border-width: var(--btn-ring, 2px);
+  border-style: solid;
+  border-color: var(--btn-frame, var(--color-frame));
+  border-radius: 4px;
+  cursor: pointer;
+  /* The frame thickens inward on hover and press: a same-colour inset ring doubles the border. */
+  &:not(:disabled):hover {
+    background-color: var(--btn-bg-hover, var(--color-btn-hover));
+    background-image: none;
+    border-color: var(--btn-frame-hi, var(--btn-frame, var(--color-frame)));
+    box-shadow: inset 0 0 0 var(--btn-ring, 2px) var(--btn-frame-hi, var(--btn-frame, var(--color-frame)));
+  }
+  &:not(:disabled):active {
+    background-color: var(--btn-bg-press, var(--color-btn-press));
+    background-image: none;
+    border-color: var(--btn-frame-hi, var(--btn-frame, var(--color-frame)));
+    box-shadow: inset 0 0 0 var(--btn-ring, 2px) var(--btn-frame-hi, var(--btn-frame, var(--color-frame)));
+  }
+  /* Overrides the global :focus-visible rule in @layer base, because utilities sit in a later layer. */
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    cursor: not-allowed;
+    color: var(--color-muted);
+    background: var(--color-off);
+    border-color: var(--color-off-frame);
+    box-shadow: none;
+  }
+}
+
+@utility btn-primary {
+  --btn-bg: transparent;
+  --btn-image: linear-gradient(90deg, var(--color-cta-from), var(--color-cta-to));
+  --btn-frame: var(--color-frame-cta);
+  --btn-bg-hover: var(--color-cta-hover);
+  --btn-bg-press: var(--color-cta-press);
+}
+
+@utility btn-secondary {
+  --btn-frame-hi: var(--color-frame-hi);
+}
+
+@utility btn-ghost {
+  --btn-bg: transparent;
+  --btn-bg-hover: transparent;
+  --btn-bg-press: rgb(78 89 119 / 0.3);
+}
+
+/* Hytale's .button-small: 1px frame and 1px inset ring, slightly wider tracking. */
+@utility btn-sm {
+  --btn-ring: 1px;
+  --btn-track: 0.02em;
+}
+
+/* The hero CTA's detached outer ring (gold #816632 on hytale.com). */
+@utility btn-hero {
+  outline: 2px solid var(--color-frame-hi);
+  outline-offset: 2px;
+}
+
+@utility tab-list {
+  display: flex;
+  border-bottom: 1px solid var(--color-line);
+}
+
+@utility tab {
+  position: relative;
+  padding: 0.5rem 0.75rem;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  &:hover {
+    color: var(--color-white);
+  }
+  &:is([aria-selected="true"], [aria-current="page"]) {
+    color: var(--color-accent);
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.75rem;
+      bottom: -1px;
+      height: 1px;
+      background: var(--color-accent);
+    }
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+}
+
+/* Hytale's header link: indigo wash on hover, gradient text when current (gold there, blue here). */
+@utility nav-item {
+  border-radius: 0.375rem;
+  &:hover {
+    background-image: linear-gradient(0deg, rgb(99 110 209 / 0.15), rgb(50 56 107 / 0.15));
+  }
+  &:is([aria-current="page"]) {
+    background-image: linear-gradient(270deg, var(--color-sky-200), var(--color-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    @media (forced-colors: active) {
+      -webkit-text-fill-color: CanvasText;
+      background: none;
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Status badge shape. Tone classes supply border, background and text colour (border-x/70 bg-x/10 text-x). */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 4px;
+  padding: 0.125rem 0.5rem;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Media thumbnail frame: hover lights the edge and adds a soft glow (gold #d29f32 on hytale.com). */
+@utility tile-glow {
+  border-width: 1px;
+  border-style: solid;
+  border-color: var(--color-line);
+  transition: border-color 150ms, box-shadow 150ms;
+  &:hover {
+    border-color: var(--color-frame-cta);
+    box-shadow: 0 0 10px rgb(121 184 255 / 0.3);
+  }
+}

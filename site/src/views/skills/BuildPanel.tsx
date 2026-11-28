@@ -5,7 +5,7 @@ import { DEFAULT_BUILD, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/ski
 import { playableClasses, weaponChoices, weaponHasItems, type Character } from "../../lib/skills/character";
 import type { Skill, SkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
-import { AssetImage, Button, cx } from "../../ui/primitives";
+import { AssetImage, Button, buttonLook, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
 import { EntityLink } from "../detail/links";
 import { RankList } from "./RankList";
@@ -20,7 +20,7 @@ export function BuildPanel({ data, character, skills, onChange }: Props) {
       <ClassPicker data={data} character={character} onPick={(classKey) => set({ classKey, weapon: -1 })} />
       <Field label="Level" hint={`1 to ${MAX_LEVEL}`}>
         <div className="flex items-center gap-2">
-          <input type="range" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: Number(e.target.value) })} className="flex-1 accent-amber-400" aria-label="Level" />
+          <input type="range" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: Number(e.target.value) })} className="flex-1 accent-accent" aria-label="Level" />
           <input type="number" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: clampLevel(Number(e.target.value)) })} className="h-7 w-14 rounded-md border border-line bg-surface px-2 text-right font-mono" aria-label="Level value" />
         </div>
       </Field>
@@ -90,7 +90,8 @@ function ClassPicker({ data, character, onPick }: { data: SkillData; character: 
               key={c.entity.key}
               type="button"
               onClick={() => onPick(c.entity.key)}
-              className={cx("flex items-center gap-2 rounded-md border px-2 py-1.5 text-left", active ? "border-accent/60 bg-accent/15 text-accent" : "border-line bg-surface hover:bg-raised")}
+              aria-pressed={active}
+              className={cx(buttonLook(active ? "primary" : "secondary"), "btn-sm flex items-center gap-2 px-2 py-1.5 text-left text-[11px]")}
             >
               <AssetImage src={c.entity.icon ? imageUrl(snapshot.assets.url, c.entity.icon) : null} alt="" size={20} />
               <span className="truncate">{c.name}</span>
@@ -185,7 +186,7 @@ function Actions({ build, onChange }: { build: Build; onChange: (build: Build) =
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-1.5 flex items-baseline justify-between text-[10px] font-semibold tracking-widest text-muted/80 uppercase">
+      <h2 className="mb-1.5 flex items-baseline justify-between text-[10px] font-semibold tracking-widest text-subtle uppercase">
         {label}
         {hint && <span className="font-normal tracking-normal normal-case">{hint}</span>}
       </h2>
@@ -197,7 +198,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 export function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (checked: boolean) => void; label: string }) {
   return (
     <label className="flex cursor-pointer items-center gap-2 py-0.5 text-xs text-zinc-300">
-      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-amber-400" />
+      <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="accent-accent" />
       {label}
     </label>
   );

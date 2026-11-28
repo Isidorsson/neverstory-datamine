@@ -8,7 +8,7 @@ import { buildOrder, skippedSkills, type BuildOrder, type OrderStart, type SkipR
 import { skillTier } from "../../lib/skills/points";
 import { goalInfo, isGoal, type Goal } from "../../lib/skills/value";
 import { usePersistentState } from "../../ui/hooks";
-import { cx } from "../../ui/primitives";
+import { buttonClass, cx } from "../../ui/primitives";
 import { GoalPicker } from "./goals";
 import { OrderGrid } from "./OrderGrid";
 import { PointDetail } from "./PointDetail";
@@ -41,7 +41,7 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
         <GoalPicker goal={goal} onPick={choose(setGoal)} />
         <div className="flex gap-1" role="group" aria-label="Start from">
           {STARTS.map((s) => (
-            <button key={s.id} type="button" title={s.hint} onClick={() => choose(setStart)(s.id)} className={cx("rounded-md border px-2 py-1", start === s.id ? "border-accent/60 bg-accent/15 text-accent" : "border-line bg-surface hover:bg-raised")}>
+            <button key={s.id} type="button" title={s.hint} onClick={() => choose(setStart)(s.id)} aria-pressed={start === s.id} className={buttonClass(start === s.id ? "primary" : "secondary")}>
               {s.label}
             </button>
           ))}
@@ -95,7 +95,7 @@ function CopyOrder({ order }: { order: BuildOrder }) {
     }
   };
   return (
-    <button type="button" onClick={() => void copy()} disabled={!order.steps.length} className="ml-auto rounded-md border border-line px-2 py-1 text-muted hover:bg-raised hover:text-zinc-100 disabled:opacity-40">
+    <button type="button" onClick={() => void copy()} disabled={!order.steps.length} className={cx(buttonClass("ghost"), "ml-auto")}>
       {copied ? "Copied" : "Copy order as text"}
     </button>
   );

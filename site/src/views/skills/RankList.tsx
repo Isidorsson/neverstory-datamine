@@ -3,7 +3,7 @@ import type { Build } from "../../lib/skills/build";
 import { rankOf, weaponAllows, type Character } from "../../lib/skills/character";
 import type { Skill } from "../../lib/skills/data";
 import { earnedPoints, spentPoints } from "../../lib/skills/points";
-import { cx } from "../../ui/primitives";
+import { buttonClass, buttonLook, cx } from "../../ui/primitives";
 import { SkillIcon } from "./SkillIcon";
 
 type Props = { character: Character; skills: Skill[]; onChange: (build: Build) => void };
@@ -17,8 +17,8 @@ export function RankList({ character, skills, onChange }: Props) {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-1.5 text-xs text-muted">
-        <button type="button" onClick={() => all((s) => s.maxRank)} className="ml-auto rounded border border-line px-1.5 py-0.5 hover:bg-raised">Max all</button>
-        <button type="button" onClick={() => all(() => 0)} className="rounded border border-line px-1.5 py-0.5 hover:bg-raised">Clear</button>
+        <button type="button" onClick={() => all((s) => s.maxRank)} className={cx(buttonClass("ghost"), "ml-auto")}>Max all</button>
+        <button type="button" onClick={() => all(() => 0)} className={buttonClass("ghost")}>Clear</button>
       </div>
       {character.lineage.map((tier) => {
         const tierSkills = skills.filter((s) => (s.classKey ?? character.lineage[0]?.entity.key) === tier.entity.key);
@@ -63,7 +63,7 @@ type StepperProps = { name: string; rank: number; maxRank: number; onChange: (ra
 /** − / + with the rank between; Shift-click jumps to 0 or max. */
 function RankStepper({ name, rank, maxRank, onChange }: StepperProps) {
   const step = (delta: number) => (event: React.MouseEvent) => onChange(event.shiftKey ? (delta > 0 ? maxRank : 0) : rank + delta);
-  const button = "grid size-5 place-items-center rounded border border-line bg-surface text-[11px] hover:bg-raised disabled:opacity-30";
+  const button = cx(buttonLook(), "btn-sm grid size-5 place-items-center p-0 text-[11px]");
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs">
       <button type="button" className={button} disabled={rank <= 0} onClick={step(-1)} aria-label={`Lower ${name}`} title="Shift-click: 0">−</button>

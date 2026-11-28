@@ -72,7 +72,7 @@ function SetFilter({ column, entities, ctx, filter, onFilter }: { column: Column
       <div className="max-h-56 space-y-px overflow-y-auto">
         {options.map(([text, count]) => (
           <label key={text} className={cx("flex cursor-pointer items-center gap-2 rounded px-1.5 py-1 hover:bg-raised", selected.has(text) && "bg-accent/10")}>
-            <input type="checkbox" checked={selected.has(text)} onChange={() => toggle(text)} className="accent-amber-400" />
+            <input type="checkbox" checked={selected.has(text)} onChange={() => toggle(text)} className="accent-accent" />
             <span className="min-w-0 flex-1 truncate">{text || <em className="text-muted">empty</em>}</span>
             <span className="text-muted">{count}</span>
           </label>
@@ -96,7 +96,7 @@ function RangeFilter({ column, entities, filter, onFilter }: { column: Column; e
   return (
     <div>
       <div className="mb-1.5 font-medium text-muted">
-        Range {column.kind === "percent" && "(%)"} <span className="text-muted/60">· data spans {Number(lowest.toPrecision(5))} to {Number(highest.toPrecision(5))}</span>
+        Range {column.kind === "percent" && "(%)"} <span className="text-subtle">· data spans {Number(lowest.toPrecision(5))} to {Number(highest.toPrecision(5))}</span>
       </div>
       <div className="flex items-center gap-2">
         <input type="number" defaultValue={range.min ?? ""} placeholder="min" onChange={(e) => set("min", e.target.value)} className="h-7 w-full rounded border border-line bg-surface px-2 focus:border-accent/50 focus:outline-none" />

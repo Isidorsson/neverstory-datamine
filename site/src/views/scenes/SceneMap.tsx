@@ -8,7 +8,7 @@ export const CATEGORY_STYLE: Record<Category, { label: string; color: string }> 
   enemy: { label: "Enemies", color: "#f87171" },
   npc: { label: "NPCs", color: "#4ade80" },
   exit: { label: "Exits & portals", color: "#a78bfa" },
-  interactive: { label: "Interactive", color: "#fbbf24" },
+  interactive: { label: "Interactive", color: "#e2e8f0" },
   ambient: { label: "Ambient & effects", color: "#64748b" },
 };
 
@@ -58,9 +58,9 @@ export function SceneMap({ placed, shown, selected, labelOf, onSelect }: Props) 
           <g key={`${p.path}#${index}`} transform={`translate(${p.position[0]} ${-p.position[2]})`} onClick={() => onSelect(p.path)} className="cursor-pointer">
             <title>{`${label}\n${p.path}\n(${p.position.join(", ")})`}</title>
             {isSelected && <circle r={unit * 3.2} fill="none" stroke="white" strokeWidth={unit * 0.5} />}
-            <circle r={unit * (category === "ambient" ? 1.1 : 1.8)} fill={CATEGORY_STYLE[category].color} opacity={p.active ? 0.95 : 0.35} stroke="#0b0d12" strokeWidth={unit * 0.4} />
+            <circle r={unit * (category === "ambient" ? 1.1 : 1.8)} fill={CATEGORY_STYLE[category].color} opacity={p.active ? 0.95 : 0.35} className="stroke-void" strokeWidth={unit * 0.4} />
             {(category === "enemy" || category === "npc" || category === "exit" || isSelected) && (
-              <text y={-unit * 2.8} textAnchor="middle" fontSize={unit * 2.6} className={cx("pointer-events-none select-none", isSelected ? "fill-white" : "fill-zinc-300")} paintOrder="stroke" stroke="#0b0d12" strokeWidth={unit * 0.8}>
+              <text y={-unit * 2.8} textAnchor="middle" fontSize={unit * 2.6} className={cx("pointer-events-none select-none stroke-void", isSelected ? "fill-white" : "fill-zinc-300")} paintOrder="stroke" strokeWidth={unit * 0.8}>
                 {label}
               </text>
             )}
@@ -75,10 +75,10 @@ function Grid({ minX, maxX, minZ, maxZ, unit }: { minX: number; maxX: number; mi
   const step = niceStep((maxX - minX) / 8);
   const lines = [];
   for (let x = Math.ceil(minX / step) * step; x <= maxX; x += step) {
-    lines.push(<line key={`x${x}`} x1={x} x2={x} y1={-maxZ} y2={-minZ} stroke={x === 0 ? "#3f4655" : "#1f2430"} strokeWidth={unit * 0.25} />);
+    lines.push(<line key={`x${x}`} x1={x} x2={x} y1={-maxZ} y2={-minZ} className={x === 0 ? "stroke-line" : "stroke-raised"} strokeWidth={unit * 0.25} />);
   }
   for (let z = Math.ceil(minZ / step) * step; z <= maxZ; z += step) {
-    lines.push(<line key={`z${z}`} y1={-z} y2={-z} x1={minX} x2={maxX} stroke={z === 0 ? "#3f4655" : "#1f2430"} strokeWidth={unit * 0.25} />);
+    lines.push(<line key={`z${z}`} y1={-z} y2={-z} x1={minX} x2={maxX} className={z === 0 ? "stroke-line" : "stroke-raised"} strokeWidth={unit * 0.25} />);
   }
   return <g>{lines}</g>;
 }

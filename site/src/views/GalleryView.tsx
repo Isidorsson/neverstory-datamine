@@ -5,7 +5,7 @@ import { collectRefs } from "../lib/refs";
 import type { AssetEntry } from "../lib/schemas";
 import { useApp } from "../ui/context";
 import { usePersistentState } from "../ui/hooks";
-import { Badge, Button, cx, EmptyState, SearchInput, Section } from "../ui/primitives";
+import { Badge, Button, buttonClass, cx, EmptyState, SearchInput, Section } from "../ui/primitives";
 import { EntityLink } from "./detail/links";
 
 const IMAGE_FOLDERS = new Set<AssetFolder>(["sprites", "textures"]);
@@ -37,7 +37,7 @@ export function GalleryView({ folder, file }: { folder: string; file: string | u
           {isImage && (
             <label className="flex items-center gap-2 text-xs text-muted">
               Size
-              <input type="range" min={48} max={320} step={16} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-24 accent-amber-400" />
+              <input type="range" min={48} max={320} step={16} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-24 accent-accent" />
             </label>
           )}
         </div>
@@ -95,8 +95,8 @@ function AssetDetail({ folder, entry }: { folder: AssetFolder; entry: AssetEntry
         <h2 className="text-lg font-semibold break-all text-white">{entry.name}</h2>
         <p className="mt-1 font-mono text-[11px] text-muted">{entry.asset}{dimensions && ` · ${dimensions}`}</p>
         <div className="mt-3 flex gap-1.5">
-          <a href={url} download={entry.file}><Button>Download</Button></a>
-          <a href={url} target="_blank" rel="noreferrer"><Button>Open in new tab</Button></a>
+          <a href={url} download={entry.file} className={buttonClass()}>Download</a>
+          <a href={url} target="_blank" rel="noreferrer" className={buttonClass()}>Open in new tab</a>
         </div>
       </div>
       {IMAGE_FOLDERS.has(folder) && (

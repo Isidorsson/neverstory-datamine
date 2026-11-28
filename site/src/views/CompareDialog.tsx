@@ -25,7 +25,7 @@ export function CompareDialog({ entities, onClose }: { entities: Entity[]; onClo
       <div className="flex items-center gap-3 border-b border-line px-5 py-3">
         <h2 className="font-semibold text-white">Compare {entities.length}</h2>
         <label className="flex items-center gap-2 text-xs text-muted">
-          <input type="checkbox" checked={onlyDifferences} onChange={(e) => setOnlyDifferences(e.target.checked)} className="accent-amber-400" />
+          <input type="checkbox" checked={onlyDifferences} onChange={(e) => setOnlyDifferences(e.target.checked)} className="accent-accent" />
           Only fields that differ
         </label>
         <span className="text-xs text-muted">{shownPaths.length} fields</span>

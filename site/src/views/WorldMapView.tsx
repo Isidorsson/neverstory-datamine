@@ -22,9 +22,9 @@ export function WorldMapView() {
   return (
     <div className="flex h-full min-h-0 flex-col">
       {maps.length > 1 && (
-        <div className="flex gap-2 border-b border-line px-4 py-2">
+        <div className="tab-list px-2" role="tablist" aria-label="Maps">
           {maps.map((m, i) => (
-            <button key={m.key} type="button" onClick={() => setIndex(i)} className={i === index ? "text-accent" : "text-muted"}>{m.label}</button>
+            <button key={m.key} type="button" role="tab" aria-selected={i === index} onClick={() => setIndex(i)} className="tab">{m.label}</button>
           ))}
         </div>
       )}
@@ -57,7 +57,7 @@ function RegionMap({ map }: { map: Entity }) {
   const activeEntity = active ? roomEntity(active.room) : undefined;
   return (
     <div className="flex min-h-0 flex-1">
-      <div className="relative min-w-0 flex-1 overflow-auto bg-[#0b0d12] p-4">
+      <div className="relative min-w-0 flex-1 overflow-auto bg-void p-4">
         <div className="relative mx-auto" style={{ aspectRatio: `${width} / ${height}`, maxWidth: `min(100%, ${width}px)` }}>
           {image && <img src={image} alt={map.label} className="absolute inset-0 h-full w-full rounded-lg object-contain" />}
           <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
@@ -65,7 +65,7 @@ function RegionMap({ map }: { map: Entity }) {
               const from = roomsById.get(String(route.from));
               const to = roomsById.get(String(route.to));
               const points = [from?.position, ...asList(route.points).map(asPoint), to?.position].filter((p): p is Point => !!p);
-              return <polyline key={i} points={points.map((p) => `${p.x * width},${p.y * height}`).join(" ")} fill="none" stroke="#fde68a" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="8 6" />;
+              return <polyline key={i} points={points.map((p) => `${p.x * width},${p.y * height}`).join(" ")} fill="none" className="stroke-accent" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="8 6" />;
             })}
             {asList(map.record.areas).map((area, i) => {
               const p = asPoint(area.position);
@@ -81,7 +81,7 @@ function RegionMap({ map }: { map: Entity }) {
               return (
                 <g key={room.room} transform={`translate(${room.position.x * width} ${room.position.y * height})`} onClick={() => setSelected(room.room)} className="cursor-pointer">
                   <title>{entity?.label ?? room.room}</title>
-                  <circle r={isActive ? 16 : 11} fill={isActive ? "#fbbf24" : "#0f172a"} stroke="#fbbf24" strokeWidth={4} />
+                  <circle r={isActive ? 16 : 11} className={isActive ? "fill-accent stroke-accent" : "fill-void stroke-accent"} strokeWidth={4} />
                   <text y={-20} textAnchor="middle" fontSize={20} className="fill-white font-medium" paintOrder="stroke" stroke="#000" strokeWidth={5}>
                     {entity?.label ?? ""}
                   </text>

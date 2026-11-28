@@ -32,7 +32,7 @@ export function Backlinks({ entity }: { entity: Entity }) {
               {group.map((link, i) => (
                 <li key={`${link.from.key}-${i}`} className="flex items-center gap-2 text-sm">
                   <EntityLink entity={link.from} />
-                  <span className="ml-auto shrink-0 font-mono text-[10px] text-muted/70" title={link.path}>{fieldLabel(link.path)}</span>
+                  <span className="ml-auto shrink-0 font-mono text-[10px] text-subtle" title={link.path}>{fieldLabel(link.path)}</span>
                 </li>
               ))}
             </ul>
@@ -57,7 +57,7 @@ export function Placements({ entity }: { entity: Entity }) {
             <a href={href({ view: "scenes", scene })} className="text-sky-300 hover:underline">{scene.replace(/_/g, " ")}</a>
             <Badge>{list.length}×</Badge>
             {list.some((p) => !p.active) && <Badge tone="bad" title="Some are disabled in the scene">inactive</Badge>}
-            <span className="ml-auto truncate font-mono text-[10px] text-muted/70">{list[0]?.component}</span>
+            <span className="ml-auto truncate font-mono text-[10px] text-subtle">{list[0]?.component}</span>
           </li>
         ))}
       </ul>

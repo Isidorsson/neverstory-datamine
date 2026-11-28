@@ -41,7 +41,7 @@ export function DataTable({ rows, allRows, columns, sort, filters, selectedKey, 
           return (
             <tr key={entity.key} data-key={entity.key} className={cx("group", selected ? "row-selected" : "hover:row-hover")}>
               <td className={cx("border-b border-line/50 pl-3", selected && "shadow-[inset_2px_0_0] shadow-accent")}>
-                <input type="checkbox" checked={compare.has(entity.key)} onChange={() => onToggleCompare(entity.key)} title="Add to comparison" className={cx("accent-amber-400", !compare.has(entity.key) && "opacity-0 group-hover:opacity-60")} />
+                <input type="checkbox" checked={compare.has(entity.key)} onChange={() => onToggleCompare(entity.key)} title="Add to comparison" className={cx("accent-accent", !compare.has(entity.key) && "opacity-0 group-hover:opacity-60")} />
               </td>
               {columns.map((column) => (
                 <td key={column.id} className={cx("max-w-72 border-b border-line/50 px-2.5 py-1.5", NUMERIC.has(column.kind) && "text-right", column.kind === "label" && "sticky-name")}>
@@ -65,21 +65,21 @@ export function DataTable({ rows, allRows, columns, sort, filters, selectedKey, 
 function Cell({ entity, column, ctx }: { entity: Entity; column: Column; ctx: CellContext }) {
   const { snapshot } = useApp();
   const value = columnValue(entity, column.id);
-  if (value === null || value === undefined || value === "") return <span className="text-muted/40">·</span>;
+  if (value === null || value === undefined || value === "") return <span className="text-faint">·</span>;
   switch (column.kind) {
     case "icon":
       return <AssetImage src={entity.icon ? imageUrl(snapshot.assets.url, entity.icon) : null} alt="" size={26} />;
     case "ref":
       return typeof value === "string" ? <RefChip value={value} compact /> : null;
     case "bool":
-      return value ? <span className="text-emerald-400">✓</span> : <span className="text-muted/40">·</span>;
+      return value ? <span className="text-emerald-400">✓</span> : <span className="text-faint">·</span>;
     case "enum":
     case "flags":
       return <span className="text-sky-200">{cellText(entity, column, ctx)}</span>;
     case "number":
     case "percent":
     case "count":
-      return <span className={cx("font-mono text-[13px]", value === 0 && "text-muted/50")}>{cellText(entity, column, ctx)}</span>;
+      return <span className={cx("font-mono text-[13px]", value === 0 && "text-subtle")}>{cellText(entity, column, ctx)}</span>;
     default:
       return <span className="block truncate" title={String(value)}>{cellText(entity, column, ctx)}</span>;
   }
@@ -114,7 +114,7 @@ function HeaderCell({ column, index, allRows, ctx, sort, filter, onSort, onFilte
           {column.label}
           {direction && <span className="ml-1">{direction === "asc" ? "↑" : "↓"}</span>}
         </button>
-        <button type="button" popoverTarget={popoverId} title="Sort and filter" className={cx("rounded px-0.5 hover:bg-raised hover:text-white", filter ? "text-accent" : "text-muted/50")}>
+        <button type="button" popoverTarget={popoverId} title="Sort and filter" className={cx("rounded px-0.5 hover:bg-raised hover:text-white", filter ? "text-accent" : "text-subtle")}>
           {filter ? "●" : "▾"}
         </button>
       </span>

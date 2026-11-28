@@ -5,7 +5,7 @@ import type { Skill, SkillData } from "../../lib/skills/data";
 import { ranksAfter, runnersUp, type BuildOrder, type Ranks } from "../../lib/skills/order";
 import { nextPointLines, skillKind, skillLines } from "../../lib/skills/support";
 import { GOALS, goalInfo, improvement, type Goal } from "../../lib/skills/value";
-import { Badge, cx } from "../../ui/primitives";
+import { Badge, buttonClass, cx } from "../../ui/primitives";
 import { formatGain, formatValue, GoalDot } from "./goals";
 import { SkillIcon } from "./SkillIcon";
 
@@ -52,7 +52,7 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
                 <SkillIcon skill={r.skill} size={18} />
                 <span className="flex-1 text-zinc-300">{r.skill.name}</span>
                 <span className="font-mono text-xs text-muted">{formatGain(goal, r.gain)}</span>
-                <span className="w-10 text-right font-mono text-[11px] text-muted/70">{Math.round((r.gain / step.gain) * 100)}%</span>
+                <span className="w-10 text-right font-mono text-[11px] text-subtle">{Math.round((r.gain / step.gain) * 100)}%</span>
               </li>
             ))}
           </ul>
@@ -74,7 +74,7 @@ function BuildAtPoint({ skills, goal, order, point, onUse }: Pick<Props, "skills
     <section className="rounded-lg border border-line p-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-[11px] tracking-wide text-muted uppercase">Your build after {point} points</h3>
-        <button type="button" onClick={() => onUse(ranks)} className="rounded-md bg-accent px-3 py-1 text-sm font-semibold text-black hover:brightness-110">
+        <button type="button" onClick={() => onUse(ranks)} className={cx(buttonClass("primary"), "btn-hero")}>
           Use this build
         </button>
       </div>
@@ -85,7 +85,7 @@ function BuildAtPoint({ skills, goal, order, point, onUse }: Pick<Props, "skills
             <div key={g.id} className={cx("rounded-md border px-2.5 py-1.5", g.id === goal ? "border-accent/50" : "border-line")} title={g.hint}>
               <div className="flex items-center gap-1.5 text-[11px] text-muted"><GoalDot goal={g.id} />{g.label}</div>
               <div className="font-mono text-zinc-100">{formatValue(g.id, now?.[g.id] ?? 0)} <span className="text-[11px] text-muted">{g.unit}</span></div>
-              <div className={cx("font-mono text-[11px]", gain > 0 ? "text-emerald-300" : "text-muted/60")}>{gain > 0 ? formatGain(g.id, gain) : "no change"}</div>
+              <div className={cx("font-mono text-[11px]", gain > 0 ? "text-emerald-300" : "text-subtle")}>{gain > 0 ? formatGain(g.id, gain) : "no change"}</div>
             </div>
           );
         })}

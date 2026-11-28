@@ -4,7 +4,7 @@ import { sceneTreeUrl } from "../../lib/api";
 import { collectRefs } from "../../lib/refs";
 import type { Placed, Scene } from "../../lib/schemas";
 import { useApp } from "../../ui/context";
-import { Badge, cx, EmptyState, SearchInput, Section } from "../../ui/primitives";
+import { Badge, buttonClass, cx, EmptyState, SearchInput, Section } from "../../ui/primitives";
 import { FieldList } from "../../ui/values";
 import { EntityLink } from "../detail/links";
 import { categorize, CATEGORY_STYLE, SceneMap, type Category } from "./SceneMap";
@@ -87,13 +87,13 @@ function SceneDetail({ scene }: { scene: Scene }) {
       </header>
       <div className="flex flex-wrap gap-1.5 px-5 pb-2">
         {(Object.keys(CATEGORY_STYLE) as Category[]).map((category) => (
-          <button key={category} type="button" onClick={() => toggle(category)} className={cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs", shown.has(category) ? "border-line bg-raised text-zinc-200" : "border-transparent text-muted line-through")}>
+          <button key={category} type="button" onClick={() => toggle(category)} aria-pressed={shown.has(category)} className={cx(buttonClass(shown.has(category) ? "secondary" : "ghost"), !shown.has(category) && "text-subtle line-through")}>
             <span className="size-2 rounded-full" style={{ background: CATEGORY_STYLE[category].color }} />
             {CATEGORY_STYLE[category].label} <span className="text-muted">{counts.get(category) ?? 0}</span>
           </button>
         ))}
       </div>
-      <div className="mx-5 h-[26rem] overflow-hidden rounded-lg border border-line bg-[#0b0d12]">
+      <div className="mx-5 h-[26rem] overflow-hidden rounded-lg border border-line bg-void">
         <SceneMap placed={scene.placed} shown={shown} selected={selectedPath} labelOf={labelOf} onSelect={setSelectedPath} />
       </div>
       {selected && (

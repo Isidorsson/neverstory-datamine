@@ -36,7 +36,7 @@ export function RefChip({ value, compact }: { value: string; compact?: boolean }
   }
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs text-muted" title={ref.kind}>
-      <span className="text-muted/60">{ref.kind}:</span>
+      <span className="text-subtle">{ref.kind}:</span>
       <span className="truncate text-zinc-300">{ref.name}</span>
     </span>
   );
@@ -48,7 +48,7 @@ export function imageUrl(url: (kind: string, name: string) => string | null, ref
 }
 
 export function ValueView({ value, owner, depth = 0, hideEmpty = false }: { value: unknown; owner: Owner; depth?: number; hideEmpty?: boolean }) {
-  if (value === null || value === undefined || value === "") return <span className="text-muted/60">—</span>;
+  if (value === null || value === undefined || value === "") return <span className="text-subtle">—</span>;
   if (typeof value === "string") {
     if (parseRef(value)) return <RefChip value={value} />;
     return <span className={cx("break-words", value.length > 80 && "whitespace-pre-wrap text-zinc-300")}>{value}</span>;
@@ -72,7 +72,7 @@ function ScalarView({ value, owner }: { value: number | boolean; owner: Owner })
     return (
       <span className="inline-flex items-center gap-1.5">
         <Badge tone="info">{snapshot.typeInfo.enumLabel(info.enumType, number)}</Badge>
-        <span className="font-mono text-[10px] text-muted/60">{number}</span>
+        <span className="font-mono text-[10px] text-subtle">{number}</span>
       </span>
     );
   }
@@ -85,7 +85,7 @@ function ScalarView({ value, owner }: { value: number | boolean; owner: Owner })
 }
 
 function ArrayView({ items, owner, depth, hideEmpty }: { items: unknown[]; owner: Owner; depth: number; hideEmpty: boolean }) {
-  if (items.length === 0) return <span className="text-muted/60">none</span>;
+  if (items.length === 0) return <span className="text-subtle">none</span>;
   const objects = items.every((item) => item !== null && typeof item === "object" && !Array.isArray(item));
   if (!objects) {
     return (
@@ -142,7 +142,7 @@ function MiniTable({ rows, keys, owner }: { rows: Record<string, unknown>[]; key
 export function FieldList({ record, owner, depth = 0, hideEmpty = false, omit }: { record: Record<string, unknown>; owner: Owner; depth?: number; hideEmpty?: boolean; omit?: Set<string> }) {
   const { snapshot } = useApp();
   const entries = Object.entries(record).filter(([key, value]) => !key.startsWith("_") && !omit?.has(key) && !(hideEmpty && isEmpty(value)));
-  if (entries.length === 0) return <span className="text-muted/60">{hideEmpty ? "all empty" : "—"}</span>;
+  if (entries.length === 0) return <span className="text-subtle">{hideEmpty ? "all empty" : "—"}</span>;
   return (
     <dl className={cx("grid grid-cols-[minmax(7rem,max-content)_1fr] gap-x-4 gap-y-1.5 text-sm", depth > 0 && "border-l border-line pl-3")}>
       {entries.map(([key, value]) => {
@@ -151,11 +151,11 @@ export function FieldList({ record, owner, depth = 0, hideEmpty = false, omit }:
         return (
           <Fragment key={key}>
             {spec?.header && depth === 0 && (
-              <div className="col-span-2 mt-2 text-[10px] font-semibold tracking-wider text-accent/80 uppercase first:mt-0">{spec.header}</div>
+              <div className="col-span-2 mt-2 text-[10px] font-semibold tracking-wider text-accent uppercase first:mt-0">{spec.header}</div>
             )}
             <dt className="pt-0.5 text-xs text-muted" title={[key, spec?.type, spec?.tooltip].filter(Boolean).join(" · ")}>
               {humanize(key)}
-              {spec?.tooltip && <span className="ml-1 cursor-help text-muted/50">ⓘ</span>}
+              {spec?.tooltip && <span className="ml-1 cursor-help text-subtle">ⓘ</span>}
             </dt>
             <dd className="min-w-0">
               <ValueView value={value} owner={{ className: owner.className, path }} depth={depth} hideEmpty={hideEmpty} />

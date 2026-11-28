@@ -43,7 +43,7 @@ export function EntityDetail({ entity }: { entity: Entity }) {
         title="All fields"
         actions={
           <label className="flex cursor-pointer items-center gap-1.5 text-[11px] text-muted">
-            <input type="checkbox" checked={hideEmpty} onChange={(e) => setHideEmpty(e.target.checked)} className="accent-amber-400" />
+            <input type="checkbox" checked={hideEmpty} onChange={(e) => setHideEmpty(e.target.checked)} className="accent-accent" />
             Hide empty and zero
           </label>
         }
