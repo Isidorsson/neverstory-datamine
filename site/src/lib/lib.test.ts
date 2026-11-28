@@ -109,7 +109,8 @@ describe("router", () => {
       { view: "type", type: "EquipmentDefinition", key: "EQ_a b" },
       { view: "scenes", scene: "Rosetta_Beach" },
       { view: "gallery", folder: "sprites", file: "x.png" },
-      { view: "patchnotes", from: "0.1.49", to: "0.1.50" },
+      { view: "changelog", from: "0.1.49", to: "0.1.50" },
+      { view: "changelog" },
       { view: "overview" },
     ] as const) {
       expect(parseHash(toHash(route, "0.1.50"))).toEqual({ route, version: "0.1.50" });

@@ -1,24 +1,26 @@
-// What changed between two snapshots, computed from their data in the browser.
+// Any two snapshots side by side: every field that differs, computed from their data in the browser.
 import { Suspense, use, useState } from "react";
-import { getData } from "../lib/api";
-import { typeTitle } from "../lib/catalog";
-import { diffData, type FieldChange } from "../lib/diff";
-import { formatNumber } from "../lib/format";
-import { useApp } from "../ui/context";
-import { Badge, cx, EmptyState, SearchInput } from "../ui/primitives";
-import { EntityLink, fieldLabel } from "./detail/links";
+import { getData } from "../../lib/api";
+import { typeTitle } from "../../lib/catalog";
+import { diffData, type FieldChange } from "../../lib/diff";
+import { formatNumber } from "../../lib/format";
+import { useApp } from "../../ui/context";
+import { Badge, cx, EmptyState, SearchInput } from "../../ui/primitives";
+import { EntityLink, fieldLabel } from "../detail/links";
+import { Value } from "./Value";
 
-export function PatchNotesView({ from, to }: { from: string | undefined; to: string | undefined }) {
-  const { versions, version, go } = useApp();
+export function CompareView({ from, to }: { from: string | undefined; to: string | undefined }) {
+  const { versions, version, go, href } = useApp();
   const target = to ?? version;
   const targetIndex = versions.findIndex((v) => v.version === target); // versions are newest first
   const base = from ?? versions[targetIndex + 1]?.version ?? versions.find((v) => v.version !== target)?.version;
-  if (!base) return <EmptyState title="Only one snapshot">Patch notes need two versions. Run the pipeline again after the game updates.</EmptyState>;
-  const pick = (key: "from" | "to", value: string) => go({ view: "patchnotes", from: key === "from" ? value : base, to: key === "to" ? value : target });
+  if (!base) return <EmptyState title="Only one snapshot">Comparing needs two versions. Run the pipeline again after the game updates.</EmptyState>;
+  const pick = (key: "from" | "to", value: string) => go({ view: "changelog", from: key === "from" ? value : base, to: key === "to" ? value : target });
   return (
     <div className="flex h-full min-h-0 flex-col">
       <header className="flex flex-wrap items-center gap-3 border-b border-line px-5 py-3">
-        <h1 className="text-lg font-semibold text-white">Patch notes</h1>
+        <a href={href({ view: "changelog" })} className="text-sm text-sky-300 hover:underline">← Changelog</a>
+        <h1 className="text-lg font-semibold text-white">Compare versions</h1>
         <VersionSelect label="From" value={base} onChange={(v) => pick("from", v)} />
         <span className="text-muted">→</span>
         <VersionSelect label="To" value={target} onChange={(v) => pick("to", v)} />
@@ -115,11 +117,4 @@ function ChangeRow({ field }: { field: FieldChange }) {
       </td>
     </tr>
   );
-}
-
-function Value({ value }: { value: unknown }) {
-  if (value === undefined || value === null) return <span className="text-muted/60">none</span>;
-  if (typeof value === "number") return <span className="font-mono">{formatNumber(value)}</span>;
-  if (typeof value === "string") return <span className="whitespace-pre-wrap">{value}</span>;
-  return <span className="font-mono text-xs">{JSON.stringify(value)}</span>;
 }

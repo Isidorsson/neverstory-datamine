@@ -2,7 +2,7 @@
 import type { AssetFolder } from "./model";
 import type { Route } from "./router";
 
-export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "patchnotes" | "skills";
+export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills";
 
 export type NavItem =
   | { kind: "type"; type: string; title: string }
@@ -15,7 +15,7 @@ const view = (viewId: ViewId, title: string, folder?: AssetFolder): NavItem =>
   folder ? { kind: "view", view: viewId, title, folder } : { kind: "view", view: viewId, title };
 
 export const NAV_GROUPS: NavGroup[] = [
-  { title: "Start", items: [view("overview", "Overview"), view("patchnotes", "Patch notes")] },
+  { title: "Start", items: [view("overview", "Overview"), view("changelog", "Changelog")] },
   {
     title: "Items",
     items: [
@@ -67,8 +67,8 @@ export function navRoute(item: NavItem): Route {
   switch (item.view) {
     case "gallery":
       return { view: "gallery", folder: item.folder ?? "sprites" };
-    case "patchnotes":
-      return { view: "patchnotes" };
+    case "changelog":
+      return { view: "changelog" };
     case "skills":
       return { view: "skills", build: "" };
     default:

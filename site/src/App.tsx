@@ -10,7 +10,7 @@ import { useHotkeys } from "./ui/hooks";
 import { EmptyState } from "./ui/primitives";
 import { GalleryView } from "./views/GalleryView";
 import { OverviewView } from "./views/OverviewView";
-import { PatchNotesView } from "./views/PatchNotesView";
+import { ChangelogView } from "./views/changelog/ChangelogView";
 import { ScenesView } from "./views/scenes/ScenesView";
 import { SkillsView } from "./views/skills/SkillsView";
 import { TypeView } from "./views/TypeView";
@@ -63,8 +63,8 @@ function RouteView({ route }: { route: Route }) {
       return <WorldMapView />;
     case "gallery":
       return <GalleryView key={route.folder} folder={route.folder} file={route.file} />;
-    case "patchnotes":
-      return <PatchNotesView from={route.from} to={route.to} />;
+    case "changelog":
+      return <ChangelogView from={route.from} to={route.to} />;
     case "skills":
       return <SkillsView query={route.build} />;
     case "overview":

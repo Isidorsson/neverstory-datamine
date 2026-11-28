@@ -7,7 +7,7 @@ export type Route =
   | { view: "scenes"; scene?: string }
   | { view: "worldmap" }
   | { view: "gallery"; folder: string; file?: string }
-  | { view: "patchnotes"; from?: string; to?: string }
+  | { view: "changelog"; from?: string; to?: string }
   /** build: the planner's own query string (see lib/skills/build.ts). */
   | { view: "skills"; build: string };
 
@@ -28,8 +28,8 @@ export function parseHash(hash: string): AppLocation {
       return at({ view: "worldmap" });
     case "gallery":
       return at(withOptional({ view: "gallery", folder: rest[0] ?? "sprites" }, "file", rest[1]));
-    case "patch":
-      return at({ view: "patchnotes", ...optional("from", params.get("from")), ...optional("to", params.get("to")) });
+    case "changelog":
+      return at({ view: "changelog", ...optional("from", params.get("from")), ...optional("to", params.get("to")) });
     case "skills": {
       params.delete("v");
       return at({ view: "skills", build: params.toString() });
@@ -60,10 +60,10 @@ function routePath(route: Route, params: URLSearchParams): string {
       return "map";
     case "gallery":
       return route.file ? `gallery/${enc(route.folder)}/${enc(route.file)}` : `gallery/${enc(route.folder)}`;
-    case "patchnotes":
+    case "changelog":
       if (route.from) params.set("from", route.from);
       if (route.to) params.set("to", route.to);
-      return "patch";
+      return "changelog";
     case "skills":
       for (const [key, value] of new URLSearchParams(route.build)) params.set(key, value);
       return "skills";
