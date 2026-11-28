@@ -1,12 +1,13 @@
 // Type-specific detail sections: loot odds, item sources, spawns, quests, dialogue, shops, class skills.
 import type { ComponentType } from "react";
-import { formatNumber, formatOdds, formatPercent } from "../../lib/format";
+import { formatNumber, formatPercent } from "../../lib/format";
 import type { Entity, Snapshot } from "../../lib/model";
 import { parseRef } from "../../lib/refs";
 import { useApp } from "../../ui/context";
 import { Badge, Section } from "../../ui/primitives";
 import { RefChip } from "../../ui/values";
 import { EntityLink } from "./links";
+import { EquipmentLuckSection, LuckChance, LuckInput, LuckNote, luckOdds, OnePickNote, rowTakesLuck, useLuck } from "./luck";
 
 type SectionProps = { entity: Entity };
 
@@ -25,26 +26,35 @@ function LootTableView({ table }: { table: Entity }) {
   const { snapshot } = useApp();
   const record = table.record;
   const entries = list(record.entries).sort((a, b) => num(b.chance) - num(a.chance));
+  const { percent, luck, setPercent } = useLuck();
   return (
     <div className="space-y-2">
-      {num(record.goldChance) > 0 && (
-        <p className="text-sm">
-          <span className="text-amber-300">Gold</span> {formatNumber(num(record.goldMin))} to {formatNumber(num(record.goldMax))},{" "}
-          {formatPercent(num(record.goldChance))} of kills
-        </p>
-      )}
+      <div className="flex items-center gap-3">
+        {num(record.goldChance) > 0 && (
+          <p className="text-sm">
+            <span className="text-amber-300">Gold</span> {formatNumber(num(record.goldMin))} to {formatNumber(num(record.goldMax))},{" "}
+            {formatPercent(num(record.goldChance))} of kills
+          </p>
+        )}
+        <span className="ml-auto">
+          <LuckInput percent={percent} onChange={setPercent} />
+        </span>
+      </div>
+      <LuckNote luck={luck} />
+      <OnePickNote table={table} luck={luck} />
       <table className="w-full text-sm">
         <thead className="text-left text-xs text-muted">
           <tr>
             <th className="py-1 font-medium">Item</th>
             <th className="py-1 text-right font-medium">Qty</th>
-            <th className="py-1 text-right font-medium">Chance</th>
+            <th className="py-1 text-right font-medium">{luck > 0 ? "Chance → luck ≈" : "Chance"}</th>
             <th className="py-1 text-right font-medium">Odds</th>
           </tr>
         </thead>
         <tbody>
           {entries.map((entry, i) => {
             const item = entityOf(snapshot, entry.item);
+            const takesLuck = rowTakesLuck(table, item);
             const qty = num(entry.min) === num(entry.max) ? formatNumber(num(entry.min)) : `${num(entry.min)}–${num(entry.max)}`;
             return (
               <tr key={i} className="border-t border-line/50">
@@ -56,8 +66,8 @@ function LootTableView({ table }: { table: Entity }) {
                   </span>
                 </td>
                 <td className="py-1 text-right font-mono">{qty}</td>
-                <td className="py-1 text-right font-mono">{formatPercent(num(entry.chance))}</td>
-                <td className="py-1 text-right font-mono text-xs text-muted">{formatOdds(num(entry.chance)) ?? ""}</td>
+                <td className="py-1 text-right font-mono"><LuckChance chance={num(entry.chance)} luck={luck} takesLuck={takesLuck} /></td>
+                <td className="py-1 pl-2 text-right font-mono text-xs whitespace-nowrap text-muted">{luckOdds(num(entry.chance), luck, takesLuck)}</td>
               </tr>
             );
           })}
@@ -137,16 +147,18 @@ function ItemSourcesSection({ entity }: SectionProps) {
     price: list(l.from.record.items).find((i) => entityOf(snapshot, i.item) === entity)?.price,
   }));
   const quests = links.filter((l) => l.from.type === "QuestDefinition");
+  const { percent, luck, setPercent } = useLuck();
   if (!drops.length && !shops.length && !quests.length) return null;
   return (
-    <Section title="How to get it">
+    <Section title="How to get it" actions={drops.length > 0 && <LuckInput percent={percent} onChange={setPercent} />}>
+      {drops.length > 0 && <div className="mb-2"><LuckNote luck={luck} /></div>}
       <ul className="space-y-1.5 text-sm">
         {drops.map(({ enemy, table, entry }, i) => (
           <li key={`d${i}`} className="flex items-center gap-2">
             <Badge>drop</Badge>
             <EntityLink entity={enemy ?? table} />
-            <span className="ml-auto font-mono text-xs">{entry ? formatPercent(num(entry.chance)) : ""}</span>
-            <span className="w-24 text-right font-mono text-[11px] text-muted">{entry ? formatOdds(num(entry.chance)) ?? "" : ""}</span>
+            <span className="ml-auto font-mono text-xs">{entry ? <LuckChance chance={num(entry.chance)} luck={luck} takesLuck={rowTakesLuck(table, entity)} /> : ""}</span>
+            <span className="w-24 text-right font-mono text-[11px] text-muted">{entry ? luckOdds(num(entry.chance), luck, rowTakesLuck(table, entity)) : ""}</span>
           </li>
         ))}
         {shops.map(({ shop, price }) => (
@@ -164,6 +176,15 @@ function ItemSourcesSection({ entity }: SectionProps) {
         ))}
       </ul>
     </Section>
+  );
+}
+
+function EquipmentSection({ entity }: SectionProps) {
+  return (
+    <>
+      <ItemSourcesSection entity={entity} />
+      <EquipmentLuckSection entity={entity} />
+    </>
   );
 }
 
@@ -318,7 +339,7 @@ function NpcSection({ entity }: SectionProps) {
 export const SPECIAL_SECTIONS: Record<string, ComponentType<SectionProps>> = {
   LootTable: LootSection,
   EnemyDefinition: EnemySection,
-  EquipmentDefinition: ItemSourcesSection,
+  EquipmentDefinition: EquipmentSection,
   ItemDefinition: ItemSourcesSection,
   ConsumableDefinition: ItemSourcesSection,
   PetDefinition: ItemSourcesSection,
