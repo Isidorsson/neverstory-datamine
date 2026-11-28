@@ -7,7 +7,7 @@ import { useApp } from "../../ui/context";
 import { Badge, Section } from "../../ui/primitives";
 import { RefChip } from "../../ui/values";
 import { EntityLink } from "./links";
-import { EquipmentLuckSection, LuckChance, LuckInput, LuckNote, luckOdds, useLuck } from "./luck";
+import { EquipmentLuckSection, LuckChance, LuckInput, LuckNote, luckOdds, OnePickNote, rowTakesLuck, useLuck } from "./luck";
 
 type SectionProps = { entity: Entity };
 
@@ -41,6 +41,7 @@ function LootTableView({ table }: { table: Entity }) {
         </span>
       </div>
       <LuckNote luck={luck} />
+      <OnePickNote table={table} luck={luck} />
       <table className="w-full text-sm">
         <thead className="text-left text-xs text-muted">
           <tr>
@@ -53,6 +54,7 @@ function LootTableView({ table }: { table: Entity }) {
         <tbody>
           {entries.map((entry, i) => {
             const item = entityOf(snapshot, entry.item);
+            const takesLuck = rowTakesLuck(table, item);
             const qty = num(entry.min) === num(entry.max) ? formatNumber(num(entry.min)) : `${num(entry.min)}–${num(entry.max)}`;
             return (
               <tr key={i} className="border-t border-line/50">
@@ -64,8 +66,8 @@ function LootTableView({ table }: { table: Entity }) {
                   </span>
                 </td>
                 <td className="py-1 text-right font-mono">{qty}</td>
-                <td className="py-1 text-right font-mono"><LuckChance chance={num(entry.chance)} luck={luck} /></td>
-                <td className="py-1 pl-2 text-right font-mono text-xs whitespace-nowrap text-muted">{luckOdds(num(entry.chance), luck)}</td>
+                <td className="py-1 text-right font-mono"><LuckChance chance={num(entry.chance)} luck={luck} takesLuck={takesLuck} /></td>
+                <td className="py-1 pl-2 text-right font-mono text-xs whitespace-nowrap text-muted">{luckOdds(num(entry.chance), luck, takesLuck)}</td>
               </tr>
             );
           })}
@@ -155,8 +157,8 @@ function ItemSourcesSection({ entity }: SectionProps) {
           <li key={`d${i}`} className="flex items-center gap-2">
             <Badge>drop</Badge>
             <EntityLink entity={enemy ?? table} />
-            <span className="ml-auto font-mono text-xs">{entry ? <LuckChance chance={num(entry.chance)} luck={luck} /> : ""}</span>
-            <span className="w-24 text-right font-mono text-[11px] text-muted">{entry ? luckOdds(num(entry.chance), luck) : ""}</span>
+            <span className="ml-auto font-mono text-xs">{entry ? <LuckChance chance={num(entry.chance)} luck={luck} takesLuck={rowTakesLuck(table, entity)} /> : ""}</span>
+            <span className="w-24 text-right font-mono text-[11px] text-muted">{entry ? luckOdds(num(entry.chance), luck, rowTakesLuck(table, entity)) : ""}</span>
           </li>
         ))}
         {shops.map(({ shop, price }) => (

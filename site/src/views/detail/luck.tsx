@@ -3,6 +3,7 @@ import { formatOdds, formatPercent } from "../../lib/format";
 import {
   assumedDropChance,
   LUCK_CAP,
+  luckAppliesTo,
   luckLineChance,
   luckLineRange,
   rarityChance,
@@ -59,9 +60,18 @@ export function LuckNote({ luck }: { luck: number }) {
   );
 }
 
-/** "5%" or, with luck, "5% →" over "6.2%" (stacked to fit narrow detail panes). */
-export function LuckChance({ chance, luck }: { chance: number; luck: number }) {
+const ONE_PICK = "This boss gives each player exactly one piece of gear, so luck is not applied to its gear rows.";
+
+/** Whether luck can change this row: false for gear on a guaranteedGear boss table. */
+export function rowTakesLuck(table: Entity, item: Entity | undefined): boolean {
+  const isGear = item?.type === "EquipmentDefinition" && !(typeof item.record.cosmetic === "number" && item.record.cosmetic > 0);
+  return luckAppliesTo({ guaranteedGear: typeof table.record.guaranteedGear === "number" && table.record.guaranteedGear > 0, isGear });
+}
+
+/** "5%" or, with luck, "5% →" over "6.2%" (stacked to fit narrow detail panes). Rows luck can't touch stay as is. */
+export function LuckChance({ chance, luck, takesLuck = true }: { chance: number; luck: number; takesLuck?: boolean }) {
   if (luck <= 0) return <>{formatPercent(chance)}</>;
+  if (!takesLuck) return <span title={ONE_PICK}>{formatPercent(chance)} <span className="text-[11px] text-muted">· 1 pick</span></span>;
   return (
     <span title={ASSUMPTION} className="inline-flex flex-col items-end leading-tight whitespace-nowrap">
       <span className="text-[11px] text-muted">{formatPercent(chance)} →</span>
@@ -70,8 +80,13 @@ export function LuckChance({ chance, luck }: { chance: number; luck: number }) {
   );
 }
 
-export function luckOdds(chance: number, luck: number): string {
-  return formatOdds(assumedDropChance(chance, luck)) ?? "";
+export function luckOdds(chance: number, luck: number, takesLuck = true): string {
+  return formatOdds(takesLuck ? assumedDropChance(chance, luck) : chance) ?? "";
+}
+
+export function OnePickNote({ table, luck }: { table: Entity; luck: number }) {
+  if (luck <= 0 || !(typeof table.record.guaranteedGear === "number" && table.record.guaranteedGear > 0)) return null;
+  return <p className="text-xs text-muted">Gear rows marked “1 pick”: {ONE_PICK}</p>;
 }
 
 /** Body and underwear slots, which are character looks rather than dropped gear. */

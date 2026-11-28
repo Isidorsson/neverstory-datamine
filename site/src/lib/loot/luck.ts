@@ -60,6 +60,14 @@ export function assumedDropChance(baseChance: number, luck: number): number {
   return Math.min(1, Math.max(0, baseChance) * (1 + clampedLuck));
 }
 
+/**
+ * A guaranteedGear boss gives every player exactly one piece of gear (LootTable.guaranteedGear tooltip), so luck
+ * cannot raise its gear rows: they are shares of one pick. Other rows on such tables roll on their own.
+ */
+export function luckAppliesTo(row: { guaranteedGear: boolean; isGear: boolean }): boolean {
+  return !(row.guaranteedGear && row.isGear);
+}
+
 /** OfflineLoot.LineLevelScale: 0.75 at level 1, +0.25 per 14 levels, not capped above. */
 export function lineLevelScale(requiredLevel: number): number {
   return 0.75 + (0.25 * (Math.max(1, requiredLevel) - 1)) / 14;

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   assumedDropChance,
   lineLevelScale,
+  luckAppliesTo,
   luckLineChance,
   luckLineRange,
   rarityChance,
@@ -38,6 +39,17 @@ describe("assumedDropChance", () => {
   });
   test("never exceeds 100%", () => {
     expect(assumedDropChance(0.8, 1)).toBe(1);
+  });
+});
+
+describe("luckAppliesTo", () => {
+  test("normal tables take luck on every row", () => {
+    expect(luckAppliesTo({ guaranteedGear: false, isGear: true })).toBe(true);
+    expect(luckAppliesTo({ guaranteedGear: false, isGear: false })).toBe(true);
+  });
+  test("guaranteed-gear bosses skip luck on gear rows only", () => {
+    expect(luckAppliesTo({ guaranteedGear: true, isGear: true })).toBe(false);
+    expect(luckAppliesTo({ guaranteedGear: true, isGear: false })).toBe(true);
   });
 });
 
