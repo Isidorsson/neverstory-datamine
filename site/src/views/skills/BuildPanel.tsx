@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { formatNumber, formatPercent } from "../../lib/format";
 import { DEFAULT_BUILD, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/skills/build";
-import { playableClasses, weaponChoices, type Character } from "../../lib/skills/character";
+import { playableClasses, weaponChoices, weaponHasItems, type Character } from "../../lib/skills/character";
 import type { SkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
 import { AssetImage, Button, cx } from "../../ui/primitives";
@@ -26,10 +26,20 @@ export function BuildPanel({ data, character, onChange }: Props) {
       {weaponChoices(character.gameClass).length > 1 && (
         <Field label="Weapon">
           <div className="flex flex-wrap gap-1">
-            {weaponChoices(character.gameClass).map((w) => (
-              <Button key={w} active={character.weapon === w} onClick={() => set({ weapon: w })}>{data.weaponName(w)}</Button>
-            ))}
+            {weaponChoices(character.gameClass).map((w) => {
+              const real = weaponHasItems(data, w);
+              return (
+                <Button key={w} active={character.weapon === w} disabled={!real} onClick={() => set({ weapon: w })} title={real ? undefined : `The class can use it, but this version has no ${data.weaponName(w).toLowerCase()} items yet`}>
+                  {data.weaponName(w)}
+                </Button>
+              );
+            })}
           </div>
+          {weaponChoices(character.gameClass).some((w) => !weaponHasItems(data, w)) && (
+            <p className="mt-1 text-[11px] text-muted">
+              {weaponChoices(character.gameClass).filter((w) => !weaponHasItems(data, w)).map((w) => data.weaponName(w)).join(", ")}: no items in this version yet.
+            </p>
+          )}
         </Field>
       )}
       <Field label="Gear">

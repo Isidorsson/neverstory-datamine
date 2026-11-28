@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, type Build } from "./build";
-import { resolveCharacter } from "./character";
+import { availableWeapons, resolveCharacter, weaponHasItems } from "./character";
 import { fixture, skill } from "./fixture";
 import { nextPoints, planPoints } from "./planner";
-import { effectiveHp, goalScore, improvement, rankCurve, recoveryTime, upgrades, vitals } from "./value";
+import { bestWeapon, effectiveHp, goalScore, improvement, rankCurve, recoveryTime, upgrades, vitals } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
@@ -107,5 +107,25 @@ describe("upgrades", () => {
     expect(curve).toHaveLength(11);
     expect(curve[0]).toBe(0);
     expect(curve[10]).toBeGreaterThan(curve[1] ?? 0);
+  });
+});
+
+describe("weapons", () => {
+  const warriorClass = data.classes.find((c) => c.entity.key === "CLS_warrior");
+  if (!warriorClass) throw new Error("no warrior");
+  test("weapon types without items are not offered", () => {
+    expect(weaponHasItems(data, 1)).toBe(true);
+    expect(weaponHasItems(data, 2)).toBe(false);
+    expect(availableWeapons(data, { ...warriorClass, weapons: [1, 2] })).toEqual([1]);
+    expect(availableWeapons(data, { ...warriorClass, weapons: [2] })).toEqual([2]);
+  });
+  test("a build asking for an item-less weapon falls back to a real one", () => {
+    const character = resolveCharacter(data, { ...build({}), classKey: "CLS_warrior", weapon: 2 });
+    expect(character?.weapon).toBe(1);
+  });
+  test("best weapon is the one with more damage for the build", () => {
+    // Slash needs a sword; with it learned the sword wins, with only cleave learned the greatsword wins.
+    expect(bestWeapon(data, build({ slash: 10 }), warriorClass, { defense: 0 })).toBe(1);
+    expect(bestWeapon(data, build({ cleave: 10 }), warriorClass, { defense: 0 })).toBe(4);
   });
 });

@@ -1,8 +1,8 @@
 // What a build is worth for each goal (damage, survival, mana, recovery), and what one more rank of each skill adds.
 import type { Build } from "./build";
-import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
+import { availableWeapons, rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
 import { attackRow, basicAttackRow, isAttack, type DamageRow, type Target } from "./damage";
-import type { Skill, SkillData, StatusEffect } from "./data";
+import type { GameClass, Skill, SkillData, StatusEffect } from "./data";
 import {
   BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, HP_REGEN_OUT_OF_COMBAT, MANA_PER_LEVEL,
   MAX_MANA_SHIELD, MIN_DAMAGE_TAKEN, mitigation, MP_REGEN_IN_COMBAT, MP_REGEN_OUT_OF_COMBAT, perRank, REGEN_INTERVAL,
@@ -203,3 +203,11 @@ function isLearned(character: Character, skill: Skill): boolean {
   return rankOf(build, skill) > 0 && build.level >= skill.requiredLevel && weaponAllows(skill, character.weapon);
 }
 
+/** The class's weapon with the most damage per second for this build (same level, gear mode, ranks and target). */
+export function bestWeapon(data: SkillData, build: Build, gameClass: GameClass, target: Target): number {
+  const scored = availableWeapons(data, gameClass).map((weapon) => {
+    const character = resolveCharacter(data, { ...build, classKey: gameClass.entity.key, weapon, buffs: [] });
+    return { weapon, damage: character ? buildDamage(data, character, target) : 0 };
+  });
+  return scored.reduce((best, s) => (s.damage > best.damage ? s : best), scored[0] ?? { weapon: 0, damage: 0 }).weapon;
+}

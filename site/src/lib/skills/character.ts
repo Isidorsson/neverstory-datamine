@@ -29,6 +29,18 @@ export function weaponChoices(gameClass: GameClass): number[] {
   return main.length ? main : [0];
 }
 
+/** Whether this version has any wearable item of the weapon type. Unarmed always counts. */
+export function weaponHasItems(data: SkillData, weapon: number): boolean {
+  return weapon === 0 || data.gear.some((g) => !g.cosmetic && g.weaponType === weapon);
+}
+
+/** The class's main-hand weapons that have items in this version; all of them when none do. */
+export function availableWeapons(data: SkillData, gameClass: GameClass): number[] {
+  const choices = weaponChoices(gameClass);
+  const real = choices.filter((w) => weaponHasItems(data, w));
+  return real.length ? real : choices;
+}
+
 export function rankOf(build: Build, skill: Skill): number {
   const chosen = build.ranks[skill.id];
   return Math.min(skill.maxRank, Math.max(0, chosen ?? skill.maxRank));
@@ -70,7 +82,7 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
   const gameClass = classes.find((c) => c.entity.key === build.classKey) ?? classes[0];
   if (!gameClass) return null;
   const lineage = lineageOf(data, gameClass);
-  const choices = weaponChoices(gameClass);
+  const choices = availableWeapons(data, gameClass);
   const weapon = choices.includes(build.weapon) ? build.weapon : (choices[0] ?? 0);
   const gear = build.gear === "best" ? bestGear(data, lineage, build.level, weapon) : [];
   const gearStats = sumStats(gear.map((g) => g.stats));

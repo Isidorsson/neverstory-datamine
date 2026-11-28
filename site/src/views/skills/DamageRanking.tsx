@@ -1,10 +1,11 @@
 // Ranks attack skills (and basic attacks) for your build or every class side by side, at the ranks you choose.
 import { formatNumber } from "../../lib/format";
 import type { Build } from "../../lib/skills/build";
-import { playableClasses, resolveCharacter, skillsFor, weaponChoices, type Character } from "../../lib/skills/character";
+import { availableWeapons, playableClasses, resolveCharacter, skillsFor, type Character } from "../../lib/skills/character";
 import { attackRows, basicAttackRow, type Target } from "../../lib/skills/damage";
 import type { Skill, SkillData } from "../../lib/skills/data";
 import { highestRank, ranksAt, sharedRank } from "../../lib/skills/planner";
+import { bestWeapon } from "../../lib/skills/value";
 import { usePersistentState } from "../../ui/hooks";
 import { Button } from "../../ui/primitives";
 import { Toggle } from "./BuildPanel";
@@ -29,6 +30,7 @@ const isSort = (v: unknown): v is Sort =>
   COLUMNS.some((c) => c.id === v.column) && (v.dir === "asc" || v.dir === "desc");
 const isScope = (v: unknown): v is Scope => v === "build" || v === "all";
 const isBool = (v: unknown): v is boolean => typeof v === "boolean";
+type WeaponMode = "best" | "every";
 
 type Props = { data: SkillData; character: Character; skills: Skill[]; target: Target; onChange: (build: Build) => void };
 
@@ -37,9 +39,11 @@ export function DamageRanking({ data, character, skills, target, onChange }: Pro
   const [scope, setScope] = usePersistentState<Scope>("skills.scope", "build", isScope);
   const [showUnusable, setShowUnusable] = usePersistentState("skills.unusable", false, isBool);
   const [showBasic, setShowBasic] = usePersistentState("skills.basic", true, isBool);
+  const [everyWeapon, setEveryWeapon] = usePersistentState("skills.everyWeapon", false, isBool);
+  const hasWeaponChoice = playableClasses(data).some((c) => availableWeapons(data, c).length > 1);
   const build = character.build;
   const mine = scope === "build";
-  const rows = mine ? buildRows(data, character, skills, target) : everyClassRows(data, character, target);
+  const rows = mine ? buildRows(data, character, skills, target) : everyClassRows(data, character, target, everyWeapon && hasWeaponChoice ? "every" : "best");
   const visible = rows.filter((r) => (showBasic || r.skill) && (showUnusable || r.usable || (mine && r.learnable)));
   const sorted = sortRows(visible, sort);
   const hint = METRICS.find((m) => m.id === sort.column)?.hint ?? `Sorted by ${COLUMNS.find((c) => c.id === sort.column)?.label.toLowerCase()}`;
@@ -82,15 +86,16 @@ export function DamageRanking({ data, character, skills, target, onChange }: Pro
         <div className="ml-auto flex flex-wrap items-center gap-3">
           <Toggle checked={showBasic} onChange={setShowBasic} label="Show basic attacks" />
           <Toggle checked={showUnusable} onChange={setShowUnusable} label="Show skills you can't use yet" />
+          {!mine && hasWeaponChoice && <Toggle checked={everyWeapon} onChange={setEveryWeapon} label="Compare every weapon" />}
           <div className="flex gap-1" role="group" aria-label="Compare">
             <Button active={mine} onClick={() => setScope("build")}>My build</Button>
-            <Button active={!mine} onClick={() => setScope("all")} title="Every class and weapon at your level, gear and target">All classes</Button>
+            <Button active={!mine} onClick={() => setScope("all")} title="Every class with its best weapon, at your level, gear and target">All classes</Button>
           </div>
         </div>
       </div>
       <p className="text-xs text-muted">
         {hint}. Click a column header to sort by it, and the arrow by a row's number to see it at every rank.
-        {!mine && ` Every class uses ${build.compareRank === null ? "max ranks" : `rank ${build.compareRank}`} with your level, gear mode and target.`}
+        {!mine && ` Every class uses ${build.compareRank === null ? "max ranks" : `rank ${build.compareRank}`} and ${everyWeapon && hasWeaponChoice ? "each weapon it can use" : "its best weapon"}, with your level, gear mode and target.`}
       </p>
       {mine ? (
         <DamageByRankChart data={data} rows={rows} metric={chartMetric(sort.column)} target={target} />
@@ -107,18 +112,20 @@ function buildRows(data: SkillData, character: Character, skills: Skill[], targe
   return [basicAttackRow(character, data.constants, target), ...attackRows(character, skills, data.constants, target)].map((r) => ({ ...r, who, character }));
 }
 
-function everyClassRows(data: SkillData, character: Character, target: Target): RankedRow[] {
-  const { build } = character;
-  const ranks = build.compareRank === null ? {} : ranksAt(data.skills, build.compareRank);
-  return playableClasses(data).flatMap((gameClass) =>
-    weaponChoices(gameClass).flatMap((weapon) => {
-      const other = resolveCharacter(data, { ...build, classKey: gameClass.entity.key, weapon, ranks, buffs: [] });
+/** Each class at its best weapon (or every weapon with items), at the compare rank. Weapons with no items are skipped. */
+function everyClassRows(data: SkillData, character: Character, target: Target, mode: WeaponMode): RankedRow[] {
+  const ranks = character.build.compareRank === null ? {} : ranksAt(data.skills, character.build.compareRank);
+  const build = { ...character.build, ranks, buffs: [] };
+  return playableClasses(data).flatMap((gameClass) => {
+    const weapons = mode === "every" ? availableWeapons(data, gameClass) : [bestWeapon(data, build, gameClass, target)];
+    return weapons.flatMap((weapon) => {
+      const other = resolveCharacter(data, { ...build, classKey: gameClass.entity.key, weapon });
       if (!other) return [];
-      const who = weaponChoices(gameClass).length > 1 ? `${gameClass.name} · ${data.weaponName(weapon)}` : gameClass.name;
+      const who = weapon > 0 ? `${gameClass.name} · ${data.weaponName(weapon)}` : gameClass.name;
       const rows = [basicAttackRow(other, data.constants, target), ...attackRows(other, skillsFor(data, other.lineage), data.constants, target)];
       return rows.filter((r) => r.usable || r.note !== "Needs another weapon").map((r) => ({ ...r, key: `${who}:${r.key}`, who, character: other }));
-    }),
-  );
+    });
+  });
 }
 
 /** Basic attack and each attack skill, colored by their place in the list (basic first), so colors never follow rank. */
