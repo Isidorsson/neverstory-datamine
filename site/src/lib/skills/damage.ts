@@ -1,0 +1,198 @@
+// Damage numbers for a character: each attack skill, the basic attack for comparison, and what the next point buys.
+import { rankOf, weaponAllows, type Character } from "./character";
+import type { CombatConstants, Skill, Stance } from "./data";
+import {
+  cooldownAt,
+  expectedHit,
+  mitigation,
+  powerFor,
+  rankPower,
+  roundToInt,
+  type DamageType,
+} from "./formulas";
+
+export type Target = { defense: number };
+
+export type DamageRow = {
+  key: string;
+  skill: Skill | null;
+  name: string;
+  rank: number;
+  maxRank: number;
+  damageType: DamageType;
+  /** Tooltip damage of one hit before stats. */
+  basePerHit: number;
+  /** Expected damage of one hit after power, crit and the target's defense. */
+  perHit: number;
+  hits: number;
+  targetsHit: number;
+  perCast: number;
+  cooldown: number;
+  /** perCast / cooldown: damage per second if cast every time it is ready. */
+  perCooldown: number | null;
+  manaCost: number;
+  perMana: number | null;
+  /** Extra perCast and perCooldown from one more rank, null at max rank. */
+  nextPoint: { perCast: number; perCooldown: number | null } | null;
+  usable: boolean;
+  /** Level and weapon allow it, learned or not: a candidate for the next point. */
+  learnable: boolean;
+  note: string | null;
+};
+
+export const ATTACK_EFFECTS = new Set(["Strike", "Shot"]);
+
+export function isAttack(skill: Skill): boolean {
+  return ATTACK_EFFECTS.has(skill.effect) && (skill.damage > 0 || skill.damagePercent > 0);
+}
+
+/** One row per attack skill the class can learn, at the build's ranks. */
+export function attackRows(character: Character, skills: Skill[], constants: CombatConstants, target: Target): DamageRow[] {
+  return skills.filter(isAttack).map((skill) => attackRow(character, skill, constants, target));
+}
+
+export function attackRow(character: Character, skill: Skill, constants: CombatConstants, target: Target, rankOverride?: number): DamageRow {
+  const rank = rankOverride ?? rankOf(character.build, skill);
+  const shown = Math.max(1, rank);
+  const at = (r: number) => skillDamage(character, skill, constants, target, r);
+  const now = at(shown);
+  const next = shown < skill.maxRank ? at(shown + 1) : null;
+  const learnable = character.build.level >= skill.requiredLevel && weaponAllows(skill, character.weapon);
+  const usable = rank > 0 && learnable;
+  // The first point buys the whole rank-1 skill.
+  const nextPoint =
+    rank === 0
+      ? { perCast: now.perCast, perCooldown: now.perCooldown }
+      : next
+        ? { perCast: next.perCast - now.perCast, perCooldown: diff(next.perCooldown, now.perCooldown) }
+        : null;
+  return {
+    key: skill.entity.key,
+    skill,
+    name: skill.name,
+    rank,
+    maxRank: skill.maxRank,
+    damageType: skill.damageType,
+    ...now,
+    hits: skill.hits,
+    manaCost: skill.manaCost,
+    nextPoint,
+    usable,
+    learnable,
+    note: usabilityNote(character, skill, rank),
+  };
+}
+
+function skillDamage(character: Character, skill: Skill, constants: CombatConstants, target: Target, rank: number) {
+  const { build, stats, stance } = character;
+  const raw =
+    build.belt && skill.damagePercent > 0
+      ? Math.max(1, roundToInt((constants.weaponBase[stance] * skill.damagePercent) / 100))
+      : skill.damage;
+  const basePerHit = raw * (build.rankPower ? rankPower(rank) : 1);
+  const power = powerFor(stats, skill.damageType, skill.effect === "Shot");
+  const perHit = expectedHit(basePerHit, power, stats) * mitigation(target.defense, build.level, skill.damageType);
+  const targetsHit = Math.min(build.targets, targetCap(skill));
+  const perCast = perHit * skill.hits * targetsHit;
+  const cooldown = cooldownAt(skill, rank, stats.cooldownReduction);
+  return {
+    basePerHit,
+    perHit,
+    targetsHit,
+    perCast,
+    cooldown,
+    perCooldown: cooldown > 0 ? perCast / cooldown : null,
+    perMana: skill.manaCost > 0 ? perCast / skill.manaCost : null,
+  };
+}
+
+/** How many enemies one cast can hit (PlayerCombat target caps). */
+export function targetCap(skill: Skill): number {
+  if (skill.effect === "Strike") return skill.maxTargets > 0 ? skill.maxTargets : Number.POSITIVE_INFINITY;
+  if (skill.explosionRadius > 0) return skill.maxTargets > 0 ? skill.maxTargets : Number.POSITIVE_INFINITY;
+  if (skill.pierce > 0) return Math.max(1, skill.maxTargets);
+  return 1;
+}
+
+function usabilityNote(character: Character, skill: Skill, rank: number): string | null {
+  if (rank === 0) return "Not learned";
+  if (character.build.level < skill.requiredLevel) return `Needs level ${skill.requiredLevel}`;
+  if (!weaponAllows(skill, character.weapon)) return "Needs another weapon";
+  return null;
+}
+
+/** The weapon's basic attack in side-view rooms, as a sustained damage-per-second reference. */
+export function basicAttackRow(character: Character, constants: CombatConstants, target: Target): DamageRow {
+  const basic = basicAttack(character.stance, constants);
+  const { stats, build } = character;
+  const power = powerFor(stats, basic.type, basic.ranged);
+  const scale = (base: number) => expectedHit(base, power, stats) * mitigation(target.defense, build.level, basic.type);
+  const mainTargets = Math.min(build.targets, basic.maxTargets);
+  const splashTargets = Math.min(Math.max(0, build.targets - 1), basic.splashTargets);
+  const perCycle = basic.hits.reduce((total, hit) => total + scale(hit), 0) * mainTargets + scale(basic.splash) * splashTargets * basic.hits.length;
+  const perHit = scale(basic.hits[0] ?? 0);
+  return {
+    key: "@basic",
+    skill: null,
+    name: `Basic attack (${basic.label})`,
+    rank: 1,
+    maxRank: 1,
+    damageType: basic.type,
+    basePerHit: basic.hits[0] ?? 0,
+    perHit,
+    hits: basic.hits.length,
+    targetsHit: mainTargets,
+    perCast: perCycle,
+    cooldown: basic.cycleSeconds,
+    perCooldown: perCycle / basic.cycleSeconds,
+    manaCost: 0,
+    perMana: null,
+    nextPoint: null,
+    usable: true,
+    learnable: true,
+    note: basic.note,
+  };
+}
+
+type BasicAttack = {
+  label: string;
+  type: DamageType;
+  ranged: boolean;
+  hits: number[];
+  splash: number;
+  splashTargets: number;
+  maxTargets: number;
+  cycleSeconds: number;
+  note: string;
+};
+
+// PlayerCombat.cs:3169-3177 (melee combo, finisher x1.4), 1966-1969 (swing timing, two-handed x1.35), 1893-1924 (bow, wand).
+const FINISHER_MULTIPLIER = 1.4;
+const TWO_HANDED_SLOWDOWN = 1.35;
+const MELEE_MAX_TARGETS = 2;
+
+export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
+  if (stance === "Bow") {
+    return { label: "bow", type: "Physical", ranged: true, hits: [c.basicBow], splash: 0, splashTargets: 0, maxTargets: 1, cycleSeconds: c.bowTap, note: "One arrow per tap" };
+  }
+  if (stance === "Wand") {
+    return {
+      label: "wand", type: "Magic", ranged: false, hits: [c.basicWand], splash: roundToInt(c.basicWand * c.secondaryDamage),
+      splashTargets: c.wandSplashTargets, maxTargets: 1, cycleSeconds: c.wandTap, note: "Bolt per tap, chains to nearby enemies",
+    };
+  }
+  const base = stance === "Sword" || stance === "SwordShield" ? c.basicSword : c.weaponBase[stance];
+  const finisherBase = stance === "Unarmed" ? base : roundToInt(base * FINISHER_MULTIPLIER);
+  const hit = (b: number) => Math.max(1, roundToInt(b * c.meleeDamageScale));
+  const slow = stance === "TwoHanded" ? TWO_HANDED_SLOWDOWN : 1;
+  const cycleSeconds = ((c.tapInterval * 2 + c.finisherInterval) * slow) / c.meleeSpeed;
+  return {
+    label: stance === "TwoHanded" ? "greatsword" : stance === "Unarmed" ? "unarmed" : "sword",
+    type: "Physical", ranged: false, hits: [hit(base), hit(base), hit(finisherBase)], splash: 0, splashTargets: 0,
+    maxTargets: MELEE_MAX_TARGETS, cycleSeconds, note: "3-hit combo, hits up to 2 enemies",
+  };
+}
+
+function diff(a: number | null, b: number | null): number | null {
+  return a === null || b === null ? null : a - b;
+}

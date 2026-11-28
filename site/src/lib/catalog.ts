@@ -1,7 +1,8 @@
 // Sidebar structure and per-type defaults. Types not listed here still show under "Other data".
 import type { AssetFolder } from "./model";
+import type { Route } from "./router";
 
-export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "patchnotes";
+export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "patchnotes" | "skills";
 
 export type NavItem =
   | { kind: "type"; type: string; title: string }
@@ -29,6 +30,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: "Combat",
     items: [
+      view("skills", "Skill planner"),
       type("EnemyDefinition", "Enemies"),
       type("SkillDefinition", "Skills"),
       type("StatusEffectDefinition", "Effects"),
@@ -59,6 +61,20 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
 ];
+
+export function navRoute(item: NavItem): Route {
+  if (item.kind === "type") return { view: "type", type: item.type };
+  switch (item.view) {
+    case "gallery":
+      return { view: "gallery", folder: item.folder ?? "sprites" };
+    case "patchnotes":
+      return { view: "patchnotes" };
+    case "skills":
+      return { view: "skills", build: "" };
+    default:
+      return { view: item.view };
+  }
+}
 
 export const LISTED_TYPES = new Set(
   NAV_GROUPS.flatMap((group) => group.items.flatMap((item) => (item.kind === "type" ? [item.type] : []))),

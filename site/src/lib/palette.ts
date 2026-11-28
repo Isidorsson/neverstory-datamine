@@ -1,5 +1,5 @@
 // Global search for the command palette: entities, scenes, media and pages, ranked by match quality.
-import { NAV_GROUPS, typeTitle } from "./catalog";
+import { NAV_GROUPS, navRoute, typeTitle } from "./catalog";
 import type { Snapshot } from "./model";
 import type { Route } from "./router";
 
@@ -48,15 +48,7 @@ export function searchEverything(snapshot: Snapshot, rawQuery: string): PaletteR
 function pages(): PaletteResult[] {
   return NAV_GROUPS.flatMap((group) =>
     group.items.map((item): PaletteResult => {
-      const route: Route =
-        item.kind === "type"
-          ? { view: "type", type: item.type }
-          : item.view === "gallery"
-            ? { view: "gallery", folder: item.folder ?? "sprites" }
-            : item.view === "patchnotes"
-              ? { view: "patchnotes" }
-              : { view: item.view };
-      return { id: `page:${item.title}`, title: item.title, subtitle: `Go to · ${group.title}`, route, icon: null, score: 0 };
+      return { id: `page:${item.title}`, title: item.title, subtitle: `Go to · ${group.title}`, route: navRoute(item), icon: null, score: 0 };
     }),
   );
 }

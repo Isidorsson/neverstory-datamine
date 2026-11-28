@@ -1,5 +1,5 @@
 // Left navigation: grouped pages with counts, plus every other data type under "Other data".
-import { LISTED_TYPES, NAV_GROUPS, typeTitle, type NavItem } from "../lib/catalog";
+import { LISTED_TYPES, NAV_GROUPS, navRoute, typeTitle, type NavItem } from "../lib/catalog";
 import type { Route } from "../lib/router";
 import { useApp } from "../ui/context";
 import { cx } from "../ui/primitives";
@@ -13,7 +13,7 @@ export function Sidebar({ route }: { route: Route }) {
         <div key={group.title} className="mb-3">
           <div className="px-4 pb-1 text-[10px] font-semibold tracking-widest text-muted/70 uppercase">{group.title}</div>
           {group.items.filter((item) => isAvailable(item, snapshot)).map((item) => (
-            <NavLink key={item.title} href={href(itemRoute(item))} active={isActive(item, route)} count={count(item, snapshot)}>
+            <NavLink key={item.title} href={href(navRoute(item))} active={isActive(item, route)} count={count(item, snapshot)}>
               {item.title}
             </NavLink>
           ))}
@@ -40,13 +40,6 @@ function NavLink({ href, active, count, children }: { href: string; active: bool
       {count !== undefined && <span className={cx("text-[11px] tabular-nums", active ? "text-accent/80" : "text-muted/70")}>{count}</span>}
     </a>
   );
-}
-
-function itemRoute(item: NavItem): Route {
-  if (item.kind === "type") return { view: "type", type: item.type };
-  if (item.view === "gallery") return { view: "gallery", folder: item.folder ?? "sprites" };
-  if (item.view === "patchnotes") return { view: "patchnotes" };
-  return { view: item.view };
 }
 
 function isActive(item: NavItem, route: Route): boolean {

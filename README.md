@@ -71,6 +71,14 @@ bun run typecheck
 
 Every data type gets a sortable, filterable table with a detail panel: cross-links between records ("dropped by", "sold at", "reward from"), drop odds, where things are placed in scenes, and a JSON copy button. Search understands words, `"phrases"` and conditions such as `level>=10`, `slot:mainhand` or `critchance>5%`. Column menus sort, filter and hide columns, and your column and sort choices are remembered per type. Rows can be compared side by side or exported to CSV. `Ctrl+K` searches everything. `↑ ↓` / `j k` move through a table, and `/` focuses its search. The version picker switches snapshots, and Patch notes diffs any two.
 
+The **Skill planner** (`#/skills`) is a talent window plus rankings:
+
+- **Build:** pick a class, level, weapon, gear (none, or the best wearable per slot), a target enemy and how many enemies stand in reach. Then rank each skill with + / −.
+- **Damage ranking:** sorts attacks, basic attacks included, by damage per second of cooldown, per cast, per hit, per mana, or the gain from your next point. It can compare your build or every class side by side.
+- **Buffs, passives and sustain:** shows each skill's values at your rank, what it adds to damage, and buff uptime.
+- **Formulas:** the math mirrors the client code (`lib/skills/formulas.ts`, with file references). Online, the server has the final say.
+- **Sharing:** the URL holds the whole build.
+
 To publish a new game version: run `mine.ps1`, then `bun run export` in `site/`, commit and push. The workflow rebuilds the site.
 
 ## What's in the data

@@ -12,6 +12,7 @@ import { GalleryView } from "./views/GalleryView";
 import { OverviewView } from "./views/OverviewView";
 import { PatchNotesView } from "./views/PatchNotesView";
 import { ScenesView } from "./views/scenes/ScenesView";
+import { SkillsView } from "./views/skills/SkillsView";
 import { TypeView } from "./views/TypeView";
 import { WorldMapView } from "./views/WorldMapView";
 
@@ -64,6 +65,8 @@ function RouteView({ route }: { route: Route }) {
       return <GalleryView key={route.folder} folder={route.folder} file={route.file} />;
     case "patchnotes":
       return <PatchNotesView from={route.from} to={route.to} />;
+    case "skills":
+      return <SkillsView query={route.build} />;
     case "overview":
       return <OverviewView />;
   }

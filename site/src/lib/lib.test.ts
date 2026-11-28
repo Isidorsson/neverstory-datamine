@@ -124,3 +124,11 @@ test("compareVersions is numeric", () => {
   expect(compareVersions("0.1.10", "0.1.9")).toBeGreaterThan(0);
   expect(compareVersions("0.1.49", "0.1.49")).toBe(0);
 });
+
+describe("skills route", () => {
+  test("keeps the build query and the version apart", () => {
+    const location = parseHash("#/skills?c=CLS_mage&l=20&v=0.1.49");
+    expect(location).toEqual({ route: { view: "skills", build: "c=CLS_mage&l=20" }, version: "0.1.49" });
+    expect(toHash(location.route, "0.1.49")).toBe("#/skills?v=0.1.49&c=CLS_mage&l=20");
+  });
+});
