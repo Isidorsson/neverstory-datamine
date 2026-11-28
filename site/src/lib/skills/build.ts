@@ -7,27 +7,23 @@ export type Build = {
   level: number;
   /** WeaponType value; -1 means the class's first weapon. */
   weapon: number;
-  /** Skill id -> rank. Missing means max rank, 0 means not learned. */
+  /** Skill id -> rank. Missing or 0 means not learned. */
   ranks: Record<string, number>;
   gear: GearMode;
   /** Enemy key whose defense mitigates hits, or null for no armor. */
   target: string | null;
   /** Enemies standing in an area attack's reach. */
   targets: number;
-  /** Skill ids of buffs and passives counted as active. */
+  /** Skill ids of buffs counted as active. Internal: goalScore sets it to weigh each buff by its uptime; not in the URL. */
   buffs: string[];
   /** Apply the tooltip's +8% per rank to damage (the server is not confirmed to). */
   rankPower: boolean;
   /** Side-view rooms: skills deal a % of the weapon's base damage. Off: the flat damage value. */
   belt: boolean;
-  /** Rank every class is compared at in the all-classes ranking; null means max rank. */
-  compareRank: number | null;
 };
 
 export const MAX_LEVEL = 60;
 export const MAX_TARGETS = 8;
-/** Upper bound for rank inputs; each skill still caps at its own maxRank. */
-export const MAX_RANK = 99;
 
 export const DEFAULT_BUILD: Build = {
   classKey: "",
@@ -40,7 +36,6 @@ export const DEFAULT_BUILD: Build = {
   buffs: [],
   rankPower: true,
   belt: true,
-  compareRank: null,
 };
 
 export function parseBuild(query: string): Build {
@@ -53,10 +48,9 @@ export function parseBuild(query: string): Build {
     gear: p.get("g") === "none" ? "none" : "best",
     target: p.get("t") || null,
     targets: intIn(p.get("n"), 1, MAX_TARGETS, DEFAULT_BUILD.targets),
-    buffs: (p.get("b") ?? "").split(",").filter(Boolean),
+    buffs: [],
     rankPower: p.get("rp") !== "0",
     belt: p.get("m") !== "free",
-    compareRank: p.has("cr") ? intIn(p.get("cr"), 0, MAX_RANK, 0) : null,
   };
 }
 
@@ -66,15 +60,13 @@ export function serializeBuild(build: Build): string {
   if (build.classKey) p.set("c", build.classKey);
   if (build.level !== DEFAULT_BUILD.level) p.set("l", String(build.level));
   if (build.weapon !== DEFAULT_BUILD.weapon) p.set("w", String(build.weapon));
-  const ranks = Object.entries(build.ranks).map(([id, rank]) => `${id}:${rank}`).join(",");
+  const ranks = Object.entries(build.ranks).filter(([, rank]) => rank > 0).map(([id, rank]) => `${id}:${rank}`).join(",");
   if (ranks) p.set("r", ranks);
   if (build.gear !== DEFAULT_BUILD.gear) p.set("g", build.gear);
   if (build.target) p.set("t", build.target);
   if (build.targets !== DEFAULT_BUILD.targets) p.set("n", String(build.targets));
-  if (build.buffs.length) p.set("b", build.buffs.join(","));
   if (!build.rankPower) p.set("rp", "0");
   if (!build.belt) p.set("m", "free");
-  if (build.compareRank !== null) p.set("cr", String(build.compareRank));
   return p.toString();
 }
 

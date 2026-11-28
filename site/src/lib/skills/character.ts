@@ -43,7 +43,7 @@ export function availableWeapons(data: SkillData, gameClass: GameClass): number[
 
 export function rankOf(build: Build, skill: Skill): number {
   const chosen = build.ranks[skill.id];
-  return Math.min(skill.maxRank, Math.max(0, chosen ?? skill.maxRank));
+  return Math.min(skill.maxRank, Math.max(0, chosen ?? 0));
 }
 
 /** Classes a player can be: everything but the root class, or the root if it is all there is. */

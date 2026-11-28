@@ -1,12 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, parseBuild, serializeBuild, type Build } from "./build";
 import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
-import { attackRow, basicAttack, basicAttackRow, damageByRank, targetCap } from "./damage";
+import { attackRow, basicAttack, basicAttackRow, targetCap } from "./damage";
 import { readConstants } from "./data";
 import { fixture } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
-import { highestRank, planPoints, ranksAt, sharedRank } from "./planner";
-import { nextPointLines, skillLines, supportRows } from "./support";
+import { planPoints } from "./planner";
+import { nextPointLines, skillKind, skillLines } from "./support";
 
 describe("formulas", () => {
   test("rank power adds 8% per rank above 1", () => {
@@ -41,8 +41,11 @@ describe("formulas", () => {
 describe("build URL", () => {
   test("defaults serialize to nothing", () => expect(serializeBuild(DEFAULT_BUILD)).toBe(""));
   test("round-trips", () => {
-    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4, blink: 0 }, gear: "none", target: "EN_goblin", targets: 3, buffs: ["mana_shield"], rankPower: false, belt: false, compareRank: 3 };
+    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false };
     expect(parseBuild(serializeBuild(build))).toEqual(build);
+  });
+  test("unlearned skills stay out of the URL", () => {
+    expect(serializeBuild({ ...DEFAULT_BUILD, ranks: { a: 0, b: 2 } })).toBe("r=b%3A2");
   });
   test("clamps junk", () => {
     const build = parseBuild("l=999&n=-4&r=a:x,b:2");
@@ -67,11 +70,12 @@ describe("character", () => {
     expect(character && bestGear(data, character.lineage, 10, 1).map((g) => g.entity.key).sort()).toEqual(["EQ_hat", "EQ_sword"]);
     expect(character?.gearStats.attackPower).toBe(5);
   });
-  test("missing ranks mean max rank; passives feed crit; active buffs scale with rank", () => {
+  test("missing ranks mean not learned; passives feed crit; active buffs scale with rank", () => {
     const data = fixture();
     const eye = data.skills.find((s) => s.id === "eye");
-    expect(eye && rankOf(warrior, eye)).toBe(10);
-    const character = resolveCharacter(data, { ...warrior, buffs: ["cry"], ranks: { cry: 6 } });
+    expect(eye && rankOf(warrior, eye)).toBe(0);
+    expect(eye && rankOf({ ...warrior, ranks: { eye: 99 } }, eye)).toBe(10);
+    const character = resolveCharacter(data, { ...warrior, buffs: ["cry"], ranks: { cry: 6, eye: 10 } });
     expect(character?.bonuses.passiveCrit).toBe(14);
     expect(character?.bonuses.attackPercent).toBeCloseTo(10 * 1.4);
   });
@@ -102,17 +106,6 @@ describe("damage", () => {
     expect(row.usable).toBe(true);
     expect(targetCap(slash)).toBe(3);
   });
-  test("damage by rank starts at 0 and matches attackRow at each rank", () => {
-    const data = fixture();
-    const slash = data.skills.find((s) => s.id === "slash");
-    const character = resolveCharacter(data, warrior);
-    if (!slash || !character) throw new Error("fixture");
-    const curve = damageByRank(character, slash, data.constants, { defense: 0 }, "perCast");
-    expect(curve).toHaveLength(11);
-    expect(curve[0]).toBe(0);
-    expect(curve[4]).toBeCloseTo(attackRow(character, slash, data.constants, { defense: 0 }, 4).perCast);
-    expect(curve[10]).toBeGreaterThan(curve[1] ?? 0);
-  });
   test("an unlearned skill's next point is its whole rank-1 value", () => {
     const data = fixture();
     const slash = data.skills.find((s) => s.id === "slash");
@@ -126,7 +119,7 @@ describe("damage", () => {
   test("skills needing another weapon are flagged", () => {
     const data = fixture();
     const cleave = data.skills.find((s) => s.id === "cleave");
-    const character = resolveCharacter(data, warrior);
+    const character = resolveCharacter(data, { ...warrior, ranks: { cleave: 1 } });
     if (!cleave || !character) throw new Error("fixture");
     expect(attackRow(character, cleave, data.constants, { defense: 0 }).note).toBe("Needs another weapon");
   });
@@ -149,31 +142,9 @@ describe("support and tooltips", () => {
     expect(nextPointLines(slash, 1)[0]).toBe("+16% weapon damage");
     expect(nextPointLines(slash, 10)).toEqual([]);
   });
-  test("buffs report damage gain and uptime", () => {
-    const data = fixture();
-    const character = resolveCharacter(data, warrior);
-    if (!character) throw new Error("fixture");
-    const rows = supportRows(data, character, data.skills, { defense: 0 });
-    const cry = rows.find((r) => r.skill.id === "cry");
-    expect(cry?.uptime).toBeCloseTo(0.5);
-    expect(cry?.damageGain).toBeGreaterThan(0);
-    expect(rows.find((r) => r.skill.id === "eye")?.kind).toBe("Passive");
-  });
 });
 
 describe("planner", () => {
-  test("ranksAt caps each skill at its own max, and 'all max' is the empty map", () => {
-    const data = fixture();
-    const few = data.skills.map((s) => (s.id === "eye" ? { ...s, maxRank: 5 } : s));
-    expect(ranksAt(few, 7)).toMatchObject({ slash: 7, eye: 5 });
-    expect(ranksAt(few, highestRank(few))).toEqual({});
-  });
-  test("sharedRank reads a uniform build and reports mixed ones as null", () => {
-    const data = fixture();
-    expect(sharedRank({ ...warrior, ranks: ranksAt(data.skills, 4) }, data.skills)).toBe(4);
-    expect(sharedRank(warrior, data.skills)).toBe(10);
-    expect(sharedRank({ ...warrior, ranks: { slash: 2 } }, data.skills)).toBeNull();
-  });
   test("planPoints spends on damage only, best gain first, and reports leftovers", () => {
     const data = fixture();
     const plan = planPoints(data, warrior, 40, { defense: 0 });
@@ -185,5 +156,12 @@ describe("planner", () => {
     // The attack buff counts for its uptime whether or not it is ticked active.
     expect(plan.ranks.cry).toBe(10);
     expect(plan.leftover).toBe(10);
+  });
+});
+
+describe("skill kind", () => {
+  test("attacks, buffs and passives get their role", () => {
+    const kinds = Object.fromEntries(fixture().skills.map((s) => [s.id, skillKind(s)]));
+    expect(kinds).toEqual({ slash: "Attack", cleave: "Attack", cry: "Buff", eye: "Passive" });
   });
 });

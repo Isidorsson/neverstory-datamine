@@ -1,7 +1,6 @@
 // Non-damage skills (buffs, passives, rest, mobility) and per-rank tooltip lines, following DesertRPG.UI/SkillText.cs.
 import { formatNumber } from "../format";
-import { rankOf, resolveCharacter, scaledEffect, type Character } from "./character";
-import { basicAttackRow, type Target } from "./damage";
+import { scaledEffect } from "./character";
 import type { Skill, SkillData, StatusEffect } from "./data";
 import { cooldownAt, perRank, rankPower } from "./formulas";
 
@@ -92,42 +91,16 @@ function passiveLines(skill: Pick<Skill, "passive" | "passivePerRank">, rank: nu
   });
 }
 
-export type SupportRow = {
-  skill: Skill;
-  rank: number;
-  kind: "Buff" | "Passive" | "Sustain" | "Mobility" | "Control";
-  lines: string[];
-  /** How much this skill raises expected basic-attack damage, as a fraction (0.12 = +12%). */
-  damageGain: number | null;
-  /** Share of time a buff can be up when recast on cooldown. */
-  uptime: number | null;
-};
+export type SupportKind = "Buff" | "Passive" | "Sustain" | "Mobility" | "Control";
+export type SkillKind = SupportKind | "Attack";
 
-export function supportRows(data: SkillData, character: Character, skills: Skill[], target: Target): SupportRow[] {
-  return skills.flatMap((skill): SupportRow[] => {
-    const kind = supportKind(skill);
-    if (!kind) return [];
-    const rank = rankOf(character.build, skill);
-    const effect = skill.statusEffectKey ? data.effects.get(skill.statusEffectKey) : undefined;
-    const cooldown = cooldownAt(skill, Math.max(1, rank), character.stats.cooldownReduction);
-    return [{
-      skill,
-      rank,
-      kind,
-      lines: skillLines(skill, rank, data),
-      damageGain: kind === "Buff" || kind === "Passive" ? damageGain(data, character, skill, target) : null,
-      uptime: effect && effect.duration > 0 && cooldown > 0 ? Math.min(1, effect.duration / cooldown) : null,
-    }];
-  });
-}
-
-export type SkillKind = SupportRow["kind"] | "Attack";
+/** The skill's role, for labels: attack, buff, passive, sustain, mobility or control. */
 
 export function skillKind(skill: Skill): SkillKind {
   return skill.effect === "Strike" || skill.effect === "Shot" ? "Attack" : (supportKind(skill) ?? "Control");
 }
 
-function supportKind(skill: Skill): SupportRow["kind"] | null {
+function supportKind(skill: Skill): SupportKind | null {
   switch (skill.effect) {
     case "Buff":
       return "Buff";
@@ -144,20 +117,6 @@ function supportKind(skill: Skill): SupportRow["kind"] | null {
     default:
       return null;
   }
-}
-
-/** Compares the basic attack with and without this skill, holding everything else in the build fixed. */
-function damageGain(data: SkillData, character: Character, skill: Skill, target: Target): number | null {
-  const { build } = character;
-  const withBuffs = { ...build, buffs: [...new Set([...build.buffs, skill.id])], ranks: { ...build.ranks, [skill.id]: Math.max(1, rankOf(build, skill)) } };
-  const without = { ...build, buffs: build.buffs.filter((id) => id !== skill.id), ranks: { ...build.ranks, [skill.id]: 0 } };
-  const on = resolveCharacter(data, withBuffs);
-  const off = resolveCharacter(data, without);
-  if (!on || !off) return null;
-  const a = basicAttackRow(on, data.constants, target).perHit;
-  const b = basicAttackRow(off, data.constants, target).perHit;
-  const gain = b > 0 ? a / b - 1 : 0;
-  return Math.abs(gain) < 1e-9 ? null : gain;
 }
 
 function pct(fraction: number): string {

@@ -3,7 +3,7 @@ import { DEFAULT_BUILD, type Build } from "./build";
 import { availableWeapons, resolveCharacter, weaponHasItems } from "./character";
 import { fixture, skill } from "./fixture";
 import { nextPoints, planPoints } from "./planner";
-import { bestWeapon, effectiveHp, goalScore, improvement, rankCurve, recoveryTime, upgrades, vitals } from "./value";
+import { effectiveHp, goalScore, improvement, recoveryTime, upgrades, vitals } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
@@ -62,7 +62,7 @@ describe("vitals", () => {
 });
 
 describe("goal scores", () => {
-  test("buffs count for their uptime whatever the active ticks say", () => {
+  test("buffs count for their uptime, whatever build.buffs holds", () => {
     const off = goalScore(data, build({ slash: 1 }), { defense: 0 }, "damage") ?? 0;
     const withCry = goalScore(data, build({ slash: 1, cry: 1 }), { defense: 0 }, "damage") ?? 0;
     const ticked = goalScore(data, build({ slash: 1, cry: 1 }, { buffs: ["cry"] }), { defense: 0 }, "damage") ?? 0;
@@ -86,7 +86,8 @@ describe("upgrades", () => {
     expect(slash?.next).toBe(0);
   });
   test("maxed skills have no next point", () => {
-    const rows = upgrades(data, { ...build({}), ranks: {} }, { defense: 0 }, "survival");
+    const maxed = Object.fromEntries(data.skills.map((s) => [s.id, s.maxRank]));
+    const rows = upgrades(data, { ...build({}), ranks: maxed }, { defense: 0 }, "survival");
     expect(rows.every((r) => r.next === null && r.perPointToMax === null)).toBe(true);
   });
   test("the planner follows the goal", () => {
@@ -99,14 +100,6 @@ describe("upgrades", () => {
     const plan = nextPoints(data, build({ flow: 9 }), 3, { defense: 0 }, "mana");
     expect(plan.steps.map((s) => [s.skill.id, s.rank])).toEqual([["flow", 10]]);
     expect(plan.leftover).toBe(2);
-  });
-  test("rank curve starts at 0 and grows with rank", () => {
-    const tough = data.skills.find((s) => s.id === "tough");
-    if (!tough) throw new Error("no tough");
-    const curve = rankCurve(data, build({}), { defense: 0 }, "survival", tough);
-    expect(curve).toHaveLength(11);
-    expect(curve[0]).toBe(0);
-    expect(curve[10]).toBeGreaterThan(curve[1] ?? 0);
   });
 });
 
@@ -122,10 +115,5 @@ describe("weapons", () => {
   test("a build asking for an item-less weapon falls back to a real one", () => {
     const character = resolveCharacter(data, { ...build({}), classKey: "CLS_warrior", weapon: 2 });
     expect(character?.weapon).toBe(1);
-  });
-  test("best weapon is the one with more damage for the build", () => {
-    // Slash needs a sword; with it learned the sword wins, with only cleave learned the greatsword wins.
-    expect(bestWeapon(data, build({ slash: 10 }), warriorClass, { defense: 0 })).toBe(1);
-    expect(bestWeapon(data, build({ cleave: 10 }), warriorClass, { defense: 0 })).toBe(4);
   });
 });

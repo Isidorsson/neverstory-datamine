@@ -1,22 +1,23 @@
-// Left column of the planner: class, level, weapon, gear, target and calculation switches, plus the resulting stats.
+// Left column of the planner: who you are (class, level, weapon), your ranks, and the rarer settings folded away.
 import { useState } from "react";
 import { formatNumber, formatPercent } from "../../lib/format";
 import { DEFAULT_BUILD, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/skills/build";
 import { playableClasses, weaponChoices, weaponHasItems, type Character } from "../../lib/skills/character";
-import type { SkillData } from "../../lib/skills/data";
+import type { Skill, SkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
 import { AssetImage, Button, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
 import { EntityLink } from "../detail/links";
+import { RankList } from "./RankList";
 
-type Props = { data: SkillData; character: Character; onChange: (build: Build) => void };
+type Props = { data: SkillData; character: Character; skills: Skill[]; onChange: (build: Build) => void };
 
-export function BuildPanel({ data, character, onChange }: Props) {
+export function BuildPanel({ data, character, skills, onChange }: Props) {
   const { build } = character;
   const set = (patch: Partial<Build>) => onChange({ ...build, ...patch });
   return (
     <aside className="flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-r border-line bg-panel/30 p-4 text-sm">
-      <ClassPicker data={data} character={character} onPick={(classKey) => set({ classKey, weapon: -1, buffs: [] })} />
+      <ClassPicker data={data} character={character} onPick={(classKey) => set({ classKey, weapon: -1 })} />
       <Field label="Level" hint={`1 to ${MAX_LEVEL}`}>
         <div className="flex items-center gap-2">
           <input type="range" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: Number(e.target.value) })} className="flex-1 accent-amber-400" aria-label="Level" />
@@ -42,28 +43,36 @@ export function BuildPanel({ data, character, onChange }: Props) {
           )}
         </Field>
       )}
-      <Field label="Gear">
-        <div className="flex gap-1">
-          <Button active={build.gear === "best"} onClick={() => set({ gear: "best" })} title="Highest damage item per slot you can wear at this level">Best for level</Button>
-          <Button active={build.gear === "none"} onClick={() => set({ gear: "none" })}>None</Button>
+      <Field label="Your ranks">
+        <RankList character={character} skills={skills} onChange={onChange} />
+      </Field>
+      <details className="border-t border-line pt-3">
+        <summary className="cursor-pointer text-xs text-muted hover:text-zinc-200">Gear, target and calculation</summary>
+        <div className="mt-3 space-y-4">
+          <Field label="Gear">
+            <div className="flex gap-1">
+              <Button active={build.gear === "best"} onClick={() => set({ gear: "best" })} title="Highest damage item per slot you can wear at this level">Best for level</Button>
+              <Button active={build.gear === "none"} onClick={() => set({ gear: "none" })}>None</Button>
+            </div>
+            {character.gear.length > 0 && (
+              <ul className="mt-2 space-y-1 text-xs">
+                {character.gear.map((g) => (
+                  <li key={g.entity.key} className="flex items-center gap-2">
+                    <span className="w-16 shrink-0 text-muted">{data.slotName(g.slot)}</span>
+                    <EntityLink entity={g.entity} size={16} />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Field>
+          <TargetPicker build={build} onChange={set} />
+          <Field label="Calculation">
+            <Toggle checked={build.rankPower} onChange={(rankPower) => set({ rankPower })} label="+8% damage per rank (tooltip)" />
+            <Toggle checked={build.belt} onChange={(belt) => set({ belt })} label="Side-view rooms (% weapon damage)" />
+          </Field>
+          <Stats character={character} />
         </div>
-        {character.gear.length > 0 && (
-          <ul className="mt-2 space-y-1 text-xs">
-            {character.gear.map((g) => (
-              <li key={g.entity.key} className="flex items-center gap-2">
-                <span className="w-16 shrink-0 text-muted">{data.slotName(g.slot)}</span>
-                <EntityLink entity={g.entity} size={16} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Field>
-      <TargetPicker build={build} onChange={set} />
-      <Field label="Calculation">
-        <Toggle checked={build.rankPower} onChange={(rankPower) => set({ rankPower })} label="+8% damage per rank (tooltip)" />
-        <Toggle checked={build.belt} onChange={(belt) => set({ belt })} label="Side-view rooms (% weapon damage)" />
-      </Field>
-      <Stats character={character} />
+      </details>
       <Actions build={build} onChange={onChange} />
     </aside>
   );

@@ -1,8 +1,8 @@
 // What a build is worth for each goal (damage, survival, mana, recovery), and what one more rank of each skill adds.
 import type { Build } from "./build";
-import { availableWeapons, rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
+import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
 import { attackRow, basicAttackRow, isAttack, type DamageRow, type Target } from "./damage";
-import type { GameClass, Skill, SkillData, StatusEffect } from "./data";
+import type { Skill, SkillData, StatusEffect } from "./data";
 import {
   BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, HP_REGEN_OUT_OF_COMBAT, MANA_PER_LEVEL,
   MAX_MANA_SHIELD, MIN_DAMAGE_TAKEN, mitigation, MP_REGEN_IN_COMBAT, MP_REGEN_OUT_OF_COMBAT, perRank, REGEN_INTERVAL,
@@ -105,15 +105,6 @@ export function buildDamage(data: SkillData, character: Character, target: Targe
   return rows.filter((r) => r.usable).reduce((total, r) => total + (r.perCooldown ?? 0), 0);
 }
 
-/** Mana per minute spent casting every usable attack skill on cooldown. */
-export function rotationManaPerMinute(data: SkillData, character: Character, target: Target): number {
-  const skills = skillsFor(data, character.lineage).filter(isAttack);
-  return skills
-    .map((s) => attackRow(character, s, data.constants, target))
-    .filter((r) => r.usable && r.cooldown > 0)
-    .reduce((total, r) => total + (r.manaCost * 60) / r.cooldown, 0);
-}
-
 export function enemyLevel(build: Build, target: Target): number {
   return target.level ?? build.level;
 }
@@ -139,7 +130,7 @@ export function effectUptimes(data: SkillData, character: Character): { skill: S
 
 /**
  * The build's value for a goal, as an average over a fight: each buff counts for the share of time it is up,
- * whatever the build panel's "active" ticks say. Null when the build does not resolve.
+ * whatever build.buffs holds. Null when the build does not resolve.
  */
 export function goalScore(data: SkillData, build: Build, target: Target, goal: Goal): number | null {
   const base = resolveCharacter(data, { ...build, buffs: [] });
@@ -151,6 +142,12 @@ export function goalScore(data: SkillData, build: Build, target: Target, goal: G
     if (on) total += uptime * (rawScore(data, on, target, goal) - without);
   }
   return total;
+}
+
+/** goalScore for all four goals at once. */
+export function goalScores(data: SkillData, build: Build, target: Target): Record<Goal, number> {
+  const score = (goal: Goal) => goalScore(data, build, target, goal) ?? 0;
+  return { damage: score("damage"), survival: score("survival"), mana: score("mana"), recovery: score("recovery") };
 }
 
 /** Goal-aware improvement from one score to another: positive is better, for recovery that means faster. */
@@ -191,23 +188,7 @@ export function upgrades(data: SkillData, build: Build, target: Target, goal: Go
   });
 }
 
-/** What the skill gives at every rank from 0 to max, with the rest of the build held as it is. */
-export function rankCurve(data: SkillData, build: Build, target: Target, goal: Goal, skill: Skill): number[] {
-  const at = (rank: number) => goalScore(data, { ...build, ranks: { ...build.ranks, [skill.id]: rank } }, target, goal) ?? 0;
-  const base = at(0);
-  return Array.from({ length: skill.maxRank + 1 }, (_, rank) => (rank === 0 ? 0 : improvement(goal, base, at(rank))));
-}
-
 function isLearned(character: Character, skill: Skill): boolean {
   const { build } = character;
   return rankOf(build, skill) > 0 && build.level >= skill.requiredLevel && weaponAllows(skill, character.weapon);
-}
-
-/** The class's weapon with the most damage per second for this build (same level, gear mode, ranks and target). */
-export function bestWeapon(data: SkillData, build: Build, gameClass: GameClass, target: Target): number {
-  const scored = availableWeapons(data, gameClass).map((weapon) => {
-    const character = resolveCharacter(data, { ...build, classKey: gameClass.entity.key, weapon, buffs: [] });
-    return { weapon, damage: character ? buildDamage(data, character, target) : 0 };
-  });
-  return scored.reduce((best, s) => (s.damage > best.damage ? s : best), scored[0] ?? { weapon: 0, damage: 0 }).weapon;
 }

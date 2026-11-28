@@ -1,29 +1,15 @@
-// Skill planner: pick a class, level, weapon and ranks, then see talents, damage rankings and support value.
+// Skill planner: who you are on the left, and on the right the order to spend skill points in for one goal.
 import { parseBuild, serializeBuild, type Build } from "../../lib/skills/build";
 import { playableClasses, resolveCharacter, skillsFor } from "../../lib/skills/character";
 import type { Target } from "../../lib/skills/damage";
 import { loadSkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
-import { usePersistentState } from "../../ui/hooks";
-import { cx, EmptyState } from "../../ui/primitives";
+import { EmptyState } from "../../ui/primitives";
+import { BuildOrderView } from "./BuildOrderView";
 import { BuildPanel } from "./BuildPanel";
-import { DamageRanking } from "./DamageRanking";
-import { SupportList } from "./SupportList";
-import { TalentWindow } from "./TalentWindow";
-import { UpgradeView } from "./UpgradeView";
-
-const TABS = [
-  { id: "talents", label: "Talents" },
-  { id: "upgrades", label: "Best next point" },
-  { id: "damage", label: "Damage ranking" },
-  { id: "support", label: "Buffs, passives & sustain" },
-] as const;
-type TabId = (typeof TABS)[number]["id"];
-const isTab = (value: unknown): value is TabId => TABS.some((t) => t.id === value);
 
 export function SkillsView({ query }: { query: string }) {
   const app = useApp();
-  const [tab, setTab] = usePersistentState<TabId>("skills.tab", "talents", isTab);
   const data = loadSkillData(app.snapshot);
   const parsed = parseBuild(query);
   const build: Build = parsed.classKey ? parsed : { ...parsed, classKey: playableClasses(data)[0]?.entity.key ?? "" };
@@ -33,8 +19,7 @@ export function SkillsView({ query }: { query: string }) {
   }
   const update = (next: Build) => app.go({ view: "skills", build: serializeBuild(next) }, { replace: true });
   const skills = skillsFor(data, character.lineage);
-  const targetEntity = build.target ? app.snapshot.byKey.get(build.target) : undefined;
-  const record = targetEntity?.record;
+  const record = build.target ? app.snapshot.byKey.get(build.target)?.record : undefined;
   const target: Target = {
     defense: typeof record?.defense === "number" ? record.defense : 0,
     level: typeof record?.level === "number" ? record.level : undefined,
@@ -43,30 +28,14 @@ export function SkillsView({ query }: { query: string }) {
 
   return (
     <div className="flex h-full min-h-0">
-      <BuildPanel data={data} character={character} onChange={update} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line px-5 pt-3">
+      <BuildPanel data={data} character={character} skills={skills} onChange={update} />
+      <div className="min-w-0 flex-1 overflow-y-auto px-5 py-4">
+        <header className="mb-3 flex flex-wrap items-baseline gap-x-3">
           <h1 className="text-lg font-semibold text-white">Skill planner</h1>
-          <nav className="flex gap-1" aria-label="Planner sections">
-            {TABS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                className={cx("-mb-px border-b-2 px-3 py-2 text-sm", tab === t.id ? "border-accent font-medium text-accent" : "border-transparent text-muted hover:text-zinc-200")}
-              >
-                {t.label}
-              </button>
-            ))}
-          </nav>
+          <p className="text-sm text-muted">Pick what you want more of, and the planner lays out which skill to put each point in. Click a point to see why.</p>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
-          <Caveat />
-          {tab === "talents" && <TalentWindow data={data} character={character} skills={skills} onChange={update} />}
-          {tab === "upgrades" && <UpgradeView data={data} character={character} skills={skills} target={target} onChange={update} />}
-          {tab === "damage" && <DamageRanking data={data} character={character} skills={skills} target={target} onChange={update} />}
-          {tab === "support" && <SupportList data={data} character={character} skills={skills} target={target} onChange={update} />}
-        </div>
+        <Caveat />
+        <BuildOrderView data={data} character={character} skills={skills} target={target} onChange={update} />
       </div>
     </div>
   );
@@ -81,7 +50,7 @@ function Caveat() {
         <li>Online, the server computes final damage and may differ. The tooltip's +8% per rank is applied by default; turn it off in the build panel if you think the server ignores it.</li>
         <li>"Per second" means per second of cooldown: the most a skill adds if cast every time it is ready. Animation length is not in the data, so casting time is not counted.</li>
         <li>Base attack and spell power are 6 + 2 per level, plus gear. Class stat bonuses from the server are not included.</li>
-        <li>Best next point counts each buff for the share of time it can be kept up (duration ÷ cooldown), whatever the "active" ticks say. Survival assumes physical hits from an enemy at the target's level (your level with no target). Dodge is not counted: the client never applies it.</li>
+        <li>The build order counts each buff for the share of time it can be kept up (duration ÷ cooldown). Survival assumes physical hits from an enemy at the target's level (your level with no target). Dodge is not counted: the client never applies it.</li>
         <li>Recovery assumes you rest by your own campfire when you have Campfire. The client scales out-of-combat health regen by max mana, and the planner copies that as written.</li>
       </ul>
     </details>

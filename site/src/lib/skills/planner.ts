@@ -1,29 +1,9 @@
-// Rank helpers for whole builds: set every skill at once, and an automatic point planner for any goal.
+// The automatic point planner: spend points one at a time where they help a goal most.
 import type { Build } from "./build";
 import { rankOf, resolveCharacter, skillsFor, weaponAllows } from "./character";
 import type { Target } from "./damage";
 import type { Skill, SkillData } from "./data";
 import { goalScore, improvement, type Goal } from "./value";
-
-/** Ranks with every skill at n (each capped at its own max). n at or above every max means "all max": {}. */
-export function ranksAt(skills: Skill[], n: number): Record<string, number> {
-  if (skills.every((s) => n >= s.maxRank)) return {};
-  return Object.fromEntries(skills.map((s) => [s.id, Math.min(s.maxRank, Math.max(0, n))]));
-}
-
-/** The rank every skill shares, or null when they differ. Skills capped below n count as n when maxed. */
-export function sharedRank(build: Build, skills: Skill[]): number | null {
-  if (!skills.length) return null;
-  const highest = Math.max(...skills.map((s) => s.maxRank));
-  const ranks = skills.map((s) => rankOf(build, s));
-  const candidate = Math.max(...ranks);
-  const matches = skills.every((s, i) => ranks[i] === Math.min(candidate, s.maxRank));
-  return matches ? Math.min(candidate, highest) : null;
-}
-
-export function highestRank(skills: Skill[]): number {
-  return Math.max(1, ...skills.map((s) => s.maxRank));
-}
 
 export type PlanStep = { skill: Skill; rank: number; gain: number };
 export type Plan = { ranks: Record<string, number>; steps: PlanStep[]; leftover: number };
