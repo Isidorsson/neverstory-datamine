@@ -1,74 +1,194 @@
 {
-  "EnemyDefinition": {
-    "added": [],
-    "removed": [],
-    "changed": {
-      "EN_tartarus": {
-        "maxHealth": [
-          14800,
-          11385
-        ],
-        "reachBonus": [
-          0.800000011920929,
-          0.05999999865889549
-        ],
-        "size": [
-          1,
-          3
-        ],
-        "xpMultiplier": [
-          17.5,
-          25.0
-        ]
+  "data": {
+    "EnemyDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "EN_tartarus": {
+          "maxHealth": [
+            14800,
+            11385
+          ],
+          "reachBonus": [
+            0.800000011920929,
+            0.05999999865889549
+          ],
+          "size": [
+            1,
+            3
+          ],
+          "xpMultiplier": [
+            17.5,
+            25.0
+          ]
+        }
+      }
+    },
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_explosive_arrow": {
+          "description": [
+            "An arrow tipped with a bomb: it bursts on impact, blasting every enemy around the spot back and stunning them for a moment.",
+            "An arrow tipped with a bomb: it bursts on impact, blasting up to 5 enemies around the spot back and stunning them for a moment."
+          ]
+        },
+        "SK_frost_nova": {
+          "damagePercent": [
+            184,
+            215
+          ],
+          "description": [
+            "Gather the cold into a great shard of ice and hurl it: it shatters on impact, hurting every enemy around it and slowing them by 50% for 3 seconds.",
+            "Gather the cold into a great shard of ice and hurl it: it shatters on impact, hurting up to 5 enemies around it and slowing them by 50% for 3 seconds."
+          ]
+        },
+        "SK_heavy_slash": {
+          "description": [
+            "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you, reaching further than a normal swing.",
+            "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you that hits up to 3 enemies, reaching further than a normal swing."
+          ]
+        },
+        "SK_rapid_fire": {
+          "manaCost": [
+            9,
+            11
+          ]
+        },
+        "SK_whirling_blade": {
+          "damagePercent": [
+            93,
+            79
+          ],
+          "description": [
+            "Spin three times with your weapon in a rush of wind, striking every enemy around you on each turn, a little further out than a normal swing.",
+            "Spin three times with your weapon in a rush of wind, striking up to 5 enemies around you on each turn, a little further out than a normal swing."
+          ],
+          "maxTargets": [
+            0,
+            5
+          ]
+        }
       }
     }
   },
-  "SkillDefinition": {
-    "added": [],
-    "removed": [],
-    "changed": {
-      "SK_explosive_arrow": {
-        "description": [
-          "An arrow tipped with a bomb: it bursts on impact, blasting every enemy around the spot back and stunning them for a moment.",
-          "An arrow tipped with a bomb: it bursts on impact, blasting up to 5 enemies around the spot back and stunning them for a moment."
-        ]
-      },
-      "SK_frost_nova": {
-        "damagePercent": [
-          184,
-          215
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.beltBasicSword": [
+          13,
+          14
         ],
-        "description": [
-          "Gather the cold into a great shard of ice and hurl it: it shatters on impact, hurting every enemy around it and slowing them by 50% for 3 seconds.",
-          "Gather the cold into a great shard of ice and hurl it: it shatters on impact, hurting up to 5 enemies around it and slowing them by 50% for 3 seconds."
-        ]
-      },
-      "SK_heavy_slash": {
-        "description": [
-          "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you, reaching further than a normal swing.",
-          "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you that hits up to 3 enemies, reaching further than a normal swing."
-        ]
-      },
-      "SK_rapid_fire": {
-        "manaCost": [
-          9,
-          11
-        ]
-      },
-      "SK_whirling_blade": {
-        "damagePercent": [
-          93,
-          79
+        "PlayerCombat.beltSecondaryDamage": [
+          0.25,
+          0.5
         ],
-        "description": [
-          "Spin three times with your weapon in a rush of wind, striking every enemy around you on each turn, a little further out than a normal swing.",
-          "Spin three times with your weapon in a rush of wind, striking up to 5 enemies around you on each turn, a little further out than a normal swing."
-        ],
-        "maxTargets": [
-          0,
-          5
+        "PlayerMotor.sprintSpeed": [
+          4.300000190734863,
+          4.199999809265137
         ]
       }
     }
-  }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/HeldItemVisibility.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/PlayerMotor.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyController.cs",
+      "status": "changed",
+      "added": 47,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 141,
+      "removed": 27
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/Projectile.cs",
+      "status": "changed",
+      "added": 34,
+      "removed": 20
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/AccountScreen.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetEnemy.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 12,
+      "removed": 10
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/PartyWindow.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/AppearanceWindow.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/GameHud.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/InventoryWindow.cs",
+      "status": "changed",
+      "added": 63,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PlayerHeadshots.cs",
+      "status": "changed",
+      "added": 61,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PortraitIdlePose.cs",
+      "status": "changed",
+      "added": 108,
+      "removed": 60
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ShopWindow.cs",
+      "status": "changed",
+      "added": 96,
+      "removed": 65
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SkillsWindow.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 13
+    }
+  ]
 }

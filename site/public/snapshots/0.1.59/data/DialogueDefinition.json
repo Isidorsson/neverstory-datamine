@@ -1,0 +1,447 @@
+[
+  {
+    "m_Name": "DLG_camille",
+    "id": "camille",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "The tide brings in new shells every morning. I swear no two are ever quite the same!",
+        "next": "",
+        "choices": [
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "help",
+        "playerLine": 0,
+        "text": "Really? Thank you! The pink ones like to hide where the waves touch the sand.",
+        "next": "",
+        "choices": []
+      },
+      {
+        "id": "later",
+        "playerLine": 0,
+        "text": "Okay! I'll keep looking. There are so many!",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "sharedassets0.assets#7464"
+  },
+  {
+    "m_Name": "DLG_coast_florist",
+    "id": "coast_florist",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Flowers out front, strongroom in the back. Whatever you leave with me stays safe - and every one of your characters can collect it.",
+        "next": "",
+        "choices": [
+          {
+            "text": "I'd like to use my storage.",
+            "next": "",
+            "action": 1,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "resources.assets#3393"
+  },
+  {
+    "m_Name": "DLG_rosetta_admin",
+    "id": "rosetta_admin",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Hi, I'm Ada, an administrator for Neverstory. If you ever need help, come and find me!",
+        "next": "",
+        "choices": [
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "Anytime. Have fun out there!",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "resources.assets#3394"
+  },
+  {
+    "m_Name": "DLG_rosetta_adventurer",
+    "id": "rosetta_adventurer",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Ah, a fresh face! Sit, sit.\nI've walked every road on this island, and Mira's ale is still the best thing on it.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Any tips for a newcomer?",
+            "next": "tips",
+            "action": 0,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "tips",
+        "playerLine": 0,
+        "text": "The goblins in the woods travel in packs. Pick off the stragglers, and keep a drink or two on your belt.",
+        "next": "",
+        "choices": []
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "I always do! Cheers, friend.",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "resources.assets#3395"
+  },
+  {
+    "m_Name": "DLG_rosetta_alchemist",
+    "id": "rosetta_alchemist",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Potions, fresh from the still!\nRed mends the body, blue clears the mind.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Show me your potions.",
+            "next": "",
+            "action": 4,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "sharedassets0.assets#7465"
+  },
+  {
+    "m_Name": "DLG_rosetta_armourer",
+    "id": "rosetta_armourer",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Welcome, traveller! Blades, bows, staves and good stout armour.\nEverything fairly priced.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Show me your wares.",
+            "next": "",
+            "action": 4,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "resources.assets#3396"
+  },
+  {
+    "m_Name": "DLG_rosetta_bartender",
+    "id": "rosetta_bartender",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Welcome in! Pull up a stool.\nThe cider's cold and the gossip's fresh.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Pour me a beer.",
+            "next": "",
+            "action": 4,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "resources.assets#3397"
+  },
+  {
+    "m_Name": "DLG_rosetta_blacksmith",
+    "id": "rosetta_blacksmith",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Bram sells good steel. I make it sing. What are we putting on the anvil today?",
+        "next": "",
+        "choices": [
+          {
+            "text": "Enchant my gear.",
+            "next": "",
+            "action": 6,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "sharedassets0.assets#7466"
+  },
+  {
+    "m_Name": "DLG_rosetta_guard",
+    "id": "rosetta_guard",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Halt! ...Oh, you're one of us.\nThe trail ahead leads to the goblin woods. Stay sharp out there.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Seen anything?",
+            "next": "seen",
+            "action": 0,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "seen",
+        "playerLine": 0,
+        "text": "Little green ones, every night closer. If you see their camp, don't go in alone.",
+        "next": "",
+        "choices": []
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "Good. The town needs every blade it has.",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "sharedassets0.assets#7467"
+  },
+  {
+    "m_Name": "DLG_rosetta_marcus",
+    "id": "rosetta_marcus",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Hey there! Marcus, at your service. If it needs lifting, hauling or stacking, I'm your man.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "Take care! Mind the snails on the trail.",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "resources.assets#3398"
+  },
+  {
+    "m_Name": "DLG_rosetta_mayor",
+    "id": "rosetta_mayor",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Welcome to Rosetta, traveller!\nIt's a quiet little island... mostly. The goblins have grown bold of late.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Can I help?",
+            "next": "help",
+            "action": 0,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "help",
+        "playerLine": 0,
+        "text": "Talk to Garrick at the training grounds first. Once you can hold a sword, come and see me again.",
+        "next": "",
+        "choices": []
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "Enjoy our fair town!",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "sharedassets0.assets#7468"
+  },
+  {
+    "m_Name": "DLG_rosetta_ollie",
+    "id": "rosetta_ollie",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Oh! Hello. Sorry, I was counting stags. Ollie, researcher. I'm studying the Nimbus Stags up here. Fascinating creatures, really.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "Mind the antlers! They charge when you least expect it.",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "resources.assets#3399"
+  },
+  {
+    "m_Name": "DLG_rosetta_trainer",
+    "id": "rosetta_trainer",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Feet apart, eyes on your target!\nThe dummies don't hit back. Out there, everything does.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Any advice?",
+            "next": "advice",
+            "action": 0,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "bye",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      },
+      {
+        "id": "advice",
+        "playerLine": 0,
+        "text": "Guard before you swing, and never fight with an empty belt. Potions are cheaper than a trip back to town.",
+        "next": "",
+        "choices": []
+      },
+      {
+        "id": "bye",
+        "playerLine": 0,
+        "text": "That's the spirit. Again!",
+        "next": "",
+        "choices": []
+      }
+    ],
+    "_asset": "sharedassets0.assets#7469"
+  },
+  {
+    "m_Name": "DLG_stylist",
+    "id": "stylist",
+    "nodes": [
+      {
+        "id": "start",
+        "playerLine": 0,
+        "text": "Sand in your hair, sun in your eyes - travelers always arrive looking like the desert spat them out. Sit down, let's find the real you.",
+        "next": "",
+        "choices": [
+          {
+            "text": "Change my look.",
+            "next": "",
+            "action": 7,
+            "argument": ""
+          },
+          {
+            "text": "Goodbye.",
+            "next": "",
+            "action": 0,
+            "argument": ""
+          }
+        ]
+      }
+    ],
+    "_asset": "sharedassets1.assets#80"
+  }
+]

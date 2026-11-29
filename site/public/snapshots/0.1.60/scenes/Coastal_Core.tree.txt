@@ -1,0 +1,70 @@
+Audio  [GameAudio]
+CombatFx  [CombatFx]
+EnemyNameplates  [EnemyNameplates]
+EventSystem  [EventSystem, InputSystemUIInputModule]
+Main Camera (belt)  [Camera, UniversalAdditionalCameraData, BeltCamera, BeltFocus, CharacterKeyLight]
+Player  [CharacterController, ChibiCharacter, FaceController, EyeBlink, CharacterBody, PlayerMotor, CharacterEquipment, PlayerInventory, ChibiAnimator, TwoHandGrip, SourceGripCorrection, ChibiIdlePose, HandCurl, DeathPose, FootToeIn, RunDust, Health, Experience, PlayerStats, PlayerCombat, HitFlash, PlayerCooldowns, PlayerMana, PlayerEffects, PlayerSkills, PlayerHotbar, FoliagePush, PlayerInteractor]
+  Model  [Animator, ChibiRootMotion]
+    ChibiBody  [SkinnedMeshRenderer]
+    ChibiRig
+      Root
+        Hips
+          Spine
+            Chest
+              Neck
+                Head
+              Socket_Back
+              UpperArm_L
+                LowerArm_L
+                  Hand_L
+                    Index1_L
+                      Index2_L
+                        Index3_L
+                    Middle1_L
+                      Middle2_L
+                        Middle3_L
+                    Pinky1_L
+                      Pinky2_L
+                        Pinky3_L
+                    Ring1_L
+                      Ring2_L
+                        Ring3_L
+                    Socket_Offhand_L
+                      Grip_L
+                    Thumb1_L
+                      Thumb2_L
+                        Thumb3_L
+              UpperArm_R
+                LowerArm_R
+                  Hand_R
+                    Index1_R
+                      Index2_R
+                        Index3_R
+                    Middle1_R
+                      Middle2_R
+                        Middle3_R
+                    Pinky1_R
+                      Pinky2_R
+                        Pinky3_R
+                    Ring1_R
+                      Ring2_R
+                        Ring3_R
+                    Socket_Weapon_R
+                      Grip_R
+                    Thumb1_R
+                      Thumb2_R
+                        Thumb3_R
+          UpperLeg_L
+            LowerLeg_L
+              Foot_L
+          UpperLeg_R
+            LowerLeg_R
+              Foot_R
+    Face_Eyes  [SkinnedMeshRenderer]
+    Face_Mouth  [SkinnedMeshRenderer]
+QACam  [Camera, UniversalAdditionalCameraData]
+RoomDirector  [RoomDirector]
+UI_Dialogue  [Canvas, CanvasScaler, GraphicRaycaster, DialogueWindow, ShopWindow, DeathScreen, CastBar, SettingsWindow, InspectWindow, PartyFrames]
+UI_GameHud  [Canvas, CanvasScaler, GraphicRaycaster, GameHud]
+UI_Inventory  [Canvas, CanvasScaler, GraphicRaycaster, InventoryWindow]
+UI_Skills  [Canvas, CanvasScaler, GraphicRaycaster, SkillsWindow]

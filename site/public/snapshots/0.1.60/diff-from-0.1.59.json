@@ -1,0 +1,12 @@
+{
+  "data": {},
+  "settings": [],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/SnapshotBuffer.cs",
+      "status": "changed",
+      "added": 18,
+      "removed": 1
+    }
+  ]
+}

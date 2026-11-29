@@ -1,50 +1,92 @@
 {
-  "SkillDefinition": {
-    "added": [],
-    "removed": [],
-    "changed": {
-      "SK_arcane_claw": {
-        "damagePercent": [
-          88,
-          75
-        ]
-      },
-      "SK_explosive_arrow": {
-        "damagePercent": [
-          196,
-          147
-        ]
-      },
-      "SK_frost_nova": {
-        "damagePercent": [
-          215,
-          218
+  "data": {
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_arcane_claw": {
+          "damagePercent": [
+            88,
+            75
+          ]
+        },
+        "SK_explosive_arrow": {
+          "damagePercent": [
+            196,
+            147
+          ]
+        },
+        "SK_frost_nova": {
+          "damagePercent": [
+            215,
+            218
+          ],
+          "manaCost": [
+            17,
+            19
+          ]
+        },
+        "SK_rapid_fire": {
+          "damagePercent": [
+            87,
+            96
+          ]
+        },
+        "SK_toughness": {
+          "passive.hpPer5": [
+            0.4000000059604645,
+            1.5
+          ],
+          "passive.hpPercent": [
+            4.0,
+            6.0
+          ],
+          "passivePerRank.hpPer5": [
+            0.10000000149011612,
+            0.25
+          ]
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.beltAtkSword": [
+          12,
+          15
         ],
-        "manaCost": [
-          17,
-          19
-        ]
-      },
-      "SK_rapid_fire": {
-        "damagePercent": [
-          87,
-          96
-        ]
-      },
-      "SK_toughness": {
-        "passive.hpPer5": [
-          0.4000000059604645,
-          1.5
+        "PlayerCombat.beltBasicWand": [
+          13,
+          16
         ],
-        "passive.hpPercent": [
-          4.0,
-          6.0
-        ],
-        "passivePerRank.hpPer5": [
-          0.10000000149011612,
-          0.25
+        "PlayerCombat.beltSecondaryDamage": [
+          0.5,
+          1.0
         ]
       }
     }
-  }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/AccountScreen.cs",
+      "status": "changed",
+      "added": 78,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 117,
+      "removed": 93
+    }
+  ]
 }

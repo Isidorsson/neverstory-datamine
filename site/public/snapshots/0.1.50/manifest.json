@@ -49,11 +49,13 @@
       "scenes": 21
     },
     "diff-from-0.1.49": {
-      "finished_at": "2026-11-28T16:58:51+00:00",
+      "finished_at": "2026-11-29T15:42:35+00:00",
       "types_changed": 2,
       "added": 0,
       "removed": 0,
-      "changed": 13
+      "changed": 13,
+      "settings_changed": 0,
+      "code_files_changed": 28
     },
     "assets": {
       "finished_at": "2026-11-28T17:01:41+00:00",

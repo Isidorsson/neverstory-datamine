@@ -1,1 +1,23 @@
-{}
+{
+  "data": {},
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.beltBasicSword": [
+          14,
+          12
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    }
+  ]
+}

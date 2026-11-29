@@ -65,11 +65,13 @@
       "errors": 0
     },
     "diff-from-0.1.57": {
-      "finished_at": "2026-11-29T14:50:16+00:00",
+      "finished_at": "2026-11-29T15:42:40+00:00",
       "types_changed": 0,
       "added": 0,
       "removed": 0,
-      "changed": 0
+      "changed": 0,
+      "settings_changed": 1,
+      "code_files_changed": 1
     }
   }
 }
