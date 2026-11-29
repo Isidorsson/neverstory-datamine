@@ -1,6 +1,6 @@
 // The right-hand panel for one entity: header, type-specific sections, links, all fields, raw JSON.
 import { useState } from "react";
-import { typeTitle } from "../../lib/catalog";
+import { ignoredFields, typeTitle } from "../../lib/catalog";
 import type { Entity } from "../../lib/model";
 import { useApp } from "../../ui/context";
 import { isBoolean, usePersistentState } from "../../ui/hooks";
@@ -17,6 +17,7 @@ export function EntityDetail({ entity }: { entity: Entity }) {
   const Special = SPECIAL_SECTIONS[entity.type];
   const icon = entity.icon ? imageUrl(snapshot.assets.url, entity.icon) : null;
   const description = typeof entity.record.description === "string" ? entity.record.description : "";
+  const omit = new Set([...SHOWN_ELSEWHERE, ...ignoredFields(entity.type, entity.record)]);
   return (
     <article>
       <header className="flex gap-4 px-5 pt-5 pb-4">
@@ -48,7 +49,7 @@ export function EntityDetail({ entity }: { entity: Entity }) {
           </label>
         }
       >
-        <FieldList record={entity.record} owner={{ className: entity.type, path: "" }} hideEmpty={hideEmpty} omit={SHOWN_ELSEWHERE} />
+        <FieldList record={entity.record} owner={{ className: entity.type, path: "" }} hideEmpty={hideEmpty} omit={omit} />
       </Section>
       <Section title="Raw JSON">
         <details>

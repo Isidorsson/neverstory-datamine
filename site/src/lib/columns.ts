@@ -2,6 +2,8 @@
 import { DEFAULT_COLUMNS, ignoredFields } from "./catalog";
 import { humanize, isFractionField } from "./format";
 import type { Entity } from "./model";
+import { formatPercent } from "./format";
+import { ITEM_TYPES, SELL_RATIO, sellPrice } from "./prices";
 import { parseRef } from "./refs";
 import type { TypeInfo } from "./typeinfo";
 
@@ -11,6 +13,12 @@ export type Column = { id: string; label: string; kind: ColumnKind; enumType?: s
 
 const ICON_COLUMN: Column = { id: "@icon", label: "", kind: "icon" };
 const LABEL_COLUMN: Column = { id: "@label", label: "Name", kind: "label" };
+const SELL_COLUMN: Column = {
+  id: "@sellPrice",
+  label: "Sells for",
+  kind: "number",
+  tooltip: `Gold a merchant pays: ${formatPercent(SELL_RATIO)} of the price, rounded down, at least 1. 0 means merchants won't buy it.`,
+};
 const NESTED_SKIP = /^(x|y|z|w|r|g|b|a)$/; // vectors and colors are not useful as columns
 const MAX_DEFAULT = 9;
 
@@ -18,6 +26,7 @@ const MAX_DEFAULT = 9;
 export function columnValue(entity: Entity, id: string): unknown {
   if (id === "@label") return entity.label;
   if (id === "@icon") return entity.icon;
+  if (id === "@sellPrice") return sellPrice(entity.record);
   if (id.endsWith("#")) {
     const list = readPath(entity.record, id.slice(0, -1));
     return Array.isArray(list) ? list.length : null;
@@ -49,15 +58,17 @@ export function discoverColumns(type: string, entities: Entity[], typeInfo: Type
     }
   }
   const hasIcon = entities.some((e) => e.icon);
-  const discovered = [...ids].map((id) => describeColumn(type, id, entities, typeInfo));
-  return [...(hasIcon ? [ICON_COLUMN] : []), LABEL_COLUMN, ...discovered];
+  const usedSomewhere = (id: string) => entities.some((e) => !ignoredFields(type, e.record).has(id));
+  const discovered = [...ids].filter(usedSomewhere).map((id) => describeColumn(type, id, entities, typeInfo));
+  const sells = ITEM_TYPES.has(type) && entities.some((e) => sellPrice(e.record) !== null);
+  return [...(hasIcon ? [ICON_COLUMN] : []), LABEL_COLUMN, ...(sells ? [SELL_COLUMN] : []), ...discovered];
 }
 
 export function defaultColumnIds(type: string, columns: Column[]): string[] {
   const available = new Set(columns.map((c) => c.id));
   const preset = DEFAULT_COLUMNS[type]?.filter((id) => available.has(id));
   if (preset?.length) return preset;
-  const fallback = columns.filter((c) => c.id !== "m_Name" && c.id !== "@icon" && c.id !== "@label").slice(0, MAX_DEFAULT);
+  const fallback = columns.filter((c) => !c.id.startsWith("@") && c.id !== "m_Name").slice(0, MAX_DEFAULT);
   return [...(available.has("@icon") ? ["@icon"] : []), "@label", ...fallback.map((c) => c.id)];
 }
 

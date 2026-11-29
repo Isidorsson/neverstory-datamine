@@ -1,5 +1,7 @@
 // Luck on drop odds: the shared Luck input, base vs. with-luck chance cells, and the luck an item can roll.
+import type { ReactNode } from "react";
 import { formatOdds, formatPercent } from "../../lib/format";
+import { bossUniqueCount, bossUniqueShare, isBossUnique, isGuaranteedGear } from "../../lib/loot/bossPick";
 import {
   assumedDropChance,
   LUCK_CAP,
@@ -12,6 +14,7 @@ import {
   type GearShape,
 } from "../../lib/loot/luck";
 import type { Entity } from "../../lib/model";
+import { records } from "../../lib/records";
 import { usePersistentState } from "../../ui/hooks";
 import { Badge, rarityClass, Section } from "../../ui/primitives";
 
@@ -65,7 +68,7 @@ const ONE_PICK = "This boss gives each player exactly one piece of gear, so luck
 /** Whether luck can change this row: false for gear on a guaranteedGear boss table. */
 export function rowTakesLuck(table: Entity, item: Entity | undefined): boolean {
   const isGear = item?.type === "EquipmentDefinition" && !(typeof item.record.cosmetic === "number" && item.record.cosmetic > 0);
-  return luckAppliesTo({ guaranteedGear: typeof table.record.guaranteedGear === "number" && table.record.guaranteedGear > 0, isGear });
+  return luckAppliesTo({ guaranteedGear: isGuaranteedGear(table.record), isGear });
 }
 
 /** "5%" or, with luck, "5% →" over "6.2%" (stacked to fit narrow detail panes). Rows luck can't touch stay as is. */
@@ -84,9 +87,31 @@ export function luckOdds(chance: number, luck: number, takesLuck = true): string
   return formatOdds(takesLuck ? assumedDropChance(chance, luck) : chance) ?? "";
 }
 
-export function OnePickNote({ table, luck }: { table: Entity; luck: number }) {
-  if (luck <= 0 || !(typeof table.record.guaranteedGear === "number" && table.record.guaranteedGear > 0)) return null;
-  return <p className="text-xs text-muted">Gear rows marked “1 pick”: {ONE_PICK}</p>;
+const BOSS_SHARE =
+  "The boss's own items share its boss-item chance. The realm server picks, so this assumes an even pick between them.";
+
+/** A loot row's chance and odds cells: a boss item's share of the one guaranteed pick, else the row chance with luck. */
+export function dropChance(table: Entity, entry: Record<string, unknown>, item: Entity | undefined, luck: number): { chance: ReactNode; odds: string } {
+  const share = isBossUnique(entry) ? bossUniqueShare(table.record, records(table.record.entries)) : null;
+  if (share !== null) return { chance: <span title={BOSS_SHARE}>≈{formatPercent(share)}</span>, odds: formatOdds(share) ?? "" };
+  const chance = typeof entry.chance === "number" ? entry.chance : 0;
+  const takesLuck = rowTakesLuck(table, item);
+  return { chance: <LuckChance chance={chance} luck={luck} takesLuck={takesLuck} />, odds: luckOdds(chance, luck, takesLuck) };
+}
+
+/** A guaranteedGear boss: one piece of gear per player, split between its own items and normal gear. */
+export function OnePickNote({ table }: { table: Entity }) {
+  const { bossUniqueChance } = table.record;
+  if (!isGuaranteedGear(table.record)) return null;
+  const uniques = bossUniqueCount(records(table.record.entries));
+  const share = typeof bossUniqueChance === "number" ? formatPercent(bossUniqueChance) : "part";
+  return (
+    <p className="text-xs text-muted">
+      Every player this boss rewards gets exactly one piece of gear: {uniques > 0 ? `one of its ${uniques} boss items ${share} of the time, otherwise ` : ""}
+      normal gear for its level. The realm server makes the pick, so boss item odds marked ≈ assume an even pick, the listed
+      chances on other gear rows may not be what the server uses, and luck is not applied to gear rows.
+    </p>
+  );
 }
 
 /** Body and underwear slots, which are character looks rather than dropped gear. */

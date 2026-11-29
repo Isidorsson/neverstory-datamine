@@ -178,6 +178,10 @@ describe("damage", () => {
     expect(basicAttack("Sword", c).hits).toEqual([20, 20, 40]);
     expect(basicAttack("TwoHanded", c).cycleSeconds).toBeCloseTo(basicAttack("Sword", c).cycleSeconds * 2);
   });
+  test("out-of-combat health regen comes from the scene's PlayerStats, not the code default", () => {
+    expect(readConstants({}).hpRegenPer5).toBe(0.03);
+    expect(readConstants({}, { regenPer5: 0.02 }).hpRegenPer5).toBe(0.02);
+  });
   test("basic sword combo uses the 0.52 scale and finisher", () => {
     const basic = basicAttack("Sword", readConstants({}));
     expect(basic.hits).toEqual([7, 7, 10]);

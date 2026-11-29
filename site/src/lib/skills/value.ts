@@ -4,7 +4,7 @@ import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } fro
 import { attackRow, basicAttackRow, isAttack, manaLimitedDps, type DamageRow, type Target } from "./damage";
 import type { Skill, SkillData, StatusEffect } from "./data";
 import {
-  BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, HP_REGEN_OUT_OF_COMBAT, MANA_PER_LEVEL,
+  BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, MANA_PER_LEVEL,
   MAX_MANA_SHIELD, MIN_DAMAGE_TAKEN, mitigation, MP_REGEN_IN_COMBAT, MP_REGEN_OUT_OF_COMBAT, perRank, REGEN_INTERVAL,
 } from "./formulas";
 
@@ -53,7 +53,7 @@ export function vitals(data: SkillData, character: Character): Vitals {
   const mpPassive = (maxMp * passive("mpPer5")) / 100;
   const mpRegen = 1 + passive("mpRegenPercent") / 100;
   // PlayerStats.Update scales out-of-combat health regen by max *mana*; mirrored as the client has it.
-  const hpOutOfCombat = maxMp * HP_REGEN_OUT_OF_COMBAT * (1 + passive("hpRegenPercent") / 100);
+  const hpOutOfCombat = maxMp * data.constants.hpRegenPer5 * (1 + passive("hpRegenPercent") / 100);
   const { hp: restHp, mp: restMp } = restPerTick(data, character, maxHp, maxMp);
   const buffHealing = sum("healthPerSecond");
 

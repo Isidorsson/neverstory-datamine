@@ -22,8 +22,7 @@ export const BASE_DEFENSE = 2;
 export const DEFENSE_PER_LEVEL = 1;
 /** RegenClock.Interval: every regen and rest tick lands once per this many seconds. */
 export const REGEN_INTERVAL = 5;
-/** Shares of max regenerated per tick: PlayerStats.regenPer5 (out of combat) and PlayerMana regen in / out of combat. */
-export const HP_REGEN_OUT_OF_COMBAT = 0.03;
+/** Shares of max mana regenerated per tick in / out of combat (PlayerMana). Health regen comes from data: CombatConstants.hpRegenPer5. */
 export const MP_REGEN_IN_COMBAT = 0.015;
 export const MP_REGEN_OUT_OF_COMBAT = 0.03;
 /** PlayerEffects.Filter: damage taken never drops below 10%, and Mana Shield takes at most 90% of a hit. */

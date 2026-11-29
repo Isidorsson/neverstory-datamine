@@ -1,14 +1,18 @@
 // Type-specific detail sections: loot odds, item sources, spawns, quests, dialogue, shops, class skills.
 import type { ComponentType } from "react";
 import { formatNumber, formatPercent } from "../../lib/format";
+import { indexIn, questUse } from "../../lib/backlinks";
+import { bossUniqueShare, isBossUnique } from "../../lib/loot/bossPick";
 import type { Entity, Snapshot } from "../../lib/model";
+import { sellPrice, shopPrice } from "../../lib/prices";
+import { records as list } from "../../lib/records";
 import { parseRef } from "../../lib/refs";
 import { useApp } from "../../ui/context";
 import { Badge, Section } from "../../ui/primitives";
 import { RefChip } from "../../ui/values";
 import { EntityLink } from "./links";
 import { SkillDamageSection } from "./SkillDamageSection";
-import { EquipmentLuckSection, LuckChance, LuckInput, LuckNote, luckOdds, OnePickNote, rowTakesLuck, useLuck } from "./luck";
+import { dropChance, EquipmentLuckSection, LuckInput, LuckNote, OnePickNote, useLuck } from "./luck";
 
 type SectionProps = { entity: Entity };
 
@@ -17,16 +21,14 @@ function entityOf(snapshot: Snapshot, value: unknown): Entity | undefined {
   return ref?.kind === "MonoBehaviour" ? snapshot.byKey.get(ref.name) : undefined;
 }
 
-function list(value: unknown): Record<string, unknown>[] {
-  return Array.isArray(value) ? value.filter((v): v is Record<string, unknown> => v !== null && typeof v === "object") : [];
-}
-
 const num = (value: unknown) => (typeof value === "number" ? value : 0);
 
 function LootTableView({ table }: { table: Entity }) {
   const { snapshot } = useApp();
   const record = table.record;
-  const entries = list(record.entries).sort((a, b) => num(b.chance) - num(a.chance));
+  const share = bossUniqueShare(record, list(record.entries));
+  const shown = (e: Record<string, unknown>) => (share !== null && isBossUnique(e) ? share : num(e.chance));
+  const entries = list(record.entries).sort((a, b) => shown(b) - shown(a));
   const { percent, luck, setPercent } = useLuck();
   return (
     <div className="space-y-2">
@@ -42,7 +44,7 @@ function LootTableView({ table }: { table: Entity }) {
         </span>
       </div>
       <LuckNote luck={luck} />
-      <OnePickNote table={table} luck={luck} />
+      <OnePickNote table={table} />
       <table className="w-full text-sm">
         <thead className="text-left text-xs text-muted">
           <tr>
@@ -55,7 +57,7 @@ function LootTableView({ table }: { table: Entity }) {
         <tbody>
           {entries.map((entry, i) => {
             const item = entityOf(snapshot, entry.item);
-            const takesLuck = rowTakesLuck(table, item);
+            const { chance, odds } = dropChance(table, entry, item, luck);
             const qty = num(entry.min) === num(entry.max) ? formatNumber(num(entry.min)) : `${num(entry.min)}–${num(entry.max)}`;
             return (
               <tr key={i} className="border-t border-line/50">
@@ -63,12 +65,12 @@ function LootTableView({ table }: { table: Entity }) {
                   <span className="flex items-center gap-1.5">
                     {item ? <EntityLink entity={item} /> : <RefChip value={String(entry.item)} />}
                     {entry.questOnly !== null && entry.questOnly !== undefined && <Badge tone="info" title="Only drops while this quest is active">quest</Badge>}
-                    {num(entry.bossUnique) > 0 && <Badge tone="accent">boss unique</Badge>}
+                    {isBossUnique(entry) && <Badge tone="accent">boss unique</Badge>}
                   </span>
                 </td>
                 <td className="py-1 text-right font-mono">{qty}</td>
-                <td className="py-1 text-right font-mono"><LuckChance chance={num(entry.chance)} luck={luck} takesLuck={takesLuck} /></td>
-                <td className="py-1 pl-2 text-right font-mono text-xs whitespace-nowrap text-muted">{luckOdds(num(entry.chance), luck, takesLuck)}</td>
+                <td className="py-1 text-right font-mono">{chance}</td>
+                <td className="py-1 pl-2 text-right font-mono text-xs whitespace-nowrap text-muted">{odds}</td>
               </tr>
             );
           })}
@@ -132,47 +134,116 @@ function Stat({ label, value }: { label: string; value: unknown }) {
   );
 }
 
+/** What a merchant asks and pays. price 0 means no merchant sells it, and then no merchant buys it either. */
+function PriceSection({ entity }: SectionProps) {
+  const sells = sellPrice(entity.record);
+  if (sells === null) return null;
+  return (
+    <Section title="Price">
+      {sells > 0 ? (
+        <div className="grid grid-cols-3 gap-2">
+          <Stat label="price" value={entity.record.price} />
+          <Stat label="sellsFor" value={sells} />
+        </div>
+      ) : (
+        <p className="text-sm text-muted">No price, so merchants won't buy it.</p>
+      )}
+    </Section>
+  );
+}
+
+function ItemSection({ entity }: SectionProps) {
+  return (
+    <>
+      <PriceSection entity={entity} />
+      <ItemSourcesSection entity={entity} />
+      <ItemUsesSection entity={entity} />
+    </>
+  );
+}
+
 type ItemDrop = { enemy: Entity | null; table: Entity; entry: Record<string, unknown> | undefined };
+
+/** The list row a backlink points at, e.g. the loot entry behind "entries[3].item". Each row gets its own link. */
+function rowAt(record: Record<string, unknown>, field: string, path: string): Record<string, unknown> | undefined {
+  const i = indexIn(path, field);
+  return i === null ? undefined : list(record[field])[i];
+}
 
 /** Where an item comes from: enemy drops (with odds), shops, quest rewards. */
 function ItemSourcesSection({ entity }: SectionProps) {
   const { snapshot } = useApp();
   const links = snapshot.backlinks.get(entity.key) ?? [];
   const drops = links.filter((l) => l.from.type === "LootTable").flatMap((l): ItemDrop[] => {
-    const entry = list(l.from.record.entries).find((e) => entityOf(snapshot, e.item) === entity);
+    const entry = rowAt(l.from.record, "entries", l.path);
     const enemies = (snapshot.backlinks.get(l.from.key) ?? []).filter((b) => b.from.type === "EnemyDefinition").map((b) => b.from);
     return enemies.length ? enemies.map((enemy) => ({ enemy, table: l.from, entry })) : [{ enemy: null, table: l.from, entry }];
   });
   const shops = links.filter((l) => l.from.type === "ShopDefinition").map((l) => ({
     shop: l.from,
-    price: list(l.from.record.items).find((i) => entityOf(snapshot, i.item) === entity)?.price,
+    price: shopPrice(rowAt(l.from.record, "items", l.path) ?? {}, entity.record),
   }));
-  const quests = links.filter((l) => l.from.type === "QuestDefinition");
+  const quests = links.filter((l) => l.from.type === "QuestDefinition" && questUse(l.path) !== "objective" && questUse(l.path) !== null);
   const { percent, luck, setPercent } = useLuck();
   if (!drops.length && !shops.length && !quests.length) return null;
   return (
     <Section title="How to get it" actions={drops.length > 0 && <LuckInput percent={percent} onChange={setPercent} />}>
       {drops.length > 0 && <div className="mb-2"><LuckNote luck={luck} /></div>}
       <ul className="space-y-1.5 text-sm">
-        {drops.map(({ enemy, table, entry }, i) => (
+        {drops.map(({ enemy, table, entry }, i) => {
+          const cells = entry ? dropChance(table, entry, entity, luck) : null;
+          return (
           <li key={`d${i}`} className="flex items-center gap-2">
             <Badge>drop</Badge>
             <EntityLink entity={enemy ?? table} />
-            <span className="ml-auto font-mono text-xs">{entry ? <LuckChance chance={num(entry.chance)} luck={luck} takesLuck={rowTakesLuck(table, entity)} /> : ""}</span>
-            <span className="w-24 text-right font-mono text-[11px] text-muted">{entry ? luckOdds(num(entry.chance), luck, rowTakesLuck(table, entity)) : ""}</span>
+            {entry?.questOnly !== null && entry?.questOnly !== undefined && <QuestOnlyBadge snapshot={snapshot} quest={entry.questOnly} />}
+            {entry && isBossUnique(entry) && <Badge tone="accent">boss unique</Badge>}
+            <span className="ml-auto font-mono text-xs">{cells?.chance}</span>
+            <span className="w-24 text-right font-mono text-[11px] text-muted">{cells?.odds}</span>
           </li>
-        ))}
+          );
+        })}
         {shops.map(({ shop, price }) => (
           <li key={shop.key} className="flex items-center gap-2">
             <Badge tone="good">shop</Badge>
             <EntityLink entity={shop} />
-            <span className="ml-auto font-mono text-xs text-zinc-100">{typeof price === "number" ? `${formatNumber(price)}g` : ""}</span>
+            <span className="ml-auto font-mono text-xs text-zinc-100">{price > 0 ? `${formatNumber(price)}g` : ""}</span>
           </li>
         ))}
         {quests.map((q, i) => (
           <li key={`q${i}`} className="flex items-center gap-2">
-            <Badge tone="info">{q.path.startsWith("rewards") ? "reward" : q.path.startsWith("startItems") ? "given" : "quest"}</Badge>
+            <Badge tone="info">{questUse(q.path)}</Badge>
             <EntityLink entity={q.from} />
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+function QuestOnlyBadge({ snapshot, quest }: { snapshot: Snapshot; quest: unknown }) {
+  const name = entityOf(snapshot, quest)?.label;
+  return <Badge tone="info" title={name ? `Only drops while ${name} is active` : "Only drops while its quest is active"}>quest</Badge>;
+}
+
+/** Quests that ask for the item: how many, and whether turning in uses them up. */
+function ItemUsesSection({ entity }: SectionProps) {
+  const { snapshot } = useApp();
+  const uses = (snapshot.backlinks.get(entity.key) ?? []).flatMap((l) => {
+    if (l.from.type !== "QuestDefinition" || questUse(l.path) !== "objective") return [];
+    const objective = rowAt(l.from.record, "objectives", l.path);
+    return objective ? [{ quest: l.from, objective }] : [];
+  });
+  if (!uses.length) return null;
+  return (
+    <Section title="Used for" count={uses.length}>
+      <ul className="space-y-1.5 text-sm">
+        {uses.map(({ quest, objective }, i) => (
+          <li key={i} className="flex items-center gap-2">
+            <Badge tone="info">quest</Badge>
+            <EntityLink entity={quest} />
+            {num(objective.consumeOnTurnIn) > 0 && <span className="text-xs text-muted">used up on turn-in</span>}
+            <span className="ml-auto font-mono text-xs text-zinc-100">×{formatNumber(num(objective.quantity))}</span>
           </li>
         ))}
       </ul>
@@ -183,7 +254,7 @@ function ItemSourcesSection({ entity }: SectionProps) {
 function EquipmentSection({ entity }: SectionProps) {
   return (
     <>
-      <ItemSourcesSection entity={entity} />
+      <ItemSection entity={entity} />
       <EquipmentLuckSection entity={entity} />
     </>
   );
@@ -199,7 +270,7 @@ function ShopSection({ entity }: SectionProps) {
           return (
             <li key={i} className="flex items-center gap-2">
               {item ? <EntityLink entity={item} /> : <RefChip value={String(row.item)} />}
-              <span className="ml-auto font-mono text-zinc-100">{formatNumber(num(row.price))}g</span>
+              <span className="ml-auto font-mono text-zinc-100">{formatNumber(shopPrice(row, item?.record))}g</span>
             </li>
           );
         })}
@@ -341,9 +412,9 @@ export const SPECIAL_SECTIONS: Record<string, ComponentType<SectionProps>> = {
   LootTable: LootSection,
   EnemyDefinition: EnemySection,
   EquipmentDefinition: EquipmentSection,
-  ItemDefinition: ItemSourcesSection,
-  ConsumableDefinition: ItemSourcesSection,
-  PetDefinition: ItemSourcesSection,
+  ItemDefinition: ItemSection,
+  ConsumableDefinition: ItemSection,
+  PetDefinition: ItemSection,
   ShopDefinition: ShopSection,
   QuestDefinition: QuestSection,
   DialogueDefinition: DialogueSection,

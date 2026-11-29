@@ -72,7 +72,8 @@ export type Gear = { entity: Entity; slot: number; requiredLevel: number; classK
 
 /**
  * Side-view (belt) room combat numbers, read from the Player's PlayerCombat component in the scenes.
- * weaponBase: what a skill's "% weapon damage" is a percent of. The rest describe basic attacks.
+ * weaponBase: what a skill's "% weapon damage" is a percent of. Most of the rest describe basic attacks.
+ * hpRegenPer5 comes from the same Player's PlayerStats: the serialized value, which overrides the code default.
  */
 export type CombatConstants = {
   weaponBase: Record<Stance, number>;
@@ -89,9 +90,11 @@ export type CombatConstants = {
   wandTap: number;
   secondaryDamage: number;
   wandSplashTargets: number;
+  /** Share of max mana regained as health per regen tick out of combat (PlayerStats.regenPer5). */
+  hpRegenPer5: number;
 };
 
-// PlayerCombat.cs:239-357 defaults, used when no scene carries the component.
+// PlayerCombat.cs:239-357 and PlayerStats.cs:37 defaults, used when no scene carries the components.
 const DEFAULT_CONSTANTS: CombatConstants = {
   weaponBase: { Unarmed: 6, Sword: 12, SwordShield: 12, TwoHanded: 16, Bow: 15, Wand: 16 },
   basicSword: 14,
@@ -107,6 +110,7 @@ const DEFAULT_CONSTANTS: CombatConstants = {
   wandTap: 1.6,
   secondaryDamage: 0.5,
   wandSplashTargets: 2,
+  hpRegenPer5: 0.03,
 };
 
 export type SkillData = {
@@ -225,7 +229,7 @@ function toGear(entity: Entity): Gear {
   };
 }
 
-export function readConstants(combat: Record<string, unknown>): CombatConstants {
+export function readConstants(combat: Record<string, unknown>, stats: Record<string, unknown> = {}): CombatConstants {
   const d = DEFAULT_CONSTANTS;
   const base = d.weaponBase;
   const sword = num(combat.beltAtkSword, base.Sword);
@@ -251,6 +255,7 @@ export function readConstants(combat: Record<string, unknown>): CombatConstants 
     wandTap: num(combat.beltWandTap, d.wandTap),
     secondaryDamage: num(combat.beltSecondaryDamage, d.secondaryDamage),
     wandSplashTargets: num(combat.beltWandSplashTargets, d.wandSplashTargets),
+    hpRegenPer5: num(stats.regenPer5, d.hpRegenPer5),
   };
 }
 
@@ -258,7 +263,7 @@ function findConstants(snapshot: Snapshot): CombatConstants {
   for (const scene of snapshot.scenes) {
     for (const placed of scene.placed) {
       const combat = placed.components.PlayerCombat;
-      if (combat && typeof combat.beltAtkSword === "number") return readConstants(combat);
+      if (combat && typeof combat.beltAtkSword === "number") return readConstants(combat, placed.components.PlayerStats ?? {});
     }
   }
   return readConstants({});

@@ -1,5 +1,6 @@
 // Side-by-side comparison of the checked rows, with differences highlighted.
 import { useState } from "react";
+import { ignoredFields } from "../lib/catalog";
 import { flatten } from "../lib/diff";
 import { humanize } from "../lib/format";
 import type { Entity } from "../lib/model";
@@ -13,7 +14,8 @@ export function CompareDialog({ entities, onClose }: { entities: Entity[]; onClo
   const flat = entities.map((e) => flatten(e.record));
   const paths = [...new Set(flat.flatMap((f) => [...f.keys()]))];
   const differs = (path: string) => new Set(flat.map((f) => JSON.stringify(f.get(path)))).size > 1;
-  const shownPaths = paths.filter((p) => p !== "m_Name" && (!onlyDifferences || differs(p)));
+  const unused = (path: string) => entities.every((e) => ignoredFields(e.type, e.record).has(path));
+  const shownPaths = paths.filter((p) => p !== "m_Name" && !unused(p) && (!onlyDifferences || differs(p)));
   return (
     <dialog
       ref={(el) => {

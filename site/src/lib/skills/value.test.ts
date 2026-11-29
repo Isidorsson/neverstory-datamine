@@ -57,6 +57,12 @@ describe("vitals", () => {
     const shielded = vitalsOf(build({ shield: 1 }, { buffs: ["shield"] }));
     expect(effectiveHp(shielded, 10)).toBeCloseTo(Math.min(236 / 0.7, 236 + 105) / (60 / 71));
   });
+  test("out-of-combat health regen uses the data's regenPer5", () => {
+    const c = resolveCharacter(data, build({}));
+    if (!c) throw new Error("no character");
+    const slow = vitals({ ...data, constants: { ...data.constants, hpRegenPer5: 0.02 } }, c);
+    expect(slow.hpPerSecondResting).toBeCloseTo((105 * 0.02) / 5);
+  });
   test("recovery: regen alone, then resting by the fire", () => {
     // Out of combat health regen scales with max mana in the client: 105 * 0.03 per 5 s.
     expect(recoveryTime(vitalsOf(build({})))).toBeCloseTo(236 / ((105 * 0.03) / 5));

@@ -1,5 +1,6 @@
 // Sidebar structure and per-type defaults. Types not listed here still show under "Other data".
 import type { AssetFolder } from "./model";
+import { ITEM_TYPES } from "./prices";
 import type { Route } from "./router";
 
 export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills";
@@ -92,11 +93,11 @@ export const DEFAULT_COLUMNS: Record<string, string[]> = {
   EquipmentDefinition: [
     "@icon", "@label", "slot", "weaponType", "rarity", "requiredLevel", "classId", "stats.health",
     "stats.attackPower", "stats.meleePower", "stats.rangedPower", "stats.spellPower", "stats.defense",
-    "stats.critChance", "price", "cosmetic",
+    "stats.critChance", "price", "@sellPrice", "cosmetic",
   ],
-  ItemDefinition: ["@icon", "@label", "category", "rarity", "maxStack", "price", "sellValue"],
-  ConsumableDefinition: ["@icon", "@label", "healFlat", "manaFlat", "cooldown", "channelSeconds", "price", "sellValue"],
-  PetDefinition: ["@icon", "@label", "rarity", "monsterName", "monsterSize", "price"],
+  ItemDefinition: ["@icon", "@label", "category", "rarity", "maxStack", "price", "@sellPrice"],
+  ConsumableDefinition: ["@icon", "@label", "healFlat", "manaFlat", "cooldown", "channelSeconds", "price", "@sellPrice"],
+  PetDefinition: ["@icon", "@label", "rarity", "monsterName", "monsterSize", "price", "@sellPrice"],
   ShopDefinition: ["@label", "id", "items#"],
   LootTable: ["@label", "goldChance", "goldMin", "goldMax", "entries#", "guaranteedGear", "bossUniqueChance"],
   EnemyDefinition: [
@@ -122,6 +123,8 @@ export const DEFAULT_COLUMNS: Record<string, string[]> = {
 };
 
 const NO_FIELDS: ReadonlySet<string> = new Set();
+// No client code reads sellValue: merchants pay the price-derived ItemDefinition.SellPrice (lib/prices.ts).
+const ITEM_UNUSED_FIELDS: ReadonlySet<string> = new Set(["sellValue"]);
 // SkillEffect: Strike 1 and Shot 6 attack; every other skill carries Unity's unused defaults (damage 30, reach 2.2).
 const SKILL_STRIKE = 1;
 const SKILL_SHOT = 6;
@@ -131,6 +134,7 @@ const SKILL_SHOT_FIELDS = new Set(SKILL_SWEEP_FIELDS);
 
 /** Fields a record's own kind ignores, so tables leave them blank instead of showing unused defaults. */
 export function ignoredFields(type: string, record: Record<string, unknown>): ReadonlySet<string> {
+  if (ITEM_TYPES.has(type)) return ITEM_UNUSED_FIELDS;
   if (type !== "SkillDefinition") return NO_FIELDS;
   if (record.effect === SKILL_STRIKE) return NO_FIELDS;
   return record.effect === SKILL_SHOT ? SKILL_SHOT_FIELDS : SKILL_NON_ATTACK_FIELDS;

@@ -1,17 +1,18 @@
 // The region map artwork with rooms, routes and area names from RegionMapDefinition.
 import { useState } from "react";
 import { readPath } from "../lib/columns";
+import { enemyNamed, levelRange, parseMapMonster, type MapMonster } from "../lib/mapMonsters";
 import type { Entity } from "../lib/model";
+import { records } from "../lib/records";
 import { parseRef } from "../lib/refs";
 import { useApp } from "../ui/context";
 import { Badge, EmptyState, Section } from "../ui/primitives";
 import { EntityLink } from "./detail/links";
 
 type Point = { x: number; y: number };
-type MapRoom = { room: string; position: Point; people: { name: string; role: string }[]; monsters: unknown[]; caveEntrance: number };
+type MapRoom = { room: string; position: Point; people: { name: string; role: string }[]; monsters: MapMonster[]; caveEntrance: number };
 
 const asPoint = (value: unknown): Point => ({ x: Number(readPath(value, "x") ?? 0), y: Number(readPath(value, "y") ?? 0) });
-const asList = (value: unknown): Record<string, unknown>[] => (Array.isArray(value) ? value.filter((v) => v !== null && typeof v === "object") : []);
 
 export function WorldMapView() {
   const { snapshot } = useApp();
@@ -41,11 +42,11 @@ function RegionMap({ map }: { map: Entity }) {
   const size = asPoint(map.record.referenceSize);
   const width = size.x || 1600;
   const height = size.y || 900;
-  const rooms: MapRoom[] = asList(map.record.rooms).map((r) => ({
+  const rooms: MapRoom[] = records(map.record.rooms).map((r) => ({
     room: String(r.room ?? ""),
     position: asPoint(r.position),
-    people: asList(r.people).map((p) => ({ name: String(p.name ?? ""), role: String(p.role ?? "") })),
-    monsters: Array.isArray(r.monsters) ? r.monsters : [],
+    people: records(r.people).map((p) => ({ name: String(p.name ?? ""), role: String(p.role ?? "") })),
+    monsters: (Array.isArray(r.monsters) ? r.monsters : []).flatMap((m) => parseMapMonster(m) ?? []),
     caveEntrance: Number(r.caveEntrance ?? 0),
   }));
   const roomEntity = (ref: string) => {
@@ -61,13 +62,13 @@ function RegionMap({ map }: { map: Entity }) {
         <div className="relative mx-auto" style={{ aspectRatio: `${width} / ${height}`, maxWidth: `min(100%, ${width}px)` }}>
           {image && <img src={image} alt={map.label} className="absolute inset-0 h-full w-full rounded-lg object-contain" />}
           <svg viewBox={`0 0 ${width} ${height}`} className="absolute inset-0 h-full w-full">
-            {asList(map.record.routes).map((route, i) => {
+            {records(map.record.routes).map((route, i) => {
               const from = roomsById.get(String(route.from));
               const to = roomsById.get(String(route.to));
-              const points = [from?.position, ...asList(route.points).map(asPoint), to?.position].filter((p): p is Point => !!p);
+              const points = [from?.position, ...records(route.points).map(asPoint), to?.position].filter((p): p is Point => !!p);
               return <polyline key={i} points={points.map((p) => `${p.x * width},${p.y * height}`).join(" ")} fill="none" className="stroke-accent" strokeOpacity={0.55} strokeWidth={3} strokeDasharray="8 6" />;
             })}
-            {asList(map.record.areas).map((area, i) => {
+            {records(map.record.areas).map((area, i) => {
               const p = asPoint(area.position);
               return (
                 <text key={i} x={p.x * width} y={p.y * height} textAnchor="middle" fontSize={26} className="pointer-events-none fill-white/80 font-semibold tracking-widest uppercase" paintOrder="stroke" stroke="#000" strokeWidth={5} strokeOpacity={0.6}>
@@ -127,9 +128,14 @@ function MapRoomDetails({ room, entity }: { room: MapRoom; entity: Entity | unde
         <Section title="Monsters" count={room.monsters.length}>
           <ul className="space-y-1 text-sm">
             {room.monsters.map((monster, i) => {
-              const ref = typeof monster === "string" ? parseRef(monster) : null;
-              const enemy = ref ? snapshot.byKey.get(ref.name) : undefined;
-              return <li key={i}>{enemy ? <EntityLink entity={enemy} /> : <span className="text-muted">{JSON.stringify(monster)}</span>}</li>;
+              const enemy = enemyNamed(snapshot.types.get("EnemyDefinition") ?? [], monster.name);
+              return (
+                <li key={i} className="flex items-center gap-2">
+                  {enemy ? <EntityLink entity={enemy} /> : <span className="text-zinc-200">{monster.name}</span>}
+                  {monster.boss && <Badge tone="accent">boss</Badge>}
+                  <span className="ml-auto font-mono text-xs text-muted">{levelRange(monster)} · ×{monster.count}</span>
+                </li>
+              );
             })}
           </ul>
         </Section>
