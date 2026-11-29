@@ -104,8 +104,8 @@ export const DEFAULT_COLUMNS: Record<string, string[]> = {
     "xpMultiplier", "moveSpeed", "aggroRange", "respawnTime", "lootTable",
   ],
   SkillDefinition: [
-    "@icon", "@label", "requiredClass", "requiredLevel", "effect", "cooldown", "manaCost", "damage",
-    "damagePercent", "hits", "reach", "maxRank",
+    "@icon", "@label", "requiredClass", "requiredLevel", "effect", "cooldown", "manaCost", "damagePercent",
+    "damage", "hits", "reach", "maxRank",
   ],
   StatusEffectDefinition: [
     "@icon", "@label", "duration", "attackPercent", "defensePercent", "moveSpeedPercent", "critPercent",
@@ -120,3 +120,18 @@ export const DEFAULT_COLUMNS: Record<string, string[]> = {
   DialogueDefinition: ["@label", "id", "nodes#"],
   TitleDefinition: ["@icon", "@label", "region", "board"],
 };
+
+const NO_FIELDS: ReadonlySet<string> = new Set();
+// SkillEffect: Strike 1 and Shot 6 attack; every other skill carries Unity's unused defaults (damage 30, reach 2.2).
+const SKILL_STRIKE = 1;
+const SKILL_SHOT = 6;
+const SKILL_SWEEP_FIELDS = ["reach", "arc"];
+const SKILL_NON_ATTACK_FIELDS = new Set(["damage", "damagePercent", "damageType", "hits", "maxTargets", ...SKILL_SWEEP_FIELDS]);
+const SKILL_SHOT_FIELDS = new Set(SKILL_SWEEP_FIELDS);
+
+/** Fields a record's own kind ignores, so tables leave them blank instead of showing unused defaults. */
+export function ignoredFields(type: string, record: Record<string, unknown>): ReadonlySet<string> {
+  if (type !== "SkillDefinition") return NO_FIELDS;
+  if (record.effect === SKILL_STRIKE) return NO_FIELDS;
+  return record.effect === SKILL_SHOT ? SKILL_SHOT_FIELDS : SKILL_NON_ATTACK_FIELDS;
+}

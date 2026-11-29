@@ -1,5 +1,5 @@
 // Table columns: discovered from the records, typed with schema.json, defaulted per type.
-import { DEFAULT_COLUMNS } from "./catalog";
+import { DEFAULT_COLUMNS, ignoredFields } from "./catalog";
 import { humanize, isFractionField } from "./format";
 import type { Entity } from "./model";
 import { parseRef } from "./refs";
@@ -22,6 +22,7 @@ export function columnValue(entity: Entity, id: string): unknown {
     const list = readPath(entity.record, id.slice(0, -1));
     return Array.isArray(list) ? list.length : null;
   }
+  if (ignoredFields(entity.type, entity.record).has(id)) return null;
   return readPath(entity.record, id);
 }
 

@@ -91,7 +91,9 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
   const skills = skillsFor(data, lineage).filter((s) => build.level >= s.requiredLevel && rankOf(build, s) > 0);
   const activeEffects = skills.flatMap((skill) => {
     const effect = skill.statusEffectKey ? data.effects.get(skill.statusEffectKey) : undefined;
-    return effect && build.buffs.includes(skill.id) ? [{ skill, effect: scaledEffect(effect, rankOf(build, skill)) }] : [];
+    // The client applies buffs at their base values; the tooltip's per-rank growth follows the same toggle as damage.
+    const rank = build.rankPower ? rankOf(build, skill) : 1;
+    return effect && build.buffs.includes(skill.id) ? [{ skill, effect: scaledEffect(effect, rank) }] : [];
   });
   const passives = passiveTotals(build, skills);
   const bonuses = bonusesFrom(passives, activeEffects.map((a) => a.effect));

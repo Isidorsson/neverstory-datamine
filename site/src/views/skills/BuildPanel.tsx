@@ -1,7 +1,7 @@
 // Left column of the planner: who you are (class, level, weapon), your ranks, and the rarer settings folded away.
 import { useState } from "react";
 import { formatNumber, formatPercent } from "../../lib/format";
-import { DEFAULT_BUILD, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/skills/build";
+import { DEFAULT_BUILD, FIGHT_LENGTHS, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/skills/build";
 import { playableClasses, weaponChoices, weaponHasItems, type Character } from "../../lib/skills/character";
 import type { Skill, SkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
@@ -67,8 +67,17 @@ export function BuildPanel({ data, character, skills, onChange }: Props) {
           </Field>
           <TargetPicker build={build} onChange={set} />
           <Field label="Calculation">
-            <Toggle checked={build.rankPower} onChange={(rankPower) => set({ rankPower })} label="+8% damage per rank (tooltip)" />
-            <Toggle checked={build.belt} onChange={(belt) => set({ belt })} label="Side-view rooms (% weapon damage)" />
+            <Toggle checked={build.rankPower} onChange={(rankPower) => set({ rankPower })} label="+8% damage and buff per rank (tooltip)" />
+            <Toggle checked={build.belt} onChange={(belt) => set({ belt })} label="Side-view rooms (% weapon damage, area hits up to 5)" />
+          </Field>
+          <Field label="Fight length">
+            <div className="flex gap-1">
+              {FIGHT_LENGTHS.map((seconds) => (
+                <Button key={seconds} active={build.fight === seconds} onClick={() => set({ fight: seconds })} title="Your full mana pool plus in-combat regen pays for skills over this long">
+                  {seconds < 60 ? `${seconds} s` : `${seconds / 60} min`}
+                </Button>
+              ))}
+            </div>
           </Field>
           <Stats character={character} />
         </div>

@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, parseBuild, serializeBuild, type Build } from "./build";
 import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
-import { attackRow, basicAttack, basicAttackRow, targetCap } from "./damage";
+import { attackRow, basicAttack, basicAttackRow, manaLimitedDps, targetCap } from "./damage";
 import { readConstants } from "./data";
-import { fixture } from "./fixture";
+import { fixture, skill } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
 import { planPoints } from "./planner";
 import { nextPointLines, skillKind, skillLines } from "./support";
@@ -41,7 +41,7 @@ describe("formulas", () => {
 describe("build URL", () => {
   test("defaults serialize to nothing", () => expect(serializeBuild(DEFAULT_BUILD)).toBe(""));
   test("round-trips", () => {
-    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false };
+    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false, fight: 120 };
     expect(parseBuild(serializeBuild(build))).toEqual(build);
   });
   test("unlearned skills stay out of the URL", () => {
@@ -79,6 +79,10 @@ describe("character", () => {
     expect(character?.bonuses.passiveCrit).toBe(14);
     expect(character?.bonuses.attackPercent).toBeCloseTo(10 * 1.4);
   });
+  test("with the rank-power toggle off, buffs apply their base values like the client", () => {
+    const character = resolveCharacter(fixture(), { ...warrior, buffs: ["cry"], ranks: { cry: 6 }, rankPower: false });
+    expect(character?.bonuses.attackPercent).toBe(10);
+  });
 });
 
 describe("damage", () => {
@@ -104,7 +108,26 @@ describe("damage", () => {
     expect(row.perCooldown).toBeCloseTo(row.perCast / 5);
     expect(row.nextPoint?.perCast).toBeGreaterThan(0);
     expect(row.usable).toBe(true);
-    expect(targetCap(slash)).toBe(3);
+    expect(targetCap(slash, 5)).toBe(3);
+  });
+  test("a strike with no cap of its own hits at most 5 in side-view rooms, every enemy in reach elsewhere", () => {
+    const data = fixture();
+    const cleave = data.skills.find((s) => s.id === "cleave");
+    if (!cleave) throw new Error("fixture");
+    const greatsword = { ...warrior, weapon: 4, targets: 8, ranks: { cleave: 1 } };
+    const side = resolveCharacter(data, greatsword);
+    const free = resolveCharacter(data, { ...greatsword, belt: false });
+    if (!side || !free) throw new Error("fixture");
+    expect(attackRow(side, cleave, data.constants, { defense: 0 }).targetsHit).toBe(5);
+    expect(attackRow(free, cleave, data.constants, { defense: 0 }).targetsHit).toBe(8);
+  });
+  test("mana-limited damage casts the best damage per mana first", () => {
+    const row = (perCooldown: number, manaCost: number, cooldown: number) => ({ perCooldown, manaCost, cooldown, perCast: perCooldown * cooldown });
+    const rows = [row(10, 10, 5), row(6, 20, 5), row(4, 0, 2)];
+    // Full casting needs 2 + 4 MP/s. With 3 MP/s: the free row, all of the cheap one, a quarter of the dear one.
+    expect(manaLimitedDps(rows, 3)).toBeCloseTo(4 + 10 + 6 * 0.25);
+    expect(manaLimitedDps(rows, 100)).toBeCloseTo(20);
+    expect(manaLimitedDps(rows, 0)).toBeCloseTo(4);
   });
   test("an unlearned skill's next point is its whole rank-1 value", () => {
     const data = fixture();
@@ -139,8 +162,38 @@ describe("support and tooltips", () => {
     const slash = data.skills.find((s) => s.id === "slash");
     if (!slash) throw new Error("fixture");
     expect(skillLines(slash, 10, data)[0]).toBe("344% weapon damage");
-    expect(nextPointLines(slash, 1)[0]).toBe("+16% weapon damage");
-    expect(nextPointLines(slash, 10)).toEqual([]);
+    expect(nextPointLines(slash, 1, data)[0]).toBe("+16% weapon damage");
+    expect(nextPointLines(slash, 10, data)).toEqual([]);
+  });
+  test("per-5-second passives are a share of max HP and MP", () => {
+    const data = fixture({ SkillDefinition: [skill("tough", { effect: 7, passive: { hpPer5: 0.4, mpPer5: 0.3 } })] });
+    const tough = data.skills.find((s) => s.id === "tough");
+    if (!tough) throw new Error("fixture");
+    expect(skillLines(tough, 1, data)).toEqual(["+0.4% max HP every 5 s", "+0.3% max MP every 5 s"]);
+  });
+  test("a buff's each-point line names the stats that grow, 8% of each", () => {
+    const data = fixture();
+    const cry = data.skills.find((s) => s.id === "cry");
+    if (!cry) throw new Error("fixture");
+    expect(nextPointLines(cry, 1, data)).toEqual(["+0.8% attack"]);
+  });
+  test("a dash's status effect adds no each-point line: dodge does not grow with rank", () => {
+    const data = fixture({
+      SkillDefinition: [skill("roll", { effect: 0, cooldown: 8, statusEffect: "MonoBehaviour:SE_evade" })],
+      StatusEffectDefinition: [{ m_Name: "SE_evade", displayName: "Evade", duration: 4, dodgePercent: 25 }],
+    });
+    const roll = data.skills.find((s) => s.id === "roll");
+    if (!roll) throw new Error("fixture");
+    expect(nextPointLines(roll, 1, data)).toEqual([]);
+  });
+  test("a taunt's each-point line has its reach, time and buff growth", () => {
+    const data = fixture({
+      SkillDefinition: [skill("shout", { effect: 8, tauntRadius: 6, tauntRadiusPerRank: 0.25, tauntTime: 5, tauntTimePerRank: 0.3, statusEffect: "MonoBehaviour:SE_shout" })],
+      StatusEffectDefinition: [{ m_Name: "SE_shout", displayName: "Shout", duration: 10, defensePercent: 25 }],
+    });
+    const shout = data.skills.find((s) => s.id === "shout");
+    if (!shout) throw new Error("fixture");
+    expect(nextPointLines(shout, 1, data)).toEqual(["+0.25 m reach", "+0.3 s taunt", "+2% defense"]);
   });
 });
 

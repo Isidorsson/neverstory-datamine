@@ -49,6 +49,8 @@ function Caveat() {
         <li>Formulas come from the game client's code: power scales damage by 1 + power/25, crit is folded in as its average, defense mitigates by K/(K+defense) with K = max(60, 4 × your level), magic halves defense.</li>
         <li>Online, the server computes final damage and may differ. The tooltip's +8% per rank is applied by default; turn it off in the build panel if you think the server ignores it.</li>
         <li>"Per second" means per second of cooldown: the most a skill adds if cast every time it is ready. Animation length is not in the data, so casting time is not counted.</li>
+        <li>Mana limits damage: over the fight length you pick, your full mana pool plus in-combat regen pays for skills, best damage per mana first. Buff upkeep and potions are not counted.</li>
+        <li>In side-view rooms a strike with no target cap of its own (Whirling Blade) hits at most 5 enemies, the server's area cap. Bursts hit everything in their radius.</li>
         <li>Base attack and spell power are 6 + 2 per level, plus gear. Class stat bonuses from the server are not included.</li>
         <li>Skill points come from the server, so the client has no rule for them. The planner assumes one point per level from level 2: levels 2 to 9 go to Adventurer skills, later levels to your job's skills, and each pool is spent only on its own skills.</li>
         <li>The build order counts each buff for the share of time it can be kept up (duration ÷ cooldown). Survival assumes physical hits from an enemy at the target's level (your level with no target). Dodge is not counted: the client never applies it.</li>

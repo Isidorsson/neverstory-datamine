@@ -2,7 +2,7 @@
 import { formatNumber } from "../format";
 import { scaledEffect } from "./character";
 import type { Skill, SkillData, StatusEffect } from "./data";
-import { cooldownAt, perRank, rankPower } from "./formulas";
+import { cooldownAt, perRank, RANK_POWER_STEP, rankPower } from "./formulas";
 
 const PASSIVE_LABELS: Record<string, [label: string, unit: string]> = {
   hpPercent: ["max HP", "%"],
@@ -12,9 +12,12 @@ const PASSIVE_LABELS: Record<string, [label: string, unit: string]> = {
   rangePercent: ["range", "%"],
   hpRegenPercent: ["HP regen", "%"],
   mpRegenPercent: ["MP regen", "%"],
-  hpPer5: ["HP per 5 s", ""],
-  mpPer5: ["MP per 5 s", ""],
+  hpPer5: ["max HP every 5 s", "%"],
+  mpPer5: ["max MP every 5 s", "%"],
 };
+
+/** Buff stats that grow with rank (SkillText.Buff with growth): utility values like dodge and move speed stay flat. */
+const RANK_SCALED_FIELDS = ["attackPercent", "defensePercent", "critPercent", "damageTakenPercent", "manaShield", "healthPerSecond"] as const;
 
 const EFFECT_LABELS: [keyof StatusEffect, string, string][] = [
   ["attackPercent", "attack", "%"],
@@ -58,7 +61,7 @@ export function skillLines(skill: Skill, rank: number, data: SkillData): string[
 }
 
 /** SkillText's "each point" line: the gain from rank r to r+1. */
-export function nextPointLines(skill: Skill, rank: number): string[] {
+export function nextPointLines(skill: Skill, rank: number, data: SkillData): string[] {
   if (rank >= skill.maxRank) return [];
   const lines: string[] = [];
   if (skill.effect === "Strike" || skill.effect === "Shot") {
@@ -69,7 +72,14 @@ export function nextPointLines(skill: Skill, rank: number): string[] {
   if (skill.effect === "Rest") lines.push(`+${pct(skill.restHpPerRank)} of max HP and MP`);
   if (skill.effect === "Campfire") lines.push(`+${pct(skill.fireRestBonusPerRank)} rest recovery`);
   if (skill.effect === "Dash" && skill.distancePerRank > 0) lines.push(`+${formatNumber(round2(skill.distancePerRank))} m`);
-  if (skill.effect === "Buff" || skill.statusEffectKey) lines.push("+8% buff strength");
+  if (skill.effect === "Taunt") {
+    if (skill.tauntRadiusPerRank > 0) lines.push(`+${formatNumber(round2(skill.tauntRadiusPerRank))} m reach`);
+    if (skill.tauntTimePerRank > 0) lines.push(`+${formatNumber(round2(skill.tauntTimePerRank))} s taunt`);
+  }
+  if (skill.effect === "Buff" || skill.effect === "Taunt") {
+    const effect = skill.statusEffectKey ? data.effects.get(skill.statusEffectKey) : undefined;
+    if (effect) lines.push(...buffGrowthLines(effect));
+  }
   const drop = cooldownAt(skill, Math.max(1, rank)) - cooldownAt(skill, Math.max(1, rank) + 1);
   if (drop > 0.005) lines.push(`−${formatNumber(round2(drop))} s cooldown`);
   return lines;
@@ -82,6 +92,13 @@ export function effectLines(effect: StatusEffect): string[] {
   });
   if (effect.duration > 0) lines.push(`lasts ${formatDuration(effect.duration)}`);
   return lines;
+}
+
+/** What one rank adds to a buff: 8% of each rank-scaled stat. */
+function buffGrowthLines(effect: StatusEffect): string[] {
+  const growth: StatusEffect = { ...effect, duration: 0, dodgePercent: 0, moveSpeedPercent: 0, expPercent: 0 };
+  for (const field of RANK_SCALED_FIELDS) growth[field] = effect[field] * RANK_POWER_STEP;
+  return effectLines(growth);
 }
 
 function passiveLines(skill: Pick<Skill, "passive" | "passivePerRank">, rank: number): string[] {

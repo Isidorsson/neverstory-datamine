@@ -3,7 +3,7 @@ import { DEFAULT_BUILD, type Build } from "./build";
 import { availableWeapons, resolveCharacter, weaponHasItems } from "./character";
 import { fixture, skill } from "./fixture";
 import { nextPoints, planPoints } from "./planner";
-import { effectiveHp, goalScore, improvement, recoveryTime, upgrades, vitals } from "./value";
+import { buildDamage, effectiveHp, goalScore, improvement, recoveryTime, upgrades, vitals } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
@@ -31,6 +31,12 @@ function vitalsOf(b: Build) {
   const c = resolveCharacter(data, b);
   if (!c) throw new Error("no character");
   return vitals(data, c);
+}
+
+function buildDamageOf(b: Build) {
+  const c = resolveCharacter(data, b);
+  if (!c) throw new Error("no character");
+  return buildDamage(data, c, { defense: 0 });
 }
 
 // Level 10: 110 + 14*9 = 236 HP, 60 + 5*9 = 105 MP, 2 + 9 = 11 defense. Enemy level 10 -> K = 60.
@@ -68,6 +74,16 @@ describe("goal scores", () => {
     const ticked = goalScore(data, build({ slash: 1, cry: 1 }, { buffs: ["cry"] }), { defense: 0 }, "damage") ?? 0;
     expect(withCry).toBeGreaterThan(off);
     expect(ticked).toBeCloseTo(withCry);
+  });
+  test("mana limits damage: a long fight runs on regen, a short one on the full pool", () => {
+    // Slash costs 10 MP per 5 s = 2 MP/s. 105 MP and 0.315 MP/s of regen pay for it over 30 s, not over 5 min.
+    const short = buildDamageOf(build({ slash: 1 }, { fight: 30 }));
+    const long = buildDamageOf(build({ slash: 1 }, { fight: 300 }));
+    const basicOnly = buildDamageOf(build({}, { fight: 300 }));
+    expect(long).toBeLessThan(short);
+    expect(long).toBeGreaterThan(basicOnly);
+    const slashShare = (0.315 + 105 / 300) / 2;
+    expect(long - basicOnly).toBeCloseTo((short - basicOnly) * slashShare);
   });
   test("recovery improves when the time drops", () => {
     expect(improvement("recovery", 100, 80)).toBe(20);

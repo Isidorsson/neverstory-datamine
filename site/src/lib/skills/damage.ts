@@ -2,6 +2,7 @@
 import { rankOf, weaponAllows, type Character } from "./character";
 import type { CombatConstants, Skill, Stance } from "./data";
 import {
+  BELT_SKILL_TARGETS,
   cooldownAt,
   expectedHit,
   mitigation,
@@ -88,7 +89,7 @@ function skillDamage(character: Character, skill: Skill, constants: CombatConsta
   const basePerHit = raw * (build.rankPower ? rankPower(rank) : 1);
   const power = powerFor(stats, skill.damageType, skill.effect === "Shot");
   const perHit = expectedHit(basePerHit, power, stats) * mitigation(target.defense, build.level, skill.damageType);
-  const targetsHit = Math.min(build.targets, targetCap(skill));
+  const targetsHit = Math.min(build.targets, targetCap(skill, build.belt ? BELT_SKILL_TARGETS : Number.POSITIVE_INFINITY));
   const perCast = perHit * skill.hits * targetsHit;
   const cooldown = cooldownAt(skill, rank, stats.cooldownReduction);
   return {
@@ -102,12 +103,40 @@ function skillDamage(character: Character, skill: Skill, constants: CombatConsta
   };
 }
 
-/** How many enemies one cast can hit (PlayerCombat target caps). */
-export function targetCap(skill: Skill): number {
-  if (skill.effect === "Strike") return skill.maxTargets > 0 ? skill.maxTargets : Number.POSITIVE_INFINITY;
+/**
+ * How many enemies one cast can hit (PlayerCombat target caps). areaCap applies to a Strike without its own cap;
+ * bursts hit everything in their radius (Projectile.cs).
+ */
+export function targetCap(skill: Skill, areaCap: number): number {
+  if (skill.effect === "Strike") return skill.maxTargets > 0 ? skill.maxTargets : areaCap;
   if (skill.explosionRadius > 0) return skill.maxTargets > 0 ? skill.maxTargets : Number.POSITIVE_INFINITY;
   if (skill.pierce > 0) return Math.max(1, skill.maxTargets);
   return 1;
+}
+
+type CastRate = Pick<DamageRow, "perCooldown" | "perCast" | "manaCost" | "cooldown">;
+
+/**
+ * Damage per second when mana per second limits casting. Free attacks run fully, then the best damage per mana
+ * first, each up to casting on every cooldown, until the mana runs out.
+ */
+export function manaLimitedDps(rows: CastRate[], manaPerSecond: number): number {
+  const manaRate = (r: CastRate) => (r.cooldown > 0 ? r.manaCost / r.cooldown : 0);
+  const byValue = [...rows].sort((a, b) => damagePerMana(b) - damagePerMana(a));
+  let budget = Math.max(0, manaPerSecond);
+  let total = 0;
+  for (const row of byValue) {
+    const dps = row.perCooldown ?? 0;
+    const needs = manaRate(row);
+    const share = needs > 0 ? Math.min(1, budget / needs) : 1;
+    total += dps * share;
+    budget -= needs * share;
+  }
+  return total;
+}
+
+function damagePerMana(row: CastRate): number {
+  return row.manaCost > 0 ? row.perCast / row.manaCost : Number.POSITIVE_INFINITY;
 }
 
 function usabilityNote(character: Character, skill: Skill, rank: number): string | null {

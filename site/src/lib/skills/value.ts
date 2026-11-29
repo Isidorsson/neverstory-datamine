@@ -1,7 +1,7 @@
 // What a build is worth for each goal (damage, survival, mana, recovery), and what one more rank of each skill adds.
 import type { Build } from "./build";
 import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
-import { attackRow, basicAttackRow, isAttack, type DamageRow, type Target } from "./damage";
+import { attackRow, basicAttackRow, isAttack, manaLimitedDps, type DamageRow, type Target } from "./damage";
 import type { Skill, SkillData, StatusEffect } from "./data";
 import {
   BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, HP_REGEN_OUT_OF_COMBAT, MANA_PER_LEVEL,
@@ -11,7 +11,7 @@ import {
 export type Goal = "damage" | "survival" | "mana" | "recovery";
 
 export const GOALS: { id: Goal; label: string; unit: string; digits: number; lowerIsBetter: boolean; hint: string }[] = [
-  { id: "damage", label: "Damage", unit: "dmg/s", digits: 1, lowerIsBetter: false, hint: "Damage per second: basic attacks plus every attack skill cast on cooldown" },
+  { id: "damage", label: "Damage", unit: "dmg/s", digits: 1, lowerIsBetter: false, hint: "Damage per second over a fight: basic attacks plus attack skills cast on cooldown as far as your mana pool and regen allow" },
   { id: "survival", label: "Survival", unit: "effective HP", digits: 0, lowerIsBetter: false, hint: "Effective HP: raw damage you can take from full health, after defense, damage reduction and Mana Shield" },
   { id: "mana", label: "Mana", unit: "MP/min", digits: 1, lowerIsBetter: false, hint: "Mana regained per minute in combat" },
   { id: "recovery", label: "Recovery", unit: "s", digits: 1, lowerIsBetter: true, hint: "Seconds of resting to refill HP and MP from empty after a fight" },
@@ -98,11 +98,15 @@ export function recoveryTime(v: Vitals): number {
   return Math.max(hp, mp);
 }
 
-/** Basic attacks plus every usable attack skill cast on cooldown, in damage per second. */
+/**
+ * Basic attacks plus every usable attack skill cast on cooldown as far as mana allows, in damage per second.
+ * Over one fight you can spend your full pool plus what regenerates in combat.
+ */
 export function buildDamage(data: SkillData, character: Character, target: Target): number {
   const skills = skillsFor(data, character.lineage).filter(isAttack);
   const rows: DamageRow[] = [basicAttackRow(character, data.constants, target), ...skills.map((s) => attackRow(character, s, data.constants, target))];
-  return rows.filter((r) => r.usable).reduce((total, r) => total + (r.perCooldown ?? 0), 0);
+  const v = vitals(data, character);
+  return manaLimitedDps(rows.filter((r) => r.usable), v.mpPerSecondInCombat + v.maxMp / character.build.fight);
 }
 
 export function enemyLevel(build: Build, target: Target): number {

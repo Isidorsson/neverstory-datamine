@@ -16,14 +16,17 @@ export type Build = {
   targets: number;
   /** Skill ids of buffs counted as active. Internal: goalScore sets it to weigh each buff by its uptime; not in the URL. */
   buffs: string[];
-  /** Apply the tooltip's +8% per rank to damage (the server is not confirmed to). */
+  /** Apply the tooltip's +8% per rank to damage and buffs (the client does not; the server is not confirmed to). */
   rankPower: boolean;
   /** Side-view rooms: skills deal a % of the weapon's base damage. Off: the flat damage value. */
   belt: boolean;
+  /** Seconds of one fight: the full mana pool plus in-combat regen pays for skills over this long. */
+  fight: number;
 };
 
 export const MAX_LEVEL = 60;
 export const MAX_TARGETS = 8;
+export const FIGHT_LENGTHS = [30, 60, 120, 300] as const;
 
 export const DEFAULT_BUILD: Build = {
   classKey: "",
@@ -36,6 +39,7 @@ export const DEFAULT_BUILD: Build = {
   buffs: [],
   rankPower: true,
   belt: true,
+  fight: 60,
 };
 
 export function parseBuild(query: string): Build {
@@ -51,7 +55,13 @@ export function parseBuild(query: string): Build {
     buffs: [],
     rankPower: p.get("rp") !== "0",
     belt: p.get("m") !== "free",
+    fight: fightIn(p.get("f")),
   };
+}
+
+function fightIn(value: string | null): number {
+  const parsed = Number(value);
+  return FIGHT_LENGTHS.find((s) => s === parsed) ?? DEFAULT_BUILD.fight;
 }
 
 /** Only values that differ from the defaults go into the URL. */
@@ -67,6 +77,7 @@ export function serializeBuild(build: Build): string {
   if (build.targets !== DEFAULT_BUILD.targets) p.set("n", String(build.targets));
   if (!build.rankPower) p.set("rp", "0");
   if (!build.belt) p.set("m", "free");
+  if (build.fight !== DEFAULT_BUILD.fight) p.set("f", String(build.fight));
   return p.toString();
 }
 

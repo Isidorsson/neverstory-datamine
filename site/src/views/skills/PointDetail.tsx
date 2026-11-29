@@ -15,7 +15,7 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
   const step = order.steps[point - 1];
   if (!step) return null;
   const others = runnersUp(data, build, target, goal, order, point);
-  const gained = nextPointLines(step.skill, step.rank - 1);
+  const gained = nextPointLines(step.skill, step.rank - 1, data);
   const atRank = skillLines(step.skill, step.rank, data);
   return (
     <div className="grid grid-cols-2 gap-4">

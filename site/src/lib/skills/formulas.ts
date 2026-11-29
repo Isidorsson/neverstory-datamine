@@ -29,6 +29,8 @@ export const MP_REGEN_OUT_OF_COMBAT = 0.03;
 /** PlayerEffects.Filter: damage taken never drops below 10%, and Mana Shield takes at most 90% of a hit. */
 export const MIN_DAMAGE_TAKEN = 0.1;
 export const MAX_MANA_SHIELD = 0.9;
+/** content.belt.skillTargets (server content, named in the SkillDefinition.maxTargets tooltip): side-view rooms' cap for a Strike with maxTargets 0. */
+export const BELT_SKILL_TARGETS = 5;
 /** Gear cooldown reduction is clamped to this (PlayerStats.cs). */
 export const MAX_GEAR_COOLDOWN = 0.25;
 

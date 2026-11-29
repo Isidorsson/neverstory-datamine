@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { discoverColumns, defaultColumnIds, readPath } from "./columns";
+import { columnValue, discoverColumns, defaultColumnIds, readPath } from "./columns";
 import { formatNumber, formatOdds, formatPercent, humanize, isFractionField } from "./format";
 import { buildSnapshot, makeAssetCatalog, toEntity } from "./model";
 import { collectRefs, parseRef } from "./refs";
@@ -71,6 +71,16 @@ describe("columns", () => {
     expect(ids).not.toContain("weaponType");
   });
   test("readPath", () => expect(readPath({ a: { b: 3 } }, "a.b")).toBe(3));
+  test("skills leave attack fields blank unless they attack; reach is for melee strikes only", () => {
+    const fields = { damage: 30, damagePercent: 0, hits: 1, reach: 2.2 };
+    const blink = toEntity("SkillDefinition", { m_Name: "SK_blink", effect: 0, ...fields });
+    const strike = toEntity("SkillDefinition", { m_Name: "SK_slash", effect: 1, ...fields, damage: 68, damagePercent: 208 });
+    const shot = toEntity("SkillDefinition", { m_Name: "SK_shot", effect: 6, ...fields, damagePercent: 87, hits: 3 });
+    expect(["damage", "damagePercent", "hits", "reach"].map((id) => columnValue(blink, id))).toEqual([null, null, null, null]);
+    expect(["damage", "damagePercent", "hits", "reach"].map((id) => columnValue(strike, id))).toEqual([68, 208, 1, 2.2]);
+    expect(columnValue(shot, "hits")).toBe(3);
+    expect(columnValue(shot, "reach")).toBeNull();
+  });
 });
 
 describe("model", () => {
