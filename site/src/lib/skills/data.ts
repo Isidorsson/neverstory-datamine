@@ -83,13 +83,15 @@ export type CombatConstants = {
   meleeSpeed: number;
   tapInterval: number;
   finisherInterval: number;
+  finisherDamage: number;
+  twoHandPace: number;
   bowTap: number;
   wandTap: number;
   secondaryDamage: number;
   wandSplashTargets: number;
 };
 
-// PlayerCombat.cs:239-351 defaults, used when no scene carries the component.
+// PlayerCombat.cs:239-357 defaults, used when no scene carries the component.
 const DEFAULT_CONSTANTS: CombatConstants = {
   weaponBase: { Unarmed: 6, Sword: 12, SwordShield: 12, TwoHanded: 16, Bow: 15, Wand: 16 },
   basicSword: 14,
@@ -99,6 +101,8 @@ const DEFAULT_CONSTANTS: CombatConstants = {
   meleeSpeed: 0.95,
   tapInterval: 0.5,
   finisherInterval: 0.8,
+  finisherDamage: 1.4,
+  twoHandPace: 1.35,
   bowTap: 1.25,
   wandTap: 1.6,
   secondaryDamage: 0.5,
@@ -241,6 +245,8 @@ export function readConstants(combat: Record<string, unknown>): CombatConstants 
     meleeSpeed: num(combat.beltMeleeSpeed, d.meleeSpeed),
     tapInterval: num(combat.beltTapInterval, d.tapInterval),
     finisherInterval: num(combat.beltFinisherInterval, d.finisherInterval),
+    finisherDamage: num(combat.beltFinisherDamage, d.finisherDamage),
+    twoHandPace: num(combat.beltTwoHandPace, d.twoHandPace),
     bowTap: num(combat.beltBowTap, d.bowTap),
     wandTap: num(combat.beltWandTap, d.wandTap),
     secondaryDamage: num(combat.beltSecondaryDamage, d.secondaryDamage),

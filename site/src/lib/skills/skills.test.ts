@@ -173,6 +173,11 @@ describe("damage", () => {
     expect(at(5).perCast / at(1).perCast).toBeCloseTo(43 / 24);
     expect(at(5).targetsHit).toBe(3);
   });
+  test("finisher damage and greatsword pace come from the scene's PlayerCombat", () => {
+    const c = readConstants({ beltBasicSword: 20, beltMeleeDamageScale: 1, beltFinisherDamage: 2, beltTwoHandPace: 2 });
+    expect(basicAttack("Sword", c).hits).toEqual([20, 20, 40]);
+    expect(basicAttack("TwoHanded", c).cycleSeconds).toBeCloseTo(basicAttack("Sword", c).cycleSeconds * 2);
+  });
   test("basic sword combo uses the 0.52 scale and finisher", () => {
     const basic = basicAttack("Sword", readConstants({}));
     expect(basic.hits).toEqual([7, 7, 10]);

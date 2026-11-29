@@ -204,9 +204,7 @@ type BasicAttack = {
   note: string;
 };
 
-// PlayerCombat.cs:3201-3227 (melee combo, finisher x1.4, sword-stance falloff), 1966-1969 (swing timing, two-handed x1.35), 1893-1924 (bow, wand).
-const FINISHER_MULTIPLIER = 1.4;
-const TWO_HANDED_SLOWDOWN = 1.35;
+// PlayerCombat.cs:3201-3227 (melee combo, finisher, sword-stance falloff), 1966-1969 (swing timing, two-handed pace), 1893-1924 (bow, wand).
 /** Sword, sword and shield, and greatsword combos hit 3 enemies: the second takes half, the third a quarter. */
 const SWORD_TARGET_SHARES = [1, 0.5, 0.25];
 /** Unarmed combos hit 2 enemies at full damage. */
@@ -223,9 +221,9 @@ export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
     };
   }
   const base = stance === "Sword" || stance === "SwordShield" ? c.basicSword : c.weaponBase[stance];
-  const finisherBase = stance === "Unarmed" ? base : roundToInt(base * FINISHER_MULTIPLIER);
+  const finisherBase = stance === "Unarmed" ? base : roundToInt(base * c.finisherDamage);
   const hit = (b: number) => Math.max(1, roundToInt(b * c.meleeDamageScale));
-  const slow = stance === "TwoHanded" ? TWO_HANDED_SLOWDOWN : 1;
+  const slow = stance === "TwoHanded" ? c.twoHandPace : 1;
   const cycleSeconds = ((c.tapInterval * 2 + c.finisherInterval) * slow) / c.meleeSpeed;
   return {
     label: stance === "TwoHanded" ? "greatsword" : stance === "Unarmed" ? "unarmed" : "sword",

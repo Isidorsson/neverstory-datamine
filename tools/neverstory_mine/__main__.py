@@ -16,12 +16,14 @@ from .definitions import dump_definitions
 from .diff import write_diff
 from .game import GameInstall, read_install
 from .output import record_step, snapshot_dir
+from .planner_sources import changed_planner_sources, referenced_names
 from .references import build_name_index
 from .scenes import dump_scenes
 from .schema import extract_schema
 from .unity_env import load_environment
 
 DATAMINE_ROOT = Path(__file__).resolve().parents[2]
+PLANNER_DIR = DATAMINE_ROOT / "site" / "src" / "lib" / "skills"
 STEPS = ("code", "schema", "data", "scenes", "assets")
 
 
@@ -57,6 +59,18 @@ def run_diff(args: argparse.Namespace, install: GameInstall, snapshot: Path) -> 
     summary = write_diff(args.snapshots / base / "data", snapshot / "data", snapshot / f"diff-from-{base}.json")
     record_step(snapshot, install, f"diff-from-{base}", summary)
     print(f"  diff vs {base}: {summary_line(summary)}")
+    warn_planner_sources(args.snapshots / base / "code", snapshot / "code")
+
+
+def warn_planner_sources(old_code: Path, new_code: Path) -> None:
+    """The planner's formulas are copied from these client files, so a change means checking them by hand."""
+    if not (old_code.is_dir() and new_code.is_dir() and PLANNER_DIR.is_dir()):
+        return
+    changed = changed_planner_sources(old_code, new_code, referenced_names(PLANNER_DIR))
+    if changed:
+        print(f"  WARNING: the skill planner copies math from {len(changed)} changed client file(s); check {PLANNER_DIR.relative_to(DATAMINE_ROOT).as_posix()}:")
+        for path in changed:
+            print(f"    {path}")
 
 
 def previous_version(snapshots: Path, current: str) -> str | None:
