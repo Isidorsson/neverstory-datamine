@@ -7,6 +7,7 @@ import { useApp } from "../../ui/context";
 import { Badge, Section } from "../../ui/primitives";
 import { RefChip } from "../../ui/values";
 import { EntityLink } from "./links";
+import { SkillDamageSection } from "./SkillDamageSection";
 import { EquipmentLuckSection, LuckChance, LuckInput, LuckNote, luckOdds, OnePickNote, rowTakesLuck, useLuck } from "./luck";
 
 type SectionProps = { entity: Entity };
@@ -349,4 +350,5 @@ export const SPECIAL_SECTIONS: Record<string, ComponentType<SectionProps>> = {
   ClassDefinition: ClassSection,
   RoomDefinition: RoomSection,
   NpcDefinition: NpcSection,
+  SkillDefinition: SkillDamageSection,
 };

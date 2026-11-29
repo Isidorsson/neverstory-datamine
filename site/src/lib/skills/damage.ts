@@ -15,6 +15,15 @@ import {
 /** The enemy you fight: its defense mitigates your hits; its level and attack (when known) set how hard it hits you. */
 export type Target = { defense: number; level?: number; attackDamage?: number };
 
+/** The Target an EnemyDefinition record describes; no record means no armor. */
+export function targetFromRecord(record: Record<string, unknown> | undefined): Target {
+  return {
+    defense: typeof record?.defense === "number" ? record.defense : 0,
+    level: typeof record?.level === "number" ? record.level : undefined,
+    attackDamage: typeof record?.attackDamage === "number" ? record.attackDamage : undefined,
+  };
+}
+
 export type DamageRow = {
   key: string;
   skill: Skill | null;

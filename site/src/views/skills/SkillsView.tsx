@@ -1,7 +1,7 @@
 // Skill planner: who you are on the left, and on the right the order to spend skill points in for one goal.
 import { parseBuild, serializeBuild, type Build } from "../../lib/skills/build";
 import { playableClasses, resolveCharacter, skillsFor } from "../../lib/skills/character";
-import type { Target } from "../../lib/skills/damage";
+import { targetFromRecord } from "../../lib/skills/damage";
 import { loadSkillData } from "../../lib/skills/data";
 import { useApp } from "../../ui/context";
 import { EmptyState } from "../../ui/primitives";
@@ -19,12 +19,7 @@ export function SkillsView({ query }: { query: string }) {
   }
   const update = (next: Build) => app.go({ view: "skills", build: serializeBuild(next) }, { replace: true });
   const skills = skillsFor(data, character.lineage);
-  const record = build.target ? app.snapshot.byKey.get(build.target)?.record : undefined;
-  const target: Target = {
-    defense: typeof record?.defense === "number" ? record.defense : 0,
-    level: typeof record?.level === "number" ? record.level : undefined,
-    attackDamage: typeof record?.attackDamage === "number" ? record.attackDamage : undefined,
-  };
+  const target = targetFromRecord(build.target ? app.snapshot.byKey.get(build.target)?.record : undefined);
 
   return (
     <div className="flex h-full min-h-0">
