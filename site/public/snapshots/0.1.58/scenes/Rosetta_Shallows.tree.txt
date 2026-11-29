@@ -1,0 +1,678 @@
+Atmosphere (sea haze + breeze)  [AtmosphereController]
+PostProcess Volume  [Volume]
+Room_rosetta_shallows
+  Bounds
+    Blocker  [BoxCollider]
+    Blocker  [BoxCollider]
+    Blocker  [BoxCollider]
+    Blocker  [BoxCollider]
+  Enemies
+    SandShellCrab_1  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+    SandShellCrab_2  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+    SandShellCrab_3  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+    SandShellCrab_4  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+    SandShellCrab_5  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+    SandShellCrab_6  [CharacterController, Health, HitFlash, EnemyController, BurnAway, HeadTop]
+      Model  [Animator, CreatureLegs]
+        Enemy_SandShellCrab  [SkinnedMeshRenderer]
+        Rig
+          tripo::Root
+            bone_1
+              bone_2
+                bone_3
+            bone_10
+              bone_11
+                bone_12
+            bone_25
+            bone_26
+            bone_28
+            bone_29
+            bone_30
+            bone_31
+            bone_4
+              bone_5
+                bone_6
+            bone_7
+              bone_8
+                bone_9
+            tripo::0_Left_Limb_0
+              tripo::0_Left_Limb_1
+                tripo::0_Left_Limb_2
+            tripo::0_Right_Limb_0
+              tripo::0_Right_Limb_1
+                tripo::0_Right_Limb_2
+            tripo::1_Left_Limb_0
+              tripo::1_Left_Limb_1
+                bone_23_L
+                tripo::1_Left_Limb_2
+            tripo::1_Right_Limb_0
+              tripo::1_Right_Limb_1
+                bone_23
+                tripo::1_Right_Limb_2
+            tripo::Head_0
+            tripo::Spine_0
+  Exits
+    Exit_back  [RoomExit, WarpPortal]
+    Exit_front  [RoomExit, WarpPortal]
+  RoomArt
+    Air dust  [AirMotes]
+    Beach (south)
+      Bush  [MeshFilter, MeshRenderer]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer]
+      Bush  [MeshFilter, MeshRenderer]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Bush  [MeshFilter, MeshRenderer, ForegroundFade]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Daisy  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Grass tuft  [MeshFilter, MeshRenderer]
+      Rock  [MeshFilter, MeshRenderer]
+        Settled
+      Rock  [MeshFilter, MeshRenderer]
+        Settled
+      Rock  [MeshFilter, MeshRenderer]
+        Settled
+      Rock  [MeshFilter, MeshRenderer]
+        Settled
+      Tree  [MeshFilter, MeshRenderer, ForegroundFade]
+      Tree  [MeshFilter, MeshRenderer]
+      Tree  [MeshFilter, MeshRenderer, ForegroundFade]
+      Tree  [MeshFilter, MeshRenderer]
+    Falling leaves  [AirMotes]
+    Grass  [MeshFilter, MeshRenderer]
+    Leaf shade (beach)
+      Canopy shadow 0  [MeshFilter, MeshRenderer]
+      Canopy shadow 1  [MeshFilter, MeshRenderer]
+      Canopy shadow 10  [MeshFilter, MeshRenderer]
+      Canopy shadow 11  [MeshFilter, MeshRenderer]
+      Canopy shadow 12  [MeshFilter, MeshRenderer]
+      Canopy shadow 13  [MeshFilter, MeshRenderer]
+      Canopy shadow 14  [MeshFilter, MeshRenderer]
+      Canopy shadow 15  [MeshFilter, MeshRenderer]
+      Canopy shadow 16  [MeshFilter, MeshRenderer]
+      Canopy shadow 17  [MeshFilter, MeshRenderer]
+      Canopy shadow 18  [MeshFilter, MeshRenderer]
+      Canopy shadow 19  [MeshFilter, MeshRenderer]
+      Canopy shadow 2  [MeshFilter, MeshRenderer]
+      Canopy shadow 20  [MeshFilter, MeshRenderer]
+      Canopy shadow 21  [MeshFilter, MeshRenderer]
+      Canopy shadow 3  [MeshFilter, MeshRenderer]
+      Canopy shadow 4  [MeshFilter, MeshRenderer]
+      Canopy shadow 5  [MeshFilter, MeshRenderer]
+      Canopy shadow 6  [MeshFilter, MeshRenderer]
+      Canopy shadow 7  [MeshFilter, MeshRenderer]
+      Canopy shadow 8  [MeshFilter, MeshRenderer]
+      Canopy shadow 9  [MeshFilter, MeshRenderer]
+    Open-sky air (override)  [Volume]
+    Sand and seabed  [MeshFilter, MeshRenderer, MeshCollider]
+    Sea  [MeshFilter, MeshRenderer, WaterVolume, WaterSplashes]
+    Seagulls  [SkyBirds]
+      Gull 0  [MeshFilter, MeshRenderer]
+        Wing_L  [MeshFilter, MeshRenderer]
+        Wing_L_Tip  [MeshFilter, MeshRenderer]
+        Wing_R  [MeshFilter, MeshRenderer]
+        Wing_R_Tip  [MeshFilter, MeshRenderer]
+      Gull 1  [MeshFilter, MeshRenderer]
+        Wing_L  [MeshFilter, MeshRenderer]
+        Wing_L_Tip  [MeshFilter, MeshRenderer]
+        Wing_R  [MeshFilter, MeshRenderer]
+        Wing_R_Tip  [MeshFilter, MeshRenderer]
+      Gull 2  [MeshFilter, MeshRenderer]
+        Wing_L  [MeshFilter, MeshRenderer]
+        Wing_L_Tip  [MeshFilter, MeshRenderer]
+        Wing_R  [MeshFilter, MeshRenderer]
+        Wing_R_Tip  [MeshFilter, MeshRenderer]
+      Gull 3  [MeshFilter, MeshRenderer]
+        Wing_L  [MeshFilter, MeshRenderer]
+        Wing_L_Tip  [MeshFilter, MeshRenderer]
+        Wing_R  [MeshFilter, MeshRenderer]
+        Wing_R_Tip  [MeshFilter, MeshRenderer]
+    Shallows
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Foot grass  [MeshFilter, MeshRenderer]
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Rock (in the water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+      Stone (under water)  [MeshFilter, MeshRenderer]
+        Settled
+Sun (key)  [Light, UniversalAdditionalLightData]

@@ -1,0 +1,147 @@
+[
+  {
+    "m_Name": "SHOP_rosetta_alchemist",
+    "id": "rosetta_alchemist",
+    "items": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "price": 25
+      },
+      {
+        "item": "MonoBehaviour:IT_mana_draught",
+        "price": 30
+      }
+    ],
+    "_asset": "sharedassets0.assets#7554"
+  },
+  {
+    "m_Name": "SHOP_rosetta_armourer",
+    "id": "rosetta_armourer",
+    "items": [
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_sword",
+        "price": 160
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_bow",
+        "price": 160
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_wand",
+        "price": 160
+      },
+      {
+        "item": "MonoBehaviour:EQ_top_v6_tunic_belted",
+        "price": 390
+      },
+      {
+        "item": "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+        "price": 315
+      },
+      {
+        "item": "MonoBehaviour:EQ_boots_v6_ankle_brown",
+        "price": 225
+      },
+      {
+        "item": "MonoBehaviour:EQ_offhand_level5_round_shield",
+        "price": 360
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_iron_sword",
+        "price": 495
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_recurve",
+        "price": 495
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+        "price": 495
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+        "price": 1060
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level10_bow",
+        "price": 1060
+      },
+      {
+        "item": "MonoBehaviour:EQ_weapon_level10_wand",
+        "price": 1060
+      },
+      {
+        "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+        "price": 580
+      },
+      {
+        "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+        "price": 840
+      },
+      {
+        "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+        "price": 680
+      },
+      {
+        "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+        "price": 480
+      },
+      {
+        "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+        "price": 480
+      },
+      {
+        "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+        "price": 580
+      },
+      {
+        "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+        "price": 840
+      },
+      {
+        "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+        "price": 680
+      },
+      {
+        "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+        "price": 480
+      },
+      {
+        "item": "MonoBehaviour:EQ_boots_v6_archer10",
+        "price": 480
+      },
+      {
+        "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+        "price": 580
+      },
+      {
+        "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+        "price": 840
+      },
+      {
+        "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+        "price": 680
+      },
+      {
+        "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+        "price": 480
+      },
+      {
+        "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+        "price": 480
+      }
+    ],
+    "_asset": "resources.assets#3452"
+  },
+  {
+    "m_Name": "SHOP_rosetta_bartender",
+    "id": "rosetta_bartender",
+    "items": [
+      {
+        "item": "MonoBehaviour:IT_rosetta_beer",
+        "price": 0
+      }
+    ],
+    "_asset": "resources.assets#3453"
+  }
+]

@@ -1,0 +1,118 @@
+[
+  {
+    "m_Name": "CornerVignette",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "range": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "x": 0.10000000149011612,
+        "y": 1.350000023841858
+      }
+    },
+    "roundness": {
+      "m_OverrideState": 1,
+      "m_Value": 4.0
+    },
+    "color": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 0.05000000074505806,
+        "g": 0.03999999910593033,
+        "b": 0.03500000014901161,
+        "a": 1.0
+      }
+    },
+    "_asset": "globalgamemanagers.assets#2457"
+  },
+  {
+    "m_Name": "CornerVignette",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.800000011920929
+    },
+    "range": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "x": 0.10000000149011612,
+        "y": 1.2000000476837158
+      }
+    },
+    "roundness": {
+      "m_OverrideState": 1,
+      "m_Value": 4.0
+    },
+    "color": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 0.05000000074505806,
+        "g": 0.03999999910593033,
+        "b": 0.03500000014901161,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets1.assets#72"
+  },
+  {
+    "m_Name": "CornerVignette",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "range": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "x": 0.10000000149011612,
+        "y": 1.2000000476837158
+      }
+    },
+    "roundness": {
+      "m_OverrideState": 1,
+      "m_Value": 4.0
+    },
+    "color": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 0.05000000074505806,
+        "g": 0.03999999910593033,
+        "b": 0.03500000014901161,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets14.assets#31"
+  },
+  {
+    "m_Name": "CornerVignette",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "range": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "x": 0.10000000149011612,
+        "y": 1.2000000476837158
+      }
+    },
+    "roundness": {
+      "m_OverrideState": 1,
+      "m_Value": 4.0
+    },
+    "color": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 0.05000000074505806,
+        "g": 0.03999999910593033,
+        "b": 0.03500000014901161,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets9.assets#50"
+  }
+]

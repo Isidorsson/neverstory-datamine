@@ -1,0 +1,1989 @@
+{
+  "scene": "Rosetta_SeacliffMeadow",
+  "file": "level20",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_SeacliffMeadow.unity",
+  "object_count": 676,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_1",
+      "active": true,
+      "position": [
+        -11.5,
+        0.0,
+        -1.5
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_cloud_stag",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Antler_R",
+          "above": 0.48763227462768555
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_1/Model",
+      "active": true,
+      "position": [
+        -11.5,
+        0.0,
+        -1.5
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "QuadrupedBody": {
+          "controller": "MonoBehaviour:CloudStag_1",
+          "stride": 1.0499999523162842,
+          "runStride": 1.5,
+          "fullSpeed": 1.7999999523162842,
+          "swingDegrees": 24.0,
+          "liftDegrees": 40.0,
+          "bob": 0.019999999552965164,
+          "lookDegrees": 25.0,
+          "tailSway": 12.0,
+          "hop": 0,
+          "hopLength": 1.100000023841858,
+          "hopHeight": 0.3799999952316284,
+          "leapHeight": 0.75,
+          "kickThigh": 24.0,
+          "kickShin": 88.0,
+          "kickFoot": 45.0,
+          "pitchUp": 24.0,
+          "pitchDown": 14.0,
+          "reachArm": 24.0,
+          "thighSign": 1.0,
+          "shinSign": 1.0,
+          "footSign": 1.0,
+          "armSign": 1.0,
+          "boar": 0,
+          "breathPeriod": 2.799999952316284,
+          "snoutPush": 0.02199999988079071,
+          "nostril": {
+            "x": 0.04699999839067459,
+            "y": -0.01600000075995922,
+            "z": 0.10999999940395355
+          },
+          "breathMaterial": null,
+          "stag": 1,
+          "flinchTime": 0.3799999952316284,
+          "stagWalk": "TextAsset:stag_walk"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_2",
+      "active": true,
+      "position": [
+        -7.5,
+        0.0,
+        2.0
+      ],
+      "rotation": [
+        0.0,
+        0.9063,
+        0.0,
+        -0.4226
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_cloud_stag",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Antler_R",
+          "above": 0.48763227462768555
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_2/Model",
+      "active": true,
+      "position": [
+        -7.5,
+        0.0,
+        2.0
+      ],
+      "rotation": [
+        0.0,
+        0.9063,
+        0.0,
+        -0.4226
+      ],
+      "components": {
+        "QuadrupedBody": {
+          "controller": "MonoBehaviour:CloudStag_2",
+          "stride": 1.0499999523162842,
+          "runStride": 1.5,
+          "fullSpeed": 1.7999999523162842,
+          "swingDegrees": 24.0,
+          "liftDegrees": 40.0,
+          "bob": 0.019999999552965164,
+          "lookDegrees": 25.0,
+          "tailSway": 12.0,
+          "hop": 0,
+          "hopLength": 1.100000023841858,
+          "hopHeight": 0.3799999952316284,
+          "leapHeight": 0.75,
+          "kickThigh": 24.0,
+          "kickShin": 88.0,
+          "kickFoot": 45.0,
+          "pitchUp": 24.0,
+          "pitchDown": 14.0,
+          "reachArm": 24.0,
+          "thighSign": 1.0,
+          "shinSign": 1.0,
+          "footSign": 1.0,
+          "armSign": 1.0,
+          "boar": 0,
+          "breathPeriod": 2.799999952316284,
+          "snoutPush": 0.02199999988079071,
+          "nostril": {
+            "x": 0.04699999839067459,
+            "y": -0.01600000075995922,
+            "z": 0.10999999940395355
+          },
+          "breathMaterial": null,
+          "stag": 1,
+          "flinchTime": 0.3799999952316284,
+          "stagWalk": "TextAsset:stag_walk"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_3",
+      "active": true,
+      "position": [
+        -3.5,
+        0.0,
+        -2.5
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        0.5
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_cloud_stag",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Antler_R",
+          "above": 0.48763227462768555
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_3/Model",
+      "active": true,
+      "position": [
+        -3.5,
+        0.0,
+        -2.5
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        0.5
+      ],
+      "components": {
+        "QuadrupedBody": {
+          "controller": "MonoBehaviour:CloudStag_3",
+          "stride": 1.0499999523162842,
+          "runStride": 1.5,
+          "fullSpeed": 1.7999999523162842,
+          "swingDegrees": 24.0,
+          "liftDegrees": 40.0,
+          "bob": 0.019999999552965164,
+          "lookDegrees": 25.0,
+          "tailSway": 12.0,
+          "hop": 0,
+          "hopLength": 1.100000023841858,
+          "hopHeight": 0.3799999952316284,
+          "leapHeight": 0.75,
+          "kickThigh": 24.0,
+          "kickShin": 88.0,
+          "kickFoot": 45.0,
+          "pitchUp": 24.0,
+          "pitchDown": 14.0,
+          "reachArm": 24.0,
+          "thighSign": 1.0,
+          "shinSign": 1.0,
+          "footSign": 1.0,
+          "armSign": 1.0,
+          "boar": 0,
+          "breathPeriod": 2.799999952316284,
+          "snoutPush": 0.02199999988079071,
+          "nostril": {
+            "x": 0.04699999839067459,
+            "y": -0.01600000075995922,
+            "z": 0.10999999940395355
+          },
+          "breathMaterial": null,
+          "stag": 1,
+          "flinchTime": 0.3799999952316284,
+          "stagWalk": "TextAsset:stag_walk"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_4",
+      "active": true,
+      "position": [
+        -0.8,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_cloud_stag",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Antler_R",
+          "above": 0.48763227462768555
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Enemies/CloudStag_4/Model",
+      "active": true,
+      "position": [
+        -0.8,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "QuadrupedBody": {
+          "controller": "MonoBehaviour:CloudStag_4",
+          "stride": 1.0499999523162842,
+          "runStride": 1.5,
+          "fullSpeed": 1.7999999523162842,
+          "swingDegrees": 24.0,
+          "liftDegrees": 40.0,
+          "bob": 0.019999999552965164,
+          "lookDegrees": 25.0,
+          "tailSway": 12.0,
+          "hop": 0,
+          "hopLength": 1.100000023841858,
+          "hopHeight": 0.3799999952316284,
+          "leapHeight": 0.75,
+          "kickThigh": 24.0,
+          "kickShin": 88.0,
+          "kickFoot": 45.0,
+          "pitchUp": 24.0,
+          "pitchDown": 14.0,
+          "reachArm": 24.0,
+          "thighSign": 1.0,
+          "shinSign": 1.0,
+          "footSign": 1.0,
+          "armSign": 1.0,
+          "boar": 0,
+          "breathPeriod": 2.799999952316284,
+          "snoutPush": 0.02199999988079071,
+          "nostril": {
+            "x": 0.04699999839067459,
+            "y": -0.01600000075995922,
+            "z": 0.10999999940395355
+          },
+          "breathMaterial": null,
+          "stag": 1,
+          "flinchTime": 0.3799999952316284,
+          "stagWalk": "TextAsset:stag_walk"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -11.743,
+        -0.08,
+        -8.694
+      ],
+      "rotation": [
+        0.0,
+        0.4451,
+        0.0,
+        0.8955
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -4.502,
+        -0.08,
+        -10.638
+      ],
+      "rotation": [
+        0.0,
+        0.4064,
+        0.0,
+        0.9137
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.539,
+        -0.08,
+        -9.844
+      ],
+      "rotation": [
+        0.0,
+        0.9985,
+        0.0,
+        0.0541
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.51,
+        -0.08,
+        -11.767
+      ],
+      "rotation": [
+        0.0,
+        0.6805,
+        0.0,
+        0.7328
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.799,
+        -0.08,
+        -10.409
+      ],
+      "rotation": [
+        0.0,
+        0.8475,
+        0.0,
+        -0.5307
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -14.478,
+        -0.08,
+        -11.923
+      ],
+      "rotation": [
+        0.0,
+        0.9605,
+        0.0,
+        0.2784
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.781,
+        -0.08,
+        -7.872
+      ],
+      "rotation": [
+        0.0,
+        0.7752,
+        0.0,
+        0.6318
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -9.702,
+        -0.08,
+        -8.934
+      ],
+      "rotation": [
+        0.0,
+        0.9125,
+        0.0,
+        -0.409
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.075,
+        -0.08,
+        -11.953
+      ],
+      "rotation": [
+        0.0,
+        0.0646,
+        0.0,
+        -0.9979
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -8.901,
+        -0.08,
+        -11.823
+      ],
+      "rotation": [
+        0.0,
+        0.5314,
+        0.0,
+        0.8471
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -11.674,
+        -0.08,
+        -10.634
+      ],
+      "rotation": [
+        0.0,
+        0.1978,
+        0.0,
+        0.9803
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -5.803,
+        -0.08,
+        -9.476
+      ],
+      "rotation": [
+        0.0,
+        0.5455,
+        0.0,
+        0.8381
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -0.163,
+        -0.08,
+        -8.983
+      ],
+      "rotation": [
+        0.0,
+        0.7782,
+        0.0,
+        -0.6281
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -11.868,
+        -0.08,
+        -10.169
+      ],
+      "rotation": [
+        0.0,
+        0.945,
+        0.0,
+        -0.327
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.731,
+        -0.08,
+        -11.898
+      ],
+      "rotation": [
+        0.0,
+        0.376,
+        0.0,
+        -0.9266
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.2,
+        -0.08,
+        -9.064
+      ],
+      "rotation": [
+        0.0,
+        0.986,
+        0.0,
+        -0.1666
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -12.467,
+        -0.08,
+        -11.062
+      ],
+      "rotation": [
+        0.0,
+        0.757,
+        0.0,
+        -0.6534
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -13.942,
+        -0.08,
+        -9.766
+      ],
+      "rotation": [
+        0.0,
+        0.8416,
+        0.0,
+        -0.5401
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.076,
+        -0.08,
+        -8.599
+      ],
+      "rotation": [
+        0.0,
+        0.3238,
+        0.0,
+        0.9461
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.949,
+        -0.08,
+        -7.867
+      ],
+      "rotation": [
+        0.0,
+        0.7419,
+        0.0,
+        -0.6705
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.253,
+        -0.08,
+        -11.903
+      ],
+      "rotation": [
+        0.0,
+        0.5656,
+        0.0,
+        -0.8247
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        0.313,
+        -0.08,
+        -9.839
+      ],
+      "rotation": [
+        0.0,
+        0.9365,
+        0.0,
+        -0.3506
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.615,
+        -0.08,
+        -11.975
+      ],
+      "rotation": [
+        0.0,
+        0.9079,
+        0.0,
+        0.4192
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.751,
+        -0.08,
+        -8.273
+      ],
+      "rotation": [
+        0.0,
+        0.9041,
+        0.0,
+        0.4273
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -2.979,
+        -0.08,
+        -9.879
+      ],
+      "rotation": [
+        0.0,
+        0.9788,
+        0.0,
+        -0.205
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -8.984,
+        -0.08,
+        -11.68
+      ],
+      "rotation": [
+        0.0,
+        0.52,
+        0.0,
+        0.8541
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -14.76,
+        -0.08,
+        -10.201
+      ],
+      "rotation": [
+        0.0,
+        0.775,
+        0.0,
+        -0.632
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -7.262,
+        -0.08,
+        -9.166
+      ],
+      "rotation": [
+        0.0,
+        0.8047,
+        0.0,
+        0.5937
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -5.856,
+        -0.08,
+        -10.848
+      ],
+      "rotation": [
+        0.0,
+        0.6589,
+        0.0,
+        -0.7523
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -0.967,
+        -0.08,
+        -9.592
+      ],
+      "rotation": [
+        0.0,
+        0.7058,
+        0.0,
+        0.7085
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.679,
+        -0.08,
+        -8.436
+      ],
+      "rotation": [
+        0.0,
+        0.9574,
+        0.0,
+        -0.2886
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -2.024,
+        -0.08,
+        -10.806
+      ],
+      "rotation": [
+        0.0,
+        0.7197,
+        0.0,
+        0.6943
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -9.423,
+        -0.08,
+        -7.895
+      ],
+      "rotation": [
+        0.0,
+        0.7689,
+        0.0,
+        0.6394
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.962,
+        -0.08,
+        -7.531
+      ],
+      "rotation": [
+        0.0,
+        0.8674,
+        0.0,
+        0.4976
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.141,
+        -0.08,
+        -8.113
+      ],
+      "rotation": [
+        0.0,
+        0.6139,
+        0.0,
+        0.7894
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -13.333,
+        -0.08,
+        -10.616
+      ],
+      "rotation": [
+        0.0,
+        0.6009,
+        0.0,
+        -0.7993
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -9.856,
+        -0.08,
+        -10.059
+      ],
+      "rotation": [
+        0.0,
+        0.9782,
+        0.0,
+        -0.2078
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -3.905,
+        -0.08,
+        -10.691
+      ],
+      "rotation": [
+        0.0,
+        0.9999,
+        0.0,
+        0.0111
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -11.491,
+        -0.08,
+        -11.93
+      ],
+      "rotation": [
+        0.0,
+        0.9965,
+        0.0,
+        -0.0836
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -14.561,
+        -0.08,
+        -11.235
+      ],
+      "rotation": [
+        0.0,
+        0.3853,
+        0.0,
+        0.9228
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -9.439,
+        -0.08,
+        -7.566
+      ],
+      "rotation": [
+        0.0,
+        0.9046,
+        0.0,
+        -0.4262
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        0.506,
+        -0.08,
+        -10.001
+      ],
+      "rotation": [
+        0.0,
+        0.5874,
+        0.0,
+        0.8093
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -12.679,
+        -0.08,
+        -10.898
+      ],
+      "rotation": [
+        0.0,
+        0.6368,
+        0.0,
+        -0.771
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -15.648,
+        -0.08,
+        -8.332
+      ],
+      "rotation": [
+        0.0,
+        0.1604,
+        0.0,
+        -0.987
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -8.349,
+        -0.08,
+        -10.032
+      ],
+      "rotation": [
+        0.0,
+        0.4707,
+        0.0,
+        0.8823
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -13.416,
+        -0.08,
+        -11.777
+      ],
+      "rotation": [
+        0.0,
+        0.8209,
+        0.0,
+        -0.5711
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -4.91,
+        -0.08,
+        -8.667
+      ],
+      "rotation": [
+        0.0,
+        0.9439,
+        0.0,
+        -0.3303
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -12.243,
+        -0.08,
+        -8.594
+      ],
+      "rotation": [
+        0.0,
+        0.2629,
+        0.0,
+        -0.9648
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.838,
+        -0.08,
+        -9.551
+      ],
+      "rotation": [
+        0.0,
+        0.4595,
+        0.0,
+        0.8882
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -14.33,
+        -0.08,
+        -10.478
+      ],
+      "rotation": [
+        0.0,
+        0.3308,
+        0.0,
+        0.9437
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.801,
+        -0.08,
+        -11.136
+      ],
+      "rotation": [
+        0.0,
+        0.832,
+        0.0,
+        0.5548
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -14.793,
+        -0.08,
+        -7.781
+      ],
+      "rotation": [
+        0.0,
+        0.3895,
+        0.0,
+        0.921
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -3.01,
+        -0.08,
+        -11.565
+      ],
+      "rotation": [
+        0.0,
+        0.3677,
+        0.0,
+        -0.93
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -6.056,
+        -0.08,
+        -8.005
+      ],
+      "rotation": [
+        0.0,
+        0.0345,
+        0.0,
+        -0.9994
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -12.601,
+        -0.08,
+        -7.742
+      ],
+      "rotation": [
+        0.0,
+        0.3667,
+        0.0,
+        -0.9303
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -10.633,
+        -0.08,
+        -8.113
+      ],
+      "rotation": [
+        0.0,
+        0.0631,
+        0.0,
+        0.998
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Bushes and flowers/Bush",
+      "active": true,
+      "position": [
+        -12.304,
+        -0.08,
+        -9.215
+      ],
+      "rotation": [
+        0.0,
+        0.8603,
+        0.0,
+        -0.5099
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_seacliff_meadow/RoomArt/Sea cliff/Lip rim/Bush (lip)",
+      "active": true,
+      "position": [
+        2.13,
+        -0.397,
+        -12.485
+      ],
+      "rotation": [
+        0.0,
+        0.6295,
+        0.0,
+        -0.777
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_Rosetta_MeadowLedge": 187,
+    "Mesh:SM_ForestDaisy": 123,
+    "Mesh:SM_ForestGrassTuft_Lo": 89,
+    "Mesh:SM_ForestShrub": 80,
+    "Mesh:SM_ForestTree": 44,
+    "Mesh:SM_Rosetta_Rock2": 6,
+    "Mesh:SM_Rosetta_RockMoss": 3,
+    "Mesh:SM_Rosetta_MeadowSea": 1,
+    "Mesh:SM_Rosetta_MeadowFarLand": 1,
+    "Mesh:SM_Rosetta_Rock1": 1,
+    "Mesh:SM_ForestCard": 1,
+    "Mesh:SM_Rosetta_MeadowGround": 1
+  }
+}
