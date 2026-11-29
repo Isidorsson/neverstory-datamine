@@ -1,7 +1,10 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from neverstory_mine.game import parse_boot_config, parse_unity_version
-from neverstory_mine.output import UniqueNames, safe_filename
+from neverstory_mine.game import GameInstall, parse_boot_config, parse_unity_version
+from neverstory_mine.output import UniqueNames, record_diff, record_step, safe_filename
 
 
 class GameTest(unittest.TestCase):
@@ -28,6 +31,32 @@ class OutputTest(unittest.TestCase):
         names = UniqueNames()
         self.assertEqual(names.claim("Icon", 1, ".png"), "Icon.png")
         self.assertEqual(names.claim("icon", 2, ".png"), "icon_2.png")
+
+
+
+class ManifestTest(unittest.TestCase):
+    def setUp(self):
+        self.snapshot = Path(tempfile.mkdtemp())
+        install = GameInstall(Path("."), Path("."), "0.1.2", "6000.6.2f1", "guid", ())
+        record_step(self.snapshot, install, "data", {"types": 3})
+
+    def manifest(self) -> dict:
+        return json.loads((self.snapshot / "manifest.json").read_text(encoding="utf-8"))
+
+    def test_record_step_writes_the_game_and_keeps_other_steps(self):
+        record_step(self.snapshot, GameInstall(Path("."), Path("."), "0.1.2", "6000.6.2f1", "guid", ()), "code", {"files": 1})
+        manifest = self.manifest()
+        self.assertEqual(manifest["game"], {"client_version": "0.1.2", "unity_version": "6000.6.2f1", "build_guid": "guid"})
+        self.assertEqual(manifest["steps"]["data"]["types"], 3)
+        self.assertEqual(manifest["steps"]["code"]["files"], 1)
+
+    def test_record_diff_leaves_the_game_alone(self):
+        before = self.manifest()["game"]
+        record_diff(self.snapshot, "diff-from-0.1.1", {"changed": 2})
+        manifest = self.manifest()
+        self.assertEqual(manifest["game"], before)
+        self.assertEqual(manifest["steps"]["diff-from-0.1.1"]["changed"], 2)
+        self.assertIn("finished_at", manifest["steps"]["diff-from-0.1.1"])
 
 
 if __name__ == "__main__":

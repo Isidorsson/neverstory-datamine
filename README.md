@@ -6,7 +6,7 @@ Everything here is read from files on disk. Nothing talks to the game server.
 
 Browse it online: **https://isidorsson.github.io/neverstory-datamine/**
 
-Unofficial fan project, not affiliated with the developers. Game data, names and art belong to them. The public repo and site carry only the extracted data and the item/skill icons, never the decompiled code or the full asset dump.
+Unofficial fan project, not affiliated with the developers. Game data, names and art belong to them. The public repo and site carry only the extracted data, the item/skill icons, and the names and line counts of code files a patch changed, never the decompiled code or the full asset dump.
 
 ## Layout
 
@@ -26,7 +26,7 @@ datamine/
       transforms.py         local-to-world transform math
       assets.py             step "assets": textures, sprites, meshes, audio, fonts, text
       code.py               step "code": decompile with ilspycmd
-      diff.py               data diff between two snapshots
+      diff.py               diff between two snapshots: data, scene settings, changed code files
       output.py             snapshot paths, JSON writing, file naming
     tests/                  unit tests
   site/                     the website (Vite + React + Tailwind, run with Bun)
@@ -41,7 +41,7 @@ datamine/
       data/                 one JSON per definition type
       scenes/               per scene: <Scene>.json and <Scene>.tree.txt, plus index.json
       assets/               textures/ sprites/ meshes/ audio/ fonts/ text/, each with _index.json
-      diff-from-<old>.json  what changed in data/ since the previous snapshot
+      diff-from-<old>.json  what changed since the previous snapshot: data, scene settings, code files (names and line counts)
   .venv/  .tools/           installed tooling (created by setup.ps1)
 ```
 
@@ -52,6 +52,7 @@ datamine/
 & ".\mine.ps1"                 # all steps for the installed version, then diff vs the previous snapshot
 & ".\mine.ps1" data            # one step: code | data | scenes | assets | diff
 & ".\mine.ps1" diff --from 0.1.49
+& ".\mine.ps1" diff --to 0.1.57    # diff an existing snapshot again, without the installed game
 ```
 
 The game updates itself on launch. After a patch, run `mine.ps1` again: the new version gets a new snapshot folder and is diffed against the last one automatically. To diff code, use `git diff --no-index snapshots/<old>/code snapshots/<new>/code`.
@@ -71,7 +72,7 @@ bun run test       # unit tests
 bun run typecheck
 ```
 
-Every data type gets a sortable, filterable table with a detail panel: cross-links between records ("dropped by", "sold at", "reward from"), drop odds, where things are placed in scenes, and a JSON copy button. Search understands words, `"phrases"` and conditions such as `level>=10`, `slot:mainhand` or `critchance>5%`. Column menus sort, filter and hide columns, and your column and sort choices are remembered per type. Rows can be compared side by side or exported to CSV. `Ctrl+K` searches everything. `↑ ↓` / `j k` move through a table, and `/` focuses its search. The version picker switches snapshots, and Patch notes diffs any two.
+Every data type gets a sortable, filterable table with a detail panel: cross-links between records ("dropped by", "sold at", "reward from"), drop odds, where things are placed in scenes, and a JSON copy button. Search understands words, `"phrases"` and conditions such as `level>=10`, `slot:mainhand` or `critchance>5%`. Column menus sort, filter and hide columns, and your column and sort choices are remembered per type. Rows can be compared side by side or exported to CSV. `Ctrl+K` searches everything. `↑ ↓` / `j k` move through a table, and `/` focuses its search. The version picker switches snapshots. The changelog lists each version's data changes, scene settings that changed (such as the player's combat numbers) and which code files were worked on, and Compare diffs the data of any two.
 
 The **Skill planner** (`#/skills`) is a talent window plus rankings:
 

@@ -92,7 +92,7 @@ function isLongText({ before, after }: FieldChange): boolean {
   return typeof before === "string" && typeof after === "string" && Math.max(before.length, after.length) >= LONG_TEXT;
 }
 
-function FieldLine({ field }: { field: FieldChange }) {
+export function FieldLine({ field }: { field: FieldChange }) {
   const { before, after } = field;
   if (typeof before === "string" && typeof after === "string" && isLongText(field)) {
     return (
@@ -171,7 +171,7 @@ function BulkLine({ change, plural, labels }: { change: BulkChange; plural: stri
   );
 }
 
-function MoreList({ items }: { items: ReactNode[] }) {
+export function MoreList({ items }: { items: ReactNode[] }) {
   const [all, setAll] = useState(false);
   const shown = all ? items : items.slice(0, PREVIEW);
   return (

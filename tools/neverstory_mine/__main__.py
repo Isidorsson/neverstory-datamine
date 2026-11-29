@@ -1,9 +1,10 @@
 """Neverstory data-mining pipeline.
 
-    python -m neverstory_mine [all|code|data|scenes|assets|diff] [--game DIR] [--snapshots DIR] [--from VERSION]
+    python -m neverstory_mine [all|code|data|scenes|assets|diff] [--game DIR] [--snapshots DIR] [--from VERSION] [--to VERSION]
 
 Each step writes into snapshots/<client version>/<step>/ and records itself in manifest.json.
-`all` runs every step, then diffs the data against the previous snapshot if there is one.
+`all` runs every step, then diffs the data, scene settings and code against the previous snapshot if there is one.
+`diff --to VERSION` diffs an existing snapshot again without reading the installed game.
 """
 
 import argparse
@@ -15,7 +16,7 @@ from .code import decompile_code, find_ilspycmd
 from .definitions import dump_definitions
 from .diff import write_diff
 from .game import GameInstall, read_install
-from .output import record_step, snapshot_dir
+from .output import record_diff, record_step, snapshot_dir
 from .planner_sources import changed_planner_sources, referenced_names
 from .references import build_name_index
 from .scenes import dump_scenes
@@ -29,6 +30,9 @@ STEPS = ("code", "schema", "data", "scenes", "assets")
 
 def main() -> None:
     args = parse_args()
+    if args.step == "diff" and args.to:
+        run_diff(args.snapshots, args.to, args.base)
+        return
     install = read_install(args.game)
     snapshot = snapshot_dir(args.snapshots, install)
     print(f"Neverstory {install.client_version} (Unity {install.unity_version}) -> {snapshot}")
@@ -39,7 +43,7 @@ def main() -> None:
             record_step(snapshot, install, step, summary)
             print(f"  {step}: {summary_line(summary)} ({time.perf_counter() - started:.0f}s)")
     if args.step in ("all", "diff"):
-        run_diff(args, install, snapshot)
+        run_diff(args.snapshots, install.client_version, args.base)
 
 
 def parse_args() -> argparse.Namespace:
@@ -48,18 +52,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--game", type=Path, default=DATAMINE_ROOT.parent, help="game folder (has Neverstory_Data)")
     parser.add_argument("--snapshots", type=Path, default=DATAMINE_ROOT / "snapshots")
     parser.add_argument("--from", dest="base", help="snapshot version to diff against (default: the previous one)")
+    parser.add_argument("--to", help="with diff: the snapshot version to diff (default: the installed one)")
     return parser.parse_args()
 
 
-def run_diff(args: argparse.Namespace, install: GameInstall, snapshot: Path) -> None:
-    base = args.base or previous_version(args.snapshots, install.client_version)
+def run_diff(snapshots: Path, version: str, base: str | None) -> None:
+    snapshot = snapshots / version
+    if not snapshot.is_dir():
+        raise SystemExit(f"No snapshot {version} in {snapshots}")
+    base = base or previous_version(snapshots, version)
     if base is None:
-        print("  diff: no earlier snapshot to compare with")
+        print(f"  diff {version}: no earlier snapshot to compare with")
         return
-    summary = write_diff(args.snapshots / base / "data", snapshot / "data", snapshot / f"diff-from-{base}.json")
-    record_step(snapshot, install, f"diff-from-{base}", summary)
-    print(f"  diff vs {base}: {summary_line(summary)}")
-    warn_planner_sources(args.snapshots / base / "code", snapshot / "code")
+    summary = write_diff(snapshots / base, snapshot, snapshot / f"diff-from-{base}.json")
+    record_diff(snapshot, f"diff-from-{base}", summary)
+    print(f"  diff {version} vs {base}: {summary_line(summary)}")
+    warn_planner_sources(snapshots / base / "code", snapshot / "code")
 
 
 def warn_planner_sources(old_code: Path, new_code: Path) -> None:

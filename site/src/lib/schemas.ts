@@ -57,5 +57,13 @@ export type Scene = z.infer<typeof sceneSchema>;
 
 export const sceneIndexSchema = z.record(z.string(), z.object({ objects: z.number() }).passthrough());
 
-export const assetIndexSchema = z.array(z.object({ file: z.string(), name: z.string(), asset: z.string() }));
+/** The pipeline's diff-from-<base>.json. Its data part is left out: the site diffs the records itself. */
+export const versionDiffSchema = z.object({
+  settings: z.array(z.object({ scene: z.string(), object: z.string(), fields: z.record(z.string(), z.tuple([z.unknown(), z.unknown()])) })),
+  code: z.array(z.object({ path: z.string(), status: z.enum(["added", "removed", "changed"]), added: z.number(), removed: z.number() })),
+});
+export type VersionDiff = z.infer<typeof versionDiffSchema>;
+export type CodeFileChange = VersionDiff["code"][number];
+
+export const assetIndexSchema =z.array(z.object({ file: z.string(), name: z.string(), asset: z.string() }));
 export type AssetEntry = z.infer<typeof assetIndexSchema>[number];

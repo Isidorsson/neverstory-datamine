@@ -7,9 +7,11 @@ import {
   sceneIndexSchema,
   sceneSchema,
   typeSchemaSchema,
+  versionDiffSchema,
   versionEntrySchema,
   type AssetEntry,
   type Rec,
+  type VersionDiff,
   type VersionEntry,
 } from "./schemas";
 import { snapshotUrl } from "./paths";
@@ -64,6 +66,15 @@ export function getData(version: string): Promise<Map<string, Rec[]>> {
     const entry = (await getVersions()).find((v) => v.version === version);
     if (!entry) throw new Error(`No snapshot ${version}`);
     return loadData(snapshotUrl(version), entry);
+  });
+}
+
+/** The pipeline's settings and code changes for a version against a base, or null when none were recorded. */
+export function getVersionDiff(version: string, base: string): Promise<VersionDiff | null> {
+  return cached(`diff:${version}:${base}`, async () => {
+    const entry = (await getVersions()).find((v) => v.version === version);
+    if (!entry?.manifest.steps?.[`diff-from-${base}`]) return null;
+    return fetchJson(snapshotUrl(`${version}/diff-from-${base}.json`), versionDiffSchema);
   });
 }
 

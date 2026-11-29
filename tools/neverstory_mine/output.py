@@ -22,13 +22,20 @@ def write_json(path: Path, data) -> None:
 
 def record_step(snapshot: Path, install: GameInstall, step: str, summary: dict) -> None:
     """Merge one step's summary into the snapshot manifest, keeping the other steps."""
+    game = {"client_version": install.client_version, "unity_version": install.unity_version, "build_guid": install.build_guid}
+    merge_into_manifest(snapshot, step, summary, game)
+
+
+def record_diff(snapshot: Path, step: str, summary: dict) -> None:
+    """Like record_step, but leaves the snapshot's game details alone, so older snapshots can be diffed again."""
+    merge_into_manifest(snapshot, step, summary, None)
+
+
+def merge_into_manifest(snapshot: Path, step: str, summary: dict, game: dict | None) -> None:
     path = snapshot / MANIFEST
     manifest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    manifest["game"] = {
-        "client_version": install.client_version,
-        "unity_version": install.unity_version,
-        "build_guid": install.build_guid,
-    }
+    if game is not None:
+        manifest["game"] = game
     manifest.setdefault("steps", {})[step] = {
         "finished_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         **summary,
