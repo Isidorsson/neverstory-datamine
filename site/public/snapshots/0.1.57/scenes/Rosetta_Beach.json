@@ -1,0 +1,418 @@
+{
+  "scene": "Rosetta_Beach",
+  "file": "level2",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_Beach.unity",
+  "object_count": 890,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/Exits/Exit_right",
+      "active": true,
+      "position": [
+        12.9,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "right",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/RoomArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/RoomArt/Forest bank/Distant forest fill",
+      "active": true,
+      "position": [
+        18.0,
+        -0.2,
+        21.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/RoomArt/Sea",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "WaterVolume": {
+          "surface": -0.10000000149011612,
+          "outline": [
+            {
+              "x": -80.0,
+              "y": -12.0
+            },
+            {
+              "x": 80.0,
+              "y": -12.0
+            },
+            {
+              "x": 80.0,
+              "y": 400.0
+            },
+            {
+              "x": -80.0,
+              "y": 400.0
+            }
+          ],
+          "rippleMaterial": "Material:M_FX_WaterRing"
+        },
+        "WaterSplashes": {
+          "dropMaterial": "Material:M_FX_SplashDrop",
+          "mistMaterial": "Material:M_FX_SplashMist",
+          "ringMaterial": "Material:M_FX_WaterRing",
+          "foamMaterial": "Material:M_FX_SplashFoam",
+          "glintMaterial": "Material:M_FX_SplashGlint"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/RoomArt/Seagulls",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SkyBirds": {
+          "loop": {
+            "x": 14.0,
+            "y": 5.0
+          },
+          "speed": {
+            "x": 4.5,
+            "y": 6.5
+          },
+          "flapRate": 2.5999999046325684,
+          "flapAngle": 32.0,
+          "seed": 7
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/Townsfolk/ShellGirl",
+      "active": true,
+      "position": [
+        0.9,
+        0.0,
+        4.4
+      ],
+      "rotation": [
+        0.0,
+        0.9914,
+        0.0,
+        -0.1305
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_camille",
+          "model": null,
+          "nameplateHeight": 1.4199999570846558,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_beach/Townsfolk/ShellGirl/Model/Rig/Hips/Spine/Chest/UpperChest/Right_Shoulder/Right_UpperArm/Right_LowerArm/Right_Hand/WeaponSocket/ShellBucket",
+      "active": true,
+      "position": [
+        0.233,
+        0.717,
+        4.528
+      ],
+      "rotation": [
+        0.7472,
+        -0.0242,
+        0.6641,
+        0.0104
+      ],
+      "components": {
+        "HangingProp": {
+          "follow": 7.0
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestGrassTuft_Lo": 319,
+    "Mesh:SM_ForestTree_Shadow": 194,
+    "Mesh:SM_ForestShrub": 66,
+    "Mesh:SM_Rosetta_Rock2_Lo": 46,
+    "Mesh:SM_ForestTree": 43,
+    "Mesh:SM_ForestDaisy": 30,
+    "Mesh:SM_ForestStone": 5,
+    "Mesh:Wing_R": 4,
+    "Mesh:SM_Rosetta_Gull": 4,
+    "Mesh:Wing_L": 4,
+    "Mesh:Wing_L_Tip": 4,
+    "Mesh:Wing_R_Tip": 4,
+    "Mesh:SM_Rosetta_Rock2": 2,
+    "Mesh:SM_ForestCard": 2,
+    "Mesh:SM_Rosetta_BeachSea": 1,
+    "Mesh:SM_Rosetta_BeachBank": 1,
+    "Mesh:SM_Rosetta_Rock1": 1,
+    "Mesh:SM_Rosetta_Dock": 1,
+    "Mesh:SM_Rosetta_BeachShore": 1,
+    "Mesh:Npc_ShellBasket": 1
+  }
+}

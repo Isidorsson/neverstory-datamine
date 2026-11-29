@@ -1,0 +1,1100 @@
+{
+  "scene": "Coastal_Core",
+  "file": "level0",
+  "unity_path": "Assets/Scenes/Coastal/Coastal_Core.unity",
+  "object_count": 70,
+  "placed": [
+    {
+      "path": "Audio",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "GameAudio": {
+          "bank": null,
+          "stepSpacing": 0.8500000238418579,
+          "ambienceVolume": 0.30000001192092896
+        }
+      }
+    },
+    {
+      "path": "CombatFx",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "CombatFx": {
+          "glow": "Material:M_FX_Glow",
+          "core": "Material:M_FX_Core",
+          "spark": "Material:M_FX_Spark",
+          "ring": "Material:M_FX_Ring",
+          "swirl": "Material:M_FX_Swirl",
+          "trail": "Material:M_FX_Trail",
+          "dust": "Material:M_FX_Dust",
+          "puff": "Material:M_FX_Puff",
+          "numberFont": "MonoBehaviour:TMP_LilitaOne",
+          "frostNovaPrefab": "GameObject:PF_FrostNova",
+          "explosionPrefab": "GameObject:PF_Explosion"
+        }
+      }
+    },
+    {
+      "path": "EnemyNameplates",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "EnemyNameplates": {
+          "font": "MonoBehaviour:LiberationSans SDF",
+          "material": "Material:LiberationSans SDF Outline",
+          "range": 18.0
+        }
+      }
+    },
+    {
+      "path": "Main Camera (belt)",
+      "active": true,
+      "position": [
+        0.0,
+        4.048,
+        -12.902
+      ],
+      "rotation": [
+        0.0698,
+        0.0,
+        0.0,
+        0.9976
+      ],
+      "components": {
+        "BeltCamera": {
+          "target": "Transform:Player",
+          "fieldOfView": 28.0,
+          "pitch": 8.0,
+          "screenLift": 0.07999999821186066,
+          "distance": 14.0,
+          "focusHeight": 2.0999999046325684,
+          "viewX": {
+            "x": -20.0,
+            "y": 20.0
+          },
+          "restZ": 0.49999988079071045,
+          "floorZ": {
+            "x": -4.0,
+            "y": 4.0
+          },
+          "depthFollow": 0.41999998688697815,
+          "beyondFloorFollow": 0.8500000238418579,
+          "screenEdgeEnds": 0,
+          "edgeMargin": 0.44999998807907104,
+          "constantFraming": 1,
+          "focusLead": 0.8500000238418579,
+          "bandHalf": 6.050000190734863,
+          "rangeSpeed": 3.0,
+          "depthSmoothTime": 0.05999999865889549,
+          "talkDistance": 0.6800000071525574,
+          "talkFocusHeight": 1.2999999523162842,
+          "talkEaseTime": 0.550000011920929,
+          "followSmoothTime": 0.05999999865889549,
+          "heightSmoothTime": 0.3499999940395355
+        },
+        "BeltFocus": {
+          "focusHeight": 0.699999988079071,
+          "smoothTime": 0.11999999731779099,
+          "headHeight": 1.7999999523162842
+        },
+        "CharacterKeyLight": {
+          "fromCamera": {
+            "x": -0.550000011920929,
+            "y": 0.6200000047683716,
+            "z": -0.5600000023841858
+          },
+          "shadeKeep": 0.550000011920929
+        }
+      }
+    },
+    {
+      "path": "Player",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "ChibiCharacter": {
+          "bones": [
+            "Transform:Root",
+            "Transform:Hips",
+            "Transform:Spine",
+            "Transform:Chest",
+            "Transform:Neck",
+            "Transform:Head",
+            "Transform:Socket_Back",
+            "Transform:UpperArm_L",
+            "Transform:LowerArm_L",
+            "Transform:Hand_L",
+            "Transform:Index1_L",
+            "Transform:Index2_L",
+            "Transform:Index3_L",
+            "Transform:Middle1_L",
+            "Transform:Middle2_L",
+            "Transform:Middle3_L",
+            "Transform:Pinky1_L",
+            "Transform:Pinky2_L",
+            "Transform:Pinky3_L",
+            "Transform:Ring1_L",
+            "Transform:Ring2_L",
+            "Transform:Ring3_L",
+            "Transform:Socket_Offhand_L",
+            "Transform:Thumb1_L",
+            "Transform:Thumb2_L",
+            "Transform:Thumb3_L",
+            "Transform:UpperArm_R",
+            "Transform:LowerArm_R",
+            "Transform:Hand_R",
+            "Transform:Index1_R",
+            "Transform:Index2_R",
+            "Transform:Index3_R",
+            "Transform:Middle1_R",
+            "Transform:Middle2_R",
+            "Transform:Middle3_R",
+            "Transform:Pinky1_R",
+            "Transform:Pinky2_R",
+            "Transform:Pinky3_R",
+            "Transform:Ring1_R",
+            "Transform:Ring2_R",
+            "Transform:Ring3_R",
+            "Transform:Socket_Weapon_R",
+            "Transform:Thumb1_R",
+            "Transform:Thumb2_R",
+            "Transform:Thumb3_R",
+            "Transform:UpperLeg_L",
+            "Transform:LowerLeg_L",
+            "Transform:Foot_L",
+            "Transform:UpperLeg_R",
+            "Transform:LowerLeg_R",
+            "Transform:Foot_R"
+          ],
+          "modelRoot": "Transform:Model",
+          "bodyParts": [],
+          "regionMaskedRenderers": [
+            "SkinnedMeshRenderer"
+          ]
+        },
+        "FaceController": {
+          "eyesRenderer": "SkinnedMeshRenderer",
+          "mouthRenderer": "SkinnedMeshRenderer",
+          "eyes": "MonoBehaviour:FF_V6_Eyes",
+          "mouth": "MonoBehaviour:FF_V6_Mouth",
+          "eyeColor": {
+            "r": 0.17647099494934082,
+            "g": 0.2666670083999634,
+            "b": 0.6431369781494141,
+            "a": 1.0
+          },
+          "browColor": {
+            "r": 0.2705880105495453,
+            "g": 0.3294120132923126,
+            "b": 0.5803920030593872,
+            "a": 1.0
+          }
+        },
+        "EyeBlink": {
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "intervalClamp": {
+            "x": 0.8999999761581421,
+            "y": 8.0
+          },
+          "doubleBlinkChance": 0.11999999731779099,
+          "turnBlinkSpeed": 260.0
+        },
+        "CharacterBody": {
+          "bodyType": "MonoBehaviour:BT_male",
+          "hairColor": {
+            "r": 0.2705880105495453,
+            "g": 0.3294120132923126,
+            "b": 0.5803920030593872,
+            "a": 1.0
+          },
+          "eyeColor": {
+            "r": 0.17647099494934082,
+            "g": 0.2666670083999634,
+            "b": 0.6431369781494141,
+            "a": 1.0
+          }
+        },
+        "PlayerMotor": {
+          "runSpeed": 1.600000023841858,
+          "sprintSpeed": 4.199999809265137,
+          "alwaysRun": 1,
+          "acceleration": 22.0,
+          "deceleration": 28.0,
+          "turnSpeed": 900.0,
+          "jumpHeight": 1.5,
+          "gravity": -30.0,
+          "coyoteTime": 0.11999999731779099,
+          "jumpBuffer": 0.11999999731779099,
+          "cameraTransform": "Transform:Main Camera (belt)",
+          "sprintOverride": 0,
+          "speedMultiplier": 1.0,
+          "movementLocked": 0,
+          "slideSpeed": 6.0,
+          "groundSnapDistance": 0.4000000059604645
+        },
+        "CharacterEquipment": {
+          "startingLoadout": []
+        },
+        "PlayerInventory": {
+          "capacity": 28,
+          "startingEquipment": [
+            "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+            "MonoBehaviour:EQ_top_v6_warrior_gambeson",
+            "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+            "MonoBehaviour:EQ_gloves_v6_warrior10",
+            "MonoBehaviour:EQ_boots_v6_warrior10",
+            "MonoBehaviour:EQ_weapon_level5_iron_sword",
+            "MonoBehaviour:EQ_offhand_level5_round_shield"
+          ],
+          "startingBag": [
+            {
+              "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+              "quantity": 1
+            },
+            {
+              "item": null,
+              "quantity": 0
+            },
+            {
+              "item": null,
+              "quantity": 0
+            },
+            {
+              "item": null,
+              "quantity": 0
+            },
+            {
+              "item": null,
+              "quantity": 0
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_starter_shirt",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_starter_shorts",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level5_sword",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level5_bow",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level5_wand",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level15_sword",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level15_bow",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level15_wand",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level10_bow",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_weapon_level10_wand",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_boots_v6_archer10",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_boots_v6_warrior_grey",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_gloves_v6_warrior",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_warrior_trousers",
+              "quantity": 1
+            }
+          ],
+          "startingStorage": [
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_mage_trousers",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_mage_robe",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_headgear_v6_wizard_hat",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_boots_v6_archer",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_gloves_v6_archer",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_bottom_v6_archer_breeches",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_ranger_jerkin",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_headgear_v6_archer_hat",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_top_v6_warrior_gambeson",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_headgear_v6_warrior_helm",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_boots_v6_mage_shoes",
+              "quantity": 1
+            },
+            {
+              "item": "MonoBehaviour:EQ_gloves_v6_mage",
+              "quantity": 1
+            }
+          ]
+        },
+        "ChibiAnimator": {
+          "runIKOff": 3.0,
+          "runIKBack": 2.4000000953674316,
+          "animator": "Animator",
+          "motor": "MonoBehaviour:Player",
+          "speedDamp": 0.07999999821186066,
+          "stanceDamp": 0.11999999731779099,
+          "stanceArmsClip": 0,
+          "actionSettle": 0.2800000011920929,
+          "fallDelay": 0.11999999731779099
+        },
+        "TwoHandGrip": {
+          "chibiAnimator": "MonoBehaviour:Player",
+          "handGap": 0.13500000536441803,
+          "blendSpeed": 8.0,
+          "holdGrip": {
+            "x": 0.07999999821186066,
+            "y": 0.550000011920929,
+            "z": 0.18000000715255737
+          },
+          "holdBlade": {
+            "x": 0.75,
+            "y": -0.30000001192092896,
+            "z": -0.550000011920929
+          },
+          "holdTwist": 0.0,
+          "followChest": 1.0,
+          "straightWrist": 0.0,
+          "torsoRadius": 0.17000000178813934,
+          "elbowPole": {
+            "x": 1.0,
+            "y": -0.30000001192092896,
+            "z": -0.5
+          }
+        },
+        "SourceGripCorrection": {
+          "chibiAnimator": "MonoBehaviour:Player",
+          "states": [
+            "Kick",
+            "Slash1H",
+            "Chop1H",
+            "Spin2H",
+            "GreatA",
+            "GreatB",
+            "GreatC",
+            "KK2HIdle",
+            "KK2HChop",
+            "KK2HSlice",
+            "KK2HStab",
+            "KK2HSpin",
+            "KKBowIdle",
+            "KKBowDraw",
+            "KKBowAim",
+            "KKBowRelease",
+            "KKWalkA",
+            "KKWalkB",
+            "KKWalkC",
+            "KKMagicShoot",
+            "KKMagicSpell",
+            "KKMagicLong",
+            "KKMagicRaise",
+            "BlockEnter",
+            "BlockHold",
+            "BlockHit",
+            "BowDraw",
+            "BowAim",
+            "BowRelease",
+            "WandWave",
+            "WandShoot"
+          ],
+          "rightFix": {
+            "x": 0.3427082598209381,
+            "y": 0.8527677655220032,
+            "z": -0.26126301288604736,
+            "w": -0.2950945496559143
+          },
+          "leftFix": {
+            "x": -0.48151108622550964,
+            "y": 0.21204021573066711,
+            "z": 0.6637777090072632,
+            "w": -0.531588077545166
+          },
+          "blendSpeed": 10.0
+        },
+        "ChibiIdlePose": {
+          "locomotionPass": 0,
+          "steadyUpperBody": 1,
+          "walkStride": 1.350000023841858,
+          "footHalfWidth": 0.08500000089406967,
+          "rearReach": 0.17000000178813934,
+          "rearKeep": 0.3499999940395355,
+          "runFlightKeep": 0.30000001192092896,
+          "walkHipHeight": 0.9800000190734863,
+          "runHipHeight": 0.9300000071525574,
+          "clipHipHeight": 0,
+          "walkBobKeep": 0.6000000238418579,
+          "runBobKeep": 0.30000001192092896,
+          "maxStrideDip": 0.029999999329447746,
+          "legSoftness": 0.019999999552965164,
+          "walkChestPitch": -4.0,
+          "walkUpright": 0.8500000238418579,
+          "walkTwistDamp": 0.30000001192092896,
+          "runTwistDamp": 0.5,
+          "walkRockDamp": 0.6000000238418579,
+          "headSteady": 0.699999988079071,
+          "runArmFree": 30.0,
+          "runArmKeep": 0.44999998807907104,
+          "humanize": 1,
+          "walkHipYaw": 6.0,
+          "walkShoulderYaw": 8.0,
+          "walkWeightShift": 0.012000000104308128,
+          "walkHipRoll": 3.0,
+          "runHipYaw": 7.0,
+          "runShoulderYaw": 6.0,
+          "runWeightShift": 0.006000000052154064,
+          "runHipRoll": 2.0,
+          "stopHalfLifeWalk": 0.07000000029802322,
+          "stopHalfLifeRun": 0.10000000149011612,
+          "startHalfLife": 0.05999999865889549,
+          "stateSwitchHalfLife": 0.07999999821186066,
+          "inertiaCarry": 0.4000000059604645,
+          "stopDip": 0.30000001192092896,
+          "chibiAnimator": "MonoBehaviour:Player",
+          "armHangAngle": 30.0,
+          "elbowBend": 6.0,
+          "armForward": -1.0,
+          "neckPosture": 1,
+          "neckTilt": 0.0,
+          "neckShift": 0.0,
+          "idleArmSwing": 3.5,
+          "idleArmRate": 1.2999999523162842,
+          "restPalm": {
+            "x": 0.0,
+            "y": -1.0,
+            "z": 0.0
+          },
+          "armSwing": 18.0,
+          "walkMaxSpeed": 2.5999999046325684,
+          "standSpeed": 0.30000001192092896,
+          "moveSpeed": 0.44999998807907104,
+          "standBlendSpeed": 3.0,
+          "weaponDown": 22.0,
+          "weaponOut": 12.0,
+          "blendSpeed": 6.0,
+          "stances": [
+            0,
+            1,
+            2,
+            5,
+            4
+          ],
+          "landImpulse": 0.20000000298023224,
+          "landMaxVelocity": 1.5,
+          "landStiffness": 170.0,
+          "landDamping": 21.0,
+          "landLean": 140.0,
+          "stopStep": 1,
+          "stopStepTime": 0.23999999463558197,
+          "stopStepLift": 0.03999999910593033,
+          "useIdleClip": 1,
+          "idleClipDamp": 0.4000000059604645,
+          "idleArmMotion": 0.4000000059604645,
+          "idleTorsoMotion": 0.5,
+          "breathPeriod": 3.799999952316284,
+          "breathLift": 0.006000000052154064,
+          "breathShoulderLift": 0.004999999888241291,
+          "breathChestTilt": 1.600000023841858,
+          "idleHeadTurn": 0.0,
+          "idleHeadMotion": 0.20000000298023224
+        },
+        "HandCurl": {
+          "relaxed": 0.7200000286102295,
+          "blendTime": 0.11999999731779099,
+          "open": 0.05999999865889549
+        },
+        "DeathPose": {
+          "settleDelay": 0.8999999761581421,
+          "settleTime": 0.5,
+          "armsDown": 35.0,
+          "legSpread": 6.0,
+          "headTiltBack": 18.0,
+          "washedRelease": 0.5
+        },
+        "FootToeIn": {
+          "allowedOut": 1.5,
+          "correction": 1.0,
+          "toeLocalL": {
+            "x": -0.14939647912979126,
+            "y": 0.9498834609985352,
+            "z": -0.2745945155620575
+          },
+          "toeLocalR": {
+            "x": 0.17099015414714813,
+            "y": 0.9506519436836243,
+            "z": -0.25888869166374207
+          },
+          "runFootSmoothing": 0.03999999910593033,
+          "maxCorrection": 30.0
+        },
+        "RunDust": {
+          "minSpeed": 3.200000047683716,
+          "contactHeight": 0.03500000014901161,
+          "strength": 1.0,
+          "puffs": 0
+        },
+        "Health": {
+          "team": 0,
+          "maxHealth": 100,
+          "centerHeight": 0.6200000047683716,
+          "radius": 0.3199999928474426,
+          "displayName": "Adventurer",
+          "level": 1
+        },
+        "Experience": {
+          "maxLevel": 15,
+          "baseXp": 100,
+          "startLevel": 1
+        },
+        "PlayerStats": {
+          "baseHealth": 110,
+          "healthPerLevel": 14,
+          "baseAttack": 6,
+          "attackPerLevel": 2,
+          "baseSpell": 6,
+          "spellPerLevel": 2,
+          "baseDefense": 2,
+          "defensePerLevel": 1,
+          "baseCrit": 0.07999999821186066,
+          "critDamage": 1.5,
+          "regenPer5": 0.019999999552965164
+        },
+        "PlayerCombat": {
+          "arrowModel": "GameObject:SM_Arrow",
+          "arrowBombModel": "GameObject:SM_ArrowBomb",
+          "frostBoltModel": "GameObject:PF_FrostBolt",
+          "windTrailMaterial": "Material:M_FX_WindTrail",
+          "clawMaterial": "Material:M_FX_ClawMark",
+          "clawGlowMaterial": "Material:M_FX_ClawGlow",
+          "clawCoreMaterial": "Material:M_FX_ClawCore",
+          "flameMaterial": "Material:M_FX_ExplosionFlame",
+          "flameGlowMaterial": "Material:M_FX_ExplosionFlameGlow",
+          "flameArcMaterial": "Material:M_FX_FlameArc",
+          "windGlowMaterial": "Material:M_FX_WindGlow",
+          "trailMaterial": "Material:M_FX_Trail",
+          "bowDrawTime": 0.8500000238418579,
+          "arrowSpeed": 26.0,
+          "arrowDamage": 25,
+          "wandInterval": 0.30000001192092896,
+          "boltDamage": 26,
+          "burstDamage": 46,
+          "rangedRange": 19.0,
+          "blockChance": 0.25,
+          "shieldBlockChance": 0.05000000074505806,
+          "blockDamageTaken": 0.5,
+          "blockMoveSpeed": 0.550000011920929,
+          "pressBuffer": 0.4000000059604645,
+          "beltMeleeLane": 1.2999999523162842,
+          "beltRangedLane": 1.600000023841858,
+          "beltWandLane": 1.600000023841858,
+          "beltSwordReach": 1.5499999523162842,
+          "beltTwoHandReach": 1.7000000476837158,
+          "beltUnarmedReach": 0.8999999761581421,
+          "beltMeleeSpeed": 0.949999988079071,
+          "beltMeleeDamageScale": 0.5199999809265137,
+          "beltBowReach": 6.824999809265137,
+          "beltWandReach": 4.724999904632568,
+          "beltCloseDamage": 0.25,
+          "beltCloseBase": 0,
+          "beltCloseInterval": 1.5,
+          "beltShootMoveSpeed": 0.4000000059604645,
+          "beltAtkUnarmed": 6,
+          "beltAtkSword": 15,
+          "beltAtkTwoHand": 16,
+          "beltAtkBow": 15,
+          "beltAtkWand": 16,
+          "beltBasicSword": 14,
+          "beltBasicBow": 14,
+          "beltBasicWand": 16,
+          "beltBowMana": 0,
+          "beltWandMana": 0,
+          "beltWandChain": 2.0,
+          "beltSecondaryDamage": 1.0,
+          "beltWandSplashTargets": 2,
+          "beltBowDraw": 0.6000000238418579,
+          "beltBowTap": 1.25,
+          "beltBowHeld": 1.399999976158142,
+          "beltWandCharge": 0.6499999761581421,
+          "beltWandTap": 1.600000023841858,
+          "beltWandHeld": 1.7999999523162842,
+          "beltCloseReach": 1.399999976158142,
+          "beltHurtTime": 0.25,
+          "beltHurtGrace": 0.800000011920929,
+          "beltKnockSpeed": 7.900000095367432,
+          "beltHeldInterval": 0.550000011920929,
+          "beltTapInterval": 0.5,
+          "beltFinisherInterval": 0.800000011920929,
+          "beltTwoHandPace": 1.350000023841858,
+          "beltFinisherDamage": 1.399999976158142,
+          "EmoteClapRate": 3.200000047683716,
+          "EmoteClapWristTurn": 1.600000023841858,
+          "EmoteClapTilt": 22.0,
+          "EmoteTorso": {
+            "x": 0.1899999976158142,
+            "y": 0.15000000596046448,
+            "z": 0.12999999523162842
+          },
+          "beltAimAssistAngle": 100.0,
+          "beltStickyTime": 1.5,
+          "beltStickyTurn": 45.0,
+          "beltStickyRelease": 100.0,
+          "beltRangedAimAngle": 60.0,
+          "smoothRecover": 1,
+          "recoverHold": 0.10000000149011612,
+          "recoverBlend": 0.3799999952316284,
+          "recoverWindow": 0.5,
+          "bowLinger": 0.6000000238418579,
+          "downedHeadTilt": 22.0,
+          "bowStringRest": 0.09700000286102295,
+          "bowDrawLength": 0.27000001072883606,
+          "bowScale": 1.2999999523162842,
+          "bowAnchorFront": 0.05999999865889549,
+          "bowShotLift": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "bowAnchor": {
+            "x": 0.15000000596046448,
+            "y": 0.0,
+            "z": 0.029999999329447746
+          },
+          "bowTorsoRadius": 0.12999999523162842,
+          "bowReach": 0.30000001192092896,
+          "bowSideOn": 50.0,
+          "bowLineDrop": 0.07000000029802322,
+          "bowLineOut": 0.20000000298023224,
+          "bowCant": 90.0,
+          "bowRestSide": 0.03999999910593033,
+          "bowFollowsHand": 1,
+          "bowAnimStyle": 1,
+          "bowClipDraw": "BowShotMxDraw",
+          "bowClipDrawLength": 1.0299999713897705,
+          "bowClipLooseAt": 1.0,
+          "bowClipRelease": "BowShotMxRecoil",
+          "bowClipReleaseSpeed": 1.0,
+          "bowClipYaw": 60.0,
+          "swordHoldDir": {
+            "x": 0.05999999865889549,
+            "y": -0.11999999731779099,
+            "z": 1.0
+          },
+          "wandHoldDir": {
+            "x": 0.05000000074505806,
+            "y": 0.10000000149011612,
+            "z": 1.0
+          },
+          "oneHandGripPos": {
+            "x": 0.1899999976158142,
+            "y": 0.5,
+            "z": 0.1599999964237213
+          },
+          "swordSwingRaise": 16.0,
+          "wandEyeContact": 0.699999988079071,
+          "bowRaiseFade": 0.44999998807907104,
+          "bowRaiseCharge": 0.4000000059604645,
+          "wandChargeTime": 0.75,
+          "wandChargeCircles": 2,
+          "wandMoveSpeed": 0.550000011920929,
+          "wandRange": 12.0,
+          "wandHoldFrom": 0.550000011920929,
+          "wandPointLimit": 25.0,
+          "wandFollowLean": 13.0,
+          "wandFollowTwist": 24.0,
+          "wandFollowCurve": {
+            "x": 0.20000000298023224,
+            "y": 0.4000000059604645,
+            "z": 0.550000011920929,
+            "w": 0.9700000286102295
+          },
+          "wandFollowSpine": 0.4000000059604645,
+          "wandFollowFade": 4.0,
+          "wandFollowArmKeep": 0.8500000238418579
+        },
+        "HitFlash": {},
+        "PlayerCooldowns": {},
+        "PlayerMana": {
+          "baseMax": 60,
+          "perLevel": 5,
+          "regenInCombatPer5": 0.014999999664723873,
+          "regenOutOfCombatPer5": 0.029999999329447746
+        },
+        "PlayerEffects": {},
+        "PlayerSkills": {
+          "learned": [
+            "MonoBehaviour:SK_sidestep",
+            "MonoBehaviour:SK_rest",
+            "MonoBehaviour:SK_campfire",
+            "MonoBehaviour:SK_heavy_slash",
+            "MonoBehaviour:SK_whirling_blade",
+            "MonoBehaviour:SK_iron_guard",
+            "MonoBehaviour:SK_war_cry",
+            "MonoBehaviour:SK_toughness",
+            "MonoBehaviour:SK_rapid_fire",
+            "MonoBehaviour:SK_explosive_arrow",
+            "MonoBehaviour:SK_hawk_focus",
+            "MonoBehaviour:SK_eagle_eye",
+            "MonoBehaviour:SK_pinning_arrow",
+            "MonoBehaviour:SK_arcane_claw",
+            "MonoBehaviour:SK_frost_nova",
+            "MonoBehaviour:SK_mana_shield",
+            "MonoBehaviour:SK_blink",
+            "MonoBehaviour:SK_mana_flow"
+          ]
+        },
+        "PlayerHotbar": {
+          "slots": [
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            },
+            {
+              "skill": null,
+              "item": null,
+              "emote": ""
+            }
+          ]
+        },
+        "FoliagePush": {
+          "radius": 0.8999999761581421
+        },
+        "PlayerInteractor": {}
+      }
+    },
+    {
+      "path": "Player/Model",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "ChibiRootMotion": {
+          "chibiAnimator": "MonoBehaviour:Player",
+          "motor": "MonoBehaviour:Player",
+          "scale": 0.3499999940395355,
+          "settleTransfer": 0
+        }
+      }
+    },
+    {
+      "path": "RoomDirector",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomDirector": {
+          "startRoom": "MonoBehaviour:ROOM_rosetta_beach",
+          "startSpawn": "start",
+          "returningRoom": "MonoBehaviour:ROOM_rosetta_village",
+          "returningSpawn": "start",
+          "player": "MonoBehaviour:Player",
+          "beltCamera": "MonoBehaviour:Main Camera (belt)",
+          "stripArtForReview": 0,
+          "arrivalGrace": 0.800000011920929
+        }
+      }
+    },
+    {
+      "path": "UI_Dialogue",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "DialogueWindow": {
+          "skin": "MonoBehaviour:HudSkin",
+          "charactersPerSecond": 46.0
+        },
+        "ShopWindow": {
+          "skin": "MonoBehaviour:HudSkin"
+        },
+        "DeathScreen": {
+          "skin": "MonoBehaviour:HudSkin"
+        },
+        "CastBar": {
+          "skin": "MonoBehaviour:HudSkin"
+        },
+        "SettingsWindow": {
+          "skin": "MonoBehaviour:HudSkin"
+        },
+        "InspectWindow": {
+          "skin": "MonoBehaviour:HudSkin"
+        },
+        "PartyFrames": {
+          "skin": "MonoBehaviour:HudSkin"
+        }
+      }
+    },
+    {
+      "path": "UI_GameHud",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "GameHud": {
+          "skin": "MonoBehaviour:HudSkin",
+          "player": "MonoBehaviour:Player",
+          "zoneName": "Rosetta Beach",
+          "offlineSandbox": 0,
+          "engageTimeout": 5.0,
+          "deadLinger": 1.5
+        }
+      }
+    },
+    {
+      "path": "UI_Inventory",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "InventoryWindow": {
+          "skin": "MonoBehaviour:UI_Skin",
+          "inventory": "MonoBehaviour:Player"
+        }
+      }
+    },
+    {
+      "path": "UI_Skills",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SkillsWindow": {
+          "skin": "MonoBehaviour:HudSkin",
+          "skills": "MonoBehaviour:Player"
+        }
+      }
+    }
+  ],
+  "props": {}
+}
