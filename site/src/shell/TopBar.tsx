@@ -10,7 +10,7 @@ export function TopBar({ route }: { route: Route }) {
     <header className="flex h-12 shrink-0 items-center gap-4 border-b border-line bg-panel/60 px-4">
       <a href={href({ view: "overview" })} className="flex items-center gap-2 font-semibold text-white">
         <span className="grid size-6 place-items-center rounded-md bg-accent text-xs font-bold text-black">N</span>
-        Neverstory <span className="font-normal text-muted">datamine</span>
+        Neverstory <span className="font-normal text-muted">wiki</span>
       </a>
       <button type="button" onClick={openPalette} className="ml-4 flex h-8 w-full max-w-md items-center gap-2 rounded-md border border-line bg-surface px-3 text-sm text-muted hover:border-accent/40 hover:text-zinc-200">
         Search everything…

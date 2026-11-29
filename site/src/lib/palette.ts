@@ -39,7 +39,7 @@ export function searchEverything(snapshot: Snapshot, rawQuery: string): PaletteR
   for (const [folder, entries] of snapshot.assets.folders) {
     for (const entry of entries) {
       const s = score(entry.name, query);
-      if (s >= 60) results.push({ id: `asset:${folder}:${entry.file}`, title: entry.name, subtitle: `Media · ${folder}`, route: { view: "gallery", folder, file: entry.file }, icon: null, score: s - 30 });
+      if (s >= 60) results.push({ id: `asset:${folder}:${entry.file}`, title: entry.name, subtitle: `Art & files · ${folder}`, route: { view: "gallery", folder, file: entry.file }, icon: null, score: s - 30 });
     }
   }
   return results.sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, LIMIT);

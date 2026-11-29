@@ -1,4 +1,4 @@
-// Left navigation: grouped pages with counts, plus every other data type under "Other data".
+// Left navigation: grouped pages with counts, plus every other data type under "More".
 import { LISTED_TYPES, NAV_GROUPS, navRoute, typeTitle, type NavItem } from "../lib/catalog";
 import type { Route } from "../lib/router";
 import { useApp } from "../ui/context";
@@ -21,7 +21,7 @@ export function Sidebar({ route }: { route: Route }) {
       ))}
       {others.length > 0 && (
         <details className="mb-3">
-          <summary className="cursor-pointer px-4 pb-1 text-[10px] font-semibold tracking-widest text-subtle uppercase hover:text-muted">Other data</summary>
+          <summary className="cursor-pointer px-4 pb-1 text-[10px] font-semibold tracking-widest text-subtle uppercase hover:text-muted">More</summary>
           {others.map((type) => (
             <NavLink key={type} href={href({ view: "type", type })} active={route.view === "type" && route.type === type} count={snapshot.types.get(type)?.length}>
               {typeTitle(type)}

@@ -51,7 +51,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [type("QuestDefinition", "Quests"), type("DialogueDefinition", "Dialogue"), type("TitleDefinition", "Titles")],
   },
   {
-    title: "Media",
+    title: "Art & files",
     items: [
       view("gallery", "Sprites", "sprites"),
       view("gallery", "Textures", "textures"),

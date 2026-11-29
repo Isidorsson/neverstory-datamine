@@ -1,4 +1,4 @@
-# Neverstory datamine
+# Neverstory Wiki
 
 Offline extraction of everything the Neverstory client ships: game code, game data, scene layouts and media. Each game version gets its own snapshot, so patches can be diffed.
 

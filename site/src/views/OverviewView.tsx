@@ -10,9 +10,10 @@ export function OverviewView() {
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-5xl px-8 py-10">
-        <p className="text-xs font-semibold tracking-widest text-accent uppercase">Neverstory datamine</p>
-        <h1 className="mt-2 text-3xl font-semibold text-white">Version {snapshot.version}</h1>
+        <p className="text-xs font-semibold tracking-widest text-accent uppercase">Unofficial Neverstory Wiki</p>
+        <h1 className="mt-2 text-3xl font-semibold text-white">Items, enemies, quests and maps from the game</h1>
         <div className="mt-3 flex flex-wrap gap-2 text-xs">
+          <Badge tone="info">Version {snapshot.version}</Badge>
           {game?.unity_version && <Badge>Unity {game.unity_version}</Badge>}
           {game?.build_guid && <Badge title="Unity build GUID">build {game.build_guid.slice(0, 8)}</Badge>}
           {snapshot.assets.sourceVersion && snapshot.assets.sourceVersion !== snapshot.version && <Badge tone="info">media from {snapshot.assets.sourceVersion}</Badge>}
