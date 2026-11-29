@@ -1,0 +1,2906 @@
+{
+  "scene": "Rosetta_BlackwaterQuarry",
+  "file": "level11",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_BlackwaterQuarry.unity",
+  "object_count": 303,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.07000000029802322,
+            "g": 0.06499999761581421,
+            "b": 0.05999999865889549,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.019999999552965164,
+            "g": 0.019999999552965164,
+            "b": 0.02199999988079071,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 26.0,
+          "hazeDensity": 0.019999999552965164,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.5,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/Exits/Exit_back",
+      "active": true,
+      "position": [
+        11.8,
+        0.0,
+        5.3
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "back",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/Lantern reflection",
+      "active": true,
+      "position": [
+        9.0,
+        -0.06,
+        -0.225
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/Lantern reflection",
+      "active": true,
+      "position": [
+        14.6,
+        -0.06,
+        0.099
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineLantern",
+      "active": true,
+      "position": [
+        9.0,
+        2.83,
+        10.3
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineLantern",
+      "active": true,
+      "position": [
+        3.6,
+        3.1,
+        6.75
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineLantern",
+      "active": true,
+      "position": [
+        14.6,
+        2.66,
+        10.4
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        11.8,
+        3.6,
+        11.2
+      ],
+      "rotation": [
+        -0.0014,
+        0.9955,
+        0.0152,
+        -0.0935
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        23.5,
+        6.4,
+        10.4
+      ],
+      "rotation": [
+        -0.0011,
+        0.9984,
+        -0.0216,
+        0.053
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        29.5,
+        6.6,
+        10.8
+      ],
+      "rotation": [
+        0.0027,
+        0.9971,
+        0.0629,
+        0.0434
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        14.7,
+        3.3,
+        10.9
+      ],
+      "rotation": [
+        0.0025,
+        0.9941,
+        -0.0233,
+        -0.1061
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        8.9,
+        3.35,
+        10.9
+      ],
+      "rotation": [
+        0.0015,
+        0.9955,
+        0.0157,
+        0.0932
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        11.8,
+        3.9,
+        17.4
+      ],
+      "rotation": [
+        0.0002,
+        0.9997,
+        0.0079,
+        0.0242
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        11.9,
+        6.4,
+        13.8
+      ],
+      "rotation": [
+        -0.0001,
+        0.9999,
+        0.0065,
+        -0.0088
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        14.6,
+        5.8,
+        12.2
+      ],
+      "rotation": [
+        0.0048,
+        0.992,
+        -0.04,
+        -0.1195
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        5.0,
+        4.9,
+        7.4
+      ],
+      "rotation": [
+        -0.0037,
+        0.9947,
+        -0.0387,
+        0.0954
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        3.6,
+        3.95,
+        7.6
+      ],
+      "rotation": [
+        0.0,
+        0.9986,
+        0.0,
+        -0.0523
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        26.0,
+        5.2,
+        7.9
+      ],
+      "rotation": [
+        -0.0049,
+        0.9705,
+        0.0196,
+        -0.2404
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        12.0,
+        5.1,
+        10.2
+      ],
+      "rotation": [
+        -0.004,
+        0.9936,
+        -0.0376,
+        0.1062
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        14.4,
+        4.4,
+        14.0
+      ],
+      "rotation": [
+        -0.0011,
+        0.9985,
+        0.0496,
+        -0.0228
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        21.0,
+        5.0,
+        7.6
+      ],
+      "rotation": [
+        0.0031,
+        0.9916,
+        0.0238,
+        0.1273
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        31.0,
+        5.0,
+        7.6
+      ],
+      "rotation": [
+        0.001,
+        0.9989,
+        0.0344,
+        0.0304
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        9.0,
+        5.6,
+        12.0
+      ],
+      "rotation": [
+        0.0,
+        0.9998,
+        -0.0017,
+        -0.0202
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        16.4,
+        4.8,
+        9.6
+      ],
+      "rotation": [
+        -0.0043,
+        0.992,
+        0.0352,
+        -0.121
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        7.5,
+        4.7,
+        9.6
+      ],
+      "rotation": [
+        0.0017,
+        0.9868,
+        0.0104,
+        0.1619
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockSlab",
+      "active": true,
+      "position": [
+        9.6,
+        4.3,
+        13.6
+      ],
+      "rotation": [
+        0.0001,
+        0.9869,
+        0.0005,
+        0.1616
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        16.8,
+        -0.4,
+        12.8
+      ],
+      "rotation": [
+        0.0,
+        0.9557,
+        0.0,
+        -0.2944
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        18.4,
+        -0.4,
+        9.2
+      ],
+      "rotation": [
+        0.0,
+        0.9879,
+        0.0,
+        0.1548
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        2.9,
+        -0.4,
+        11.6
+      ],
+      "rotation": [
+        0.0,
+        0.9903,
+        0.0,
+        -0.1392
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        15.4,
+        -0.4,
+        16.4
+      ],
+      "rotation": [
+        0.0,
+        0.9363,
+        0.0,
+        -0.3513
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        28.4,
+        -0.4,
+        8.9
+      ],
+      "rotation": [
+        0.0,
+        0.9836,
+        0.0,
+        -0.1806
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        7.6,
+        -0.4,
+        16.2
+      ],
+      "rotation": [
+        0.0,
+        0.9195,
+        0.0,
+        0.3931
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        16.7,
+        -0.4,
+        10.6
+      ],
+      "rotation": [
+        0.0,
+        0.9976,
+        0.0,
+        0.0698
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        25.0,
+        -0.4,
+        9.3
+      ],
+      "rotation": [
+        0.0,
+        0.9885,
+        0.0,
+        0.1515
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        6.4,
+        -0.4,
+        12.6
+      ],
+      "rotation": [
+        0.0,
+        0.973,
+        0.0,
+        0.2307
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        31.8,
+        -0.4,
+        9.4
+      ],
+      "rotation": [
+        0.0,
+        0.9999,
+        0.0,
+        -0.0107
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        4.6,
+        -0.4,
+        9.4
+      ],
+      "rotation": [
+        0.0,
+        0.9852,
+        0.0,
+        -0.1713
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        21.6,
+        -0.4,
+        8.8
+      ],
+      "rotation": [
+        0.0,
+        0.9958,
+        0.0,
+        -0.0911
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        2.4,
+        -0.4,
+        9.0
+      ],
+      "rotation": [
+        0.0,
+        0.9994,
+        0.0,
+        0.0349
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Cavern/MineRockWall",
+      "active": true,
+      "position": [
+        6.7,
+        -0.4,
+        10.6
+      ],
+      "rotation": [
+        0.0,
+        0.9962,
+        0.0,
+        -0.0872
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Lake/Water",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "WaterVolume": {
+          "surface": -0.07999999821186066,
+          "outline": [
+            {
+              "x": -2.0,
+              "y": -22.0
+            },
+            {
+              "x": 65.0,
+              "y": -22.0
+            },
+            {
+              "x": 65.0,
+              "y": 38.0
+            },
+            {
+              "x": -2.0,
+              "y": 38.0
+            }
+          ],
+          "rippleMaterial": "Material:M_FX_WaterRing"
+        },
+        "WaterSplashes": {
+          "dropMaterial": "Material:M_FX_SplashDrop",
+          "mistMaterial": "Material:M_FX_SplashMist",
+          "ringMaterial": "Material:M_FX_WaterRing",
+          "foamMaterial": "Material:M_FX_SplashFoam",
+          "glintMaterial": "Material:M_FX_SplashGlint"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineBoulder",
+      "active": true,
+      "position": [
+        9.096,
+        -0.167,
+        -7.533
+      ],
+      "rotation": [
+        0.0,
+        0.5322,
+        0.0,
+        0.8466
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineBoulder",
+      "active": true,
+      "position": [
+        10.501,
+        -0.254,
+        -9.697
+      ],
+      "rotation": [
+        0.0,
+        0.775,
+        0.0,
+        -0.632
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineBoulder",
+      "active": true,
+      "position": [
+        10.834,
+        -0.402,
+        -9.166
+      ],
+      "rotation": [
+        0.0,
+        0.9979,
+        0.0,
+        -0.0641
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineBoulder",
+      "active": true,
+      "position": [
+        10.478,
+        -0.4,
+        -8.183
+      ],
+      "rotation": [
+        0.0,
+        0.971,
+        0.0,
+        -0.2391
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        10.409,
+        -0.301,
+        -8.972
+      ],
+      "rotation": [
+        0.0,
+        0.8034,
+        0.0,
+        0.5954
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        10.792,
+        -0.333,
+        -9.735
+      ],
+      "rotation": [
+        0.0,
+        0.963,
+        0.0,
+        0.2695
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        9.573,
+        -0.05,
+        -8.65
+      ],
+      "rotation": [
+        0.0,
+        0.9997,
+        0.0,
+        -0.0242
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        9.635,
+        -0.372,
+        -7.114
+      ],
+      "rotation": [
+        0.0,
+        0.9045,
+        0.0,
+        0.4264
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        10.265,
+        -0.05,
+        -11.625
+      ],
+      "rotation": [
+        0.0,
+        0.8321,
+        0.0,
+        0.5547
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        11.192,
+        -0.214,
+        -12.039
+      ],
+      "rotation": [
+        0.0,
+        0.9295,
+        0.0,
+        0.3688
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks (front)/MineRubble",
+      "active": true,
+      "position": [
+        10.496,
+        -0.05,
+        -11.307
+      ],
+      "rotation": [
+        0.0,
+        0.9567,
+        0.0,
+        -0.2912
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        4.9,
+        -0.15,
+        7.6
+      ],
+      "rotation": [
+        0.0,
+        0.9445,
+        0.0,
+        -0.3284
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        5.876,
+        -0.122,
+        -3.319
+      ],
+      "rotation": [
+        0.0,
+        0.9436,
+        0.0,
+        -0.331
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        7.6,
+        -0.15,
+        -6.6
+      ],
+      "rotation": [
+        0.0,
+        0.9848,
+        0.0,
+        -0.1736
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        9.0,
+        -0.2,
+        -4.6
+      ],
+      "rotation": [
+        0.0,
+        0.0872,
+        0.0,
+        0.9962
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        9.033,
+        -0.194,
+        -7.289
+      ],
+      "rotation": [
+        0.0,
+        0.7665,
+        0.0,
+        -0.6423
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        4.4,
+        -0.15,
+        -0.4
+      ],
+      "rotation": [
+        0.0,
+        0.0953,
+        0.0,
+        -0.9955
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        2.6,
+        -0.15,
+        12.4
+      ],
+      "rotation": [
+        0.0,
+        0.0848,
+        0.0,
+        -0.9964
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        7.845,
+        -0.315,
+        -4.951
+      ],
+      "rotation": [
+        0.0,
+        0.26,
+        0.0,
+        0.9656
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        6.465,
+        -0.212,
+        -3.622
+      ],
+      "rotation": [
+        0.0,
+        0.7487,
+        0.0,
+        0.6629
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        12.2,
+        -0.35,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        0.8479,
+        0.0,
+        -0.5302
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.021,
+        0.646,
+        10.1
+      ],
+      "rotation": [
+        0.0,
+        0.9674,
+        0.0,
+        0.2532
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        8.6,
+        -0.35,
+        9.4
+      ],
+      "rotation": [
+        0.0,
+        0.3938,
+        0.0,
+        0.9192
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        8.48,
+        -0.42,
+        -4.826
+      ],
+      "rotation": [
+        0.0,
+        0.8616,
+        0.0,
+        -0.5075
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        16.5,
+        -0.35,
+        -2.0
+      ],
+      "rotation": [
+        0.0,
+        0.0693,
+        0.0,
+        0.9976
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.594,
+        0.532,
+        5.1
+      ],
+      "rotation": [
+        0.0,
+        0.9668,
+        0.0,
+        0.2557
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        13.6,
+        -0.35,
+        11.6
+      ],
+      "rotation": [
+        0.0,
+        0.5573,
+        0.0,
+        0.8303
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        5.899,
+        -0.2,
+        8.056
+      ],
+      "rotation": [
+        0.0,
+        0.7821,
+        0.0,
+        0.6231
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        5.205,
+        -0.2,
+        0.379
+      ],
+      "rotation": [
+        0.0,
+        0.1665,
+        0.0,
+        -0.986
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        2.719,
+        0.57,
+        12.9
+      ],
+      "rotation": [
+        0.0,
+        0.9999,
+        0.0,
+        0.0149
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.797,
+        -0.2,
+        8.793
+      ],
+      "rotation": [
+        0.0,
+        0.1107,
+        0.0,
+        -0.9939
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        2.34,
+        -0.148,
+        13.11
+      ],
+      "rotation": [
+        0.0,
+        0.9968,
+        0.0,
+        0.0805
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        22.5,
+        -0.35,
+        9.6
+      ],
+      "rotation": [
+        0.0,
+        0.7043,
+        0.0,
+        -0.7099
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.501,
+        -0.2,
+        12.2
+      ],
+      "rotation": [
+        0.0,
+        0.0333,
+        0.0,
+        -0.9994
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        18.8,
+        -0.35,
+        8.9
+      ],
+      "rotation": [
+        0.0,
+        0.6433,
+        0.0,
+        -0.7656
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        4.476,
+        -0.366,
+        1.097
+      ],
+      "rotation": [
+        0.0,
+        0.8464,
+        0.0,
+        -0.5325
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        9.5,
+        -0.3,
+        -6.7
+      ],
+      "rotation": [
+        0.0,
+        0.9397,
+        0.0,
+        0.342
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.2,
+        -0.173,
+        4.011
+      ],
+      "rotation": [
+        0.0,
+        0.8386,
+        0.0,
+        0.5448
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.74,
+        -0.42,
+        5.646
+      ],
+      "rotation": [
+        0.0,
+        0.4048,
+        0.0,
+        0.9144
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.352,
+        -0.42,
+        13.802
+      ],
+      "rotation": [
+        0.0,
+        0.7344,
+        0.0,
+        -0.6787
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        2.821,
+        -0.262,
+        11.119
+      ],
+      "rotation": [
+        0.0,
+        0.8909,
+        0.0,
+        -0.4541
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.797,
+        -0.42,
+        5.91
+      ],
+      "rotation": [
+        0.0,
+        0.7946,
+        0.0,
+        0.6071
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.1,
+        -0.15,
+        9.6
+      ],
+      "rotation": [
+        0.0,
+        0.4668,
+        0.0,
+        -0.8844
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        8.2,
+        -0.2,
+        -5.6
+      ],
+      "rotation": [
+        0.0,
+        0.2588,
+        0.0,
+        0.9659
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        8.8,
+        0.75,
+        -6.2
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        7.759,
+        -0.193,
+        -5.528
+      ],
+      "rotation": [
+        0.0,
+        0.1662,
+        0.0,
+        0.9861
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        3.4,
+        -0.15,
+        4.6
+      ],
+      "rotation": [
+        0.0,
+        0.0989,
+        0.0,
+        -0.9951
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        5.875,
+        -0.42,
+        -0.964
+      ],
+      "rotation": [
+        0.0,
+        0.7558,
+        0.0,
+        -0.6547
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineBoulder",
+      "active": true,
+      "position": [
+        4.151,
+        -0.2,
+        4.634
+      ],
+      "rotation": [
+        0.0,
+        0.3912,
+        0.0,
+        -0.9203
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.741,
+        -0.05,
+        -1.673
+      ],
+      "rotation": [
+        0.0,
+        0.999,
+        0.0,
+        0.045
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        6.474,
+        -0.195,
+        -3.728
+      ],
+      "rotation": [
+        0.0,
+        0.3106,
+        0.0,
+        0.9505
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.284,
+        -0.05,
+        0.347
+      ],
+      "rotation": [
+        0.0,
+        0.0703,
+        0.0,
+        0.9975
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.623,
+        -0.1,
+        8.746
+      ],
+      "rotation": [
+        0.0,
+        0.3751,
+        0.0,
+        0.927
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.125,
+        -0.36,
+        11.595
+      ],
+      "rotation": [
+        0.0,
+        0.6018,
+        0.0,
+        0.7987
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.957,
+        -0.1,
+        3.579
+      ],
+      "rotation": [
+        0.0,
+        0.1655,
+        0.0,
+        0.9862
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.142,
+        -0.1,
+        11.392
+      ],
+      "rotation": [
+        0.0,
+        0.7598,
+        0.0,
+        -0.6502
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.339,
+        -0.05,
+        6.316
+      ],
+      "rotation": [
+        0.0,
+        0.9847,
+        0.0,
+        0.1745
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.937,
+        -0.192,
+        5.72
+      ],
+      "rotation": [
+        0.0,
+        0.8473,
+        0.0,
+        0.5311
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        7.2,
+        -0.05,
+        -5.3
+      ],
+      "rotation": [
+        0.0,
+        0.6428,
+        0.0,
+        0.766
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        7.954,
+        -0.332,
+        -5.005
+      ],
+      "rotation": [
+        0.0,
+        0.6783,
+        0.0,
+        -0.7348
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        5.975,
+        -0.05,
+        -4.004
+      ],
+      "rotation": [
+        0.0,
+        0.2407,
+        0.0,
+        -0.9706
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.045,
+        -0.05,
+        12.883
+      ],
+      "rotation": [
+        0.0,
+        0.9716,
+        0.0,
+        0.2364
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        1.894,
+        -0.05,
+        8.535
+      ],
+      "rotation": [
+        0.0,
+        0.5435,
+        0.0,
+        0.8394
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.688,
+        -0.05,
+        8.868
+      ],
+      "rotation": [
+        0.0,
+        0.7499,
+        0.0,
+        -0.6615
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.24,
+        -0.257,
+        0.772
+      ],
+      "rotation": [
+        0.0,
+        0.9891,
+        0.0,
+        0.1474
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.888,
+        -0.316,
+        2.957
+      ],
+      "rotation": [
+        0.0,
+        0.9017,
+        0.0,
+        0.4323
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.252,
+        -0.05,
+        5.52
+      ],
+      "rotation": [
+        0.0,
+        0.7417,
+        0.0,
+        -0.6707
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.733,
+        -0.265,
+        13.043
+      ],
+      "rotation": [
+        0.0,
+        0.6606,
+        0.0,
+        -0.7507
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        5.147,
+        -0.167,
+        -1.567
+      ],
+      "rotation": [
+        0.0,
+        0.9993,
+        0.0,
+        -0.0381
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.909,
+        -0.177,
+        -1.054
+      ],
+      "rotation": [
+        0.0,
+        0.9987,
+        0.0,
+        0.0511
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        5.176,
+        -0.1,
+        6.454
+      ],
+      "rotation": [
+        0.0,
+        0.8845,
+        0.0,
+        0.4665
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.974,
+        -0.1,
+        -1.188
+      ],
+      "rotation": [
+        0.0,
+        0.2983,
+        0.0,
+        0.9545
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.928,
+        -0.42,
+        0.712
+      ],
+      "rotation": [
+        0.0,
+        0.954,
+        0.0,
+        -0.2998
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        4.392,
+        -0.05,
+        8.128
+      ],
+      "rotation": [
+        0.0,
+        0.3701,
+        0.0,
+        0.929
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        1.955,
+        -0.05,
+        13.163
+      ],
+      "rotation": [
+        0.0,
+        0.7974,
+        0.0,
+        -0.6035
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.852,
+        -0.05,
+        -0.503
+      ],
+      "rotation": [
+        0.0,
+        0.1345,
+        0.0,
+        0.9909
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        10.3,
+        -0.25,
+        -5.8
+      ],
+      "rotation": [
+        0.0,
+        0.4226,
+        0.0,
+        -0.9063
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        3.437,
+        -0.411,
+        8.807
+      ],
+      "rotation": [
+        0.0,
+        0.1796,
+        0.0,
+        -0.9837
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        2.732,
+        -0.05,
+        3.955
+      ],
+      "rotation": [
+        0.0,
+        0.1342,
+        0.0,
+        -0.991
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_blackwater_quarry/RoomArt/Shore rocks/MineRubble",
+      "active": true,
+      "position": [
+        5.356,
+        -0.169,
+        -1.947
+      ],
+      "rotation": [
+        0.0,
+        0.141,
+        0.0,
+        -0.99
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_Rosetta_MineRockWall": 54,
+    "Mesh:SM_Rosetta_MineBoulder": 51,
+    "Mesh:SM_Rosetta_MineRockSlab": 47,
+    "Mesh:SM_Rosetta_MineRubble": 46,
+    "Mesh:SM_Rosetta_MineRail": 19,
+    "Mesh:SM_Rosetta_MineLantern": 5,
+    "Mesh:SM_Rosetta_MineFrame": 4,
+    "Mesh:SM_ForestCard": 3,
+    "Mesh:SM_Rosetta_MineOreRock": 2,
+    "Mesh:SM_Rosetta_QuarryGround": 1,
+    "Mesh:SM_Rosetta_QuarryWater": 1,
+    "Mesh:SM_Rosetta_MineTunnel": 1,
+    "Mesh:SM_Rosetta_MineRope": 1,
+    "Mesh:SM_Rosetta_MineShovel": 1,
+    "Mesh:SM_Rosetta_MineCart": 1,
+    "Mesh:SM_Rosetta_Sack": 1,
+    "Mesh:SM_Rosetta_MinePickaxe": 1,
+    "Mesh:SM_Rosetta_MineTimberBundle": 1
+  }
+}

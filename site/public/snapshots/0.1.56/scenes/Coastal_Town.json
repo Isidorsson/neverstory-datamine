@@ -1,0 +1,910 @@
+{
+  "scene": "Coastal_Town",
+  "file": "level1",
+  "unity_path": "Assets/Scenes/Coastal/Coastal_Town.unity",
+  "object_count": 654,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.30588236451148987,
+            "g": 0.4156862795352936,
+            "b": 0.6039215922355652,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_1",
+      "active": true,
+      "position": [
+        -10.5,
+        0.0,
+        -1.8
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_1/Model",
+      "active": true,
+      "position": [
+        -10.5,
+        0.0,
+        -1.8
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_1",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_2",
+      "active": true,
+      "position": [
+        -3.8,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_2/Model",
+      "active": true,
+      "position": [
+        -3.8,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_2",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_3",
+      "active": true,
+      "position": [
+        3.6,
+        0.0,
+        -2.6
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        0.6428
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_3/Model",
+      "active": true,
+      "position": [
+        3.6,
+        0.0,
+        -2.6
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        0.6428
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_3",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_4",
+      "active": true,
+      "position": [
+        10.6,
+        0.0,
+        0.8
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        -0.6428
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_4/Model",
+      "active": true,
+      "position": [
+        10.6,
+        0.0,
+        0.8
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        -0.6428
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_4",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_5",
+      "active": true,
+      "position": [
+        -7.1,
+        0.0,
+        2.4
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        -0.5
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_5/Model",
+      "active": true,
+      "position": [
+        -7.1,
+        0.0,
+        2.4
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        -0.5
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_5",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_6",
+      "active": true,
+      "position": [
+        7.1,
+        0.0,
+        -1.2
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        0.5
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_red_snail",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Eye_L",
+          "above": 0.18144269287586212
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Enemies/RedSnail_6/Model",
+      "active": true,
+      "position": [
+        7.1,
+        0.0,
+        -1.2
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        0.5
+      ],
+      "components": {
+        "SnailBody": {
+          "controller": "MonoBehaviour:RedSnail_6",
+          "stride": 0.19839999079704285,
+          "stretch": 0.11999999731779099,
+          "trailMaterial": "Material:M_FX_SlimeTrail",
+          "trailWidth": 0.21080000698566437,
+          "trailDryTime": 16.0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Exits/Exit_right",
+      "active": true,
+      "position": [
+        14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "right",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/ForestArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/ForestArt/Drifting mist",
+      "active": true,
+      "position": [
+        0.0,
+        4.6,
+        8.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitMist",
+          "size": {
+            "x": 46.0,
+            "y": 2.5999999046325684,
+            "z": 3.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 7.0,
+            "y": 12.0
+          },
+          "lifetime": {
+            "x": 30.0,
+            "y": 45.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.2199999988079071,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.05000000074505806,
+            "y": 0.05000000074505806
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/ForestArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/NPCs/NPC_Pell",
+      "active": false,
+      "position": [
+        4.6,
+        0.0,
+        4.8
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_coast_florist",
+          "model": "GameObject:PF_ChibiPlayer",
+          "nameplateHeight": 1.4500000476837158,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/NPCs/NPC_Samira",
+      "active": false,
+      "position": [
+        -9.8,
+        0.0,
+        4.9
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_stylist",
+          "model": "GameObject:PF_ChibiPlayer",
+          "nameplateHeight": 1.4500000476837158,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Townsfolk/Knight",
+      "active": true,
+      "position": [
+        -12.6,
+        0.0,
+        3.6
+      ],
+      "rotation": [
+        0.0,
+        0.9945,
+        0.0,
+        0.1045
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_rosetta_guard",
+          "model": null,
+          "nameplateHeight": 1.6399999856948853,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_coast_town/Townsfolk/Knight/Spear",
+      "active": true,
+      "position": [
+        -12.646,
+        0.0,
+        3.335
+      ],
+      "rotation": [
+        -0.0739,
+        0.7032,
+        0.7032,
+        0.0739
+      ],
+      "components": {
+        "UprightInFist": {
+          "fist": [
+            "Transform:Right_MiddleProximal",
+            "Transform:Right_MiddleIntermediate",
+            "Transform:Right_MiddleDistal"
+          ],
+          "groundY": 0.0
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestShrub": 122,
+    "Mesh:SM_Rosetta_GrassBush": 93,
+    "Mesh:SM_ForestGrassTuft_Lo": 70,
+    "Mesh:SM_Rosetta_GrassFan": 48,
+    "Mesh:SM_ForestDaisy": 45,
+    "Mesh:SM_ForestTree": 38,
+    "Mesh:SM_ForestGrassTuft": 26,
+    "Mesh:SM_ForestTree_Shadow": 10,
+    "Mesh:SM_Rosetta_Rock2_Lo": 8,
+    "Mesh:SM_Rosetta_Rock1": 3,
+    "Mesh:SM_ForestCard": 3,
+    "Mesh:SM_Rosetta_RockMoss": 2,
+    "Mesh:SM_Rosetta_Rock2": 2,
+    "Mesh:SM_ForestGround": 1,
+    "Mesh:SM_ForestGrassFloor": 1,
+    "Mesh:SM_Prop_KnightSpear": 1
+  }
+}

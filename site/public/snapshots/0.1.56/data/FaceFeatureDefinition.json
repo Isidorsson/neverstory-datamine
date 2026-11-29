@@ -1,0 +1,434 @@
+[
+  {
+    "m_Name": "FF_V6_Eyes",
+    "id": "eyes_v6",
+    "displayName": "Adventure Eyes",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_Eyes",
+    "mask": "Texture2D:T_EyesMask_V6",
+    "pairedMouth": null,
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7447"
+  },
+  {
+    "m_Name": "FF_V6_Mouth",
+    "id": "mouth_v6",
+    "displayName": "Adventure Smile",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Smile"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7448"
+  },
+  {
+    "m_Name": "FF_V6_female_bright",
+    "id": "face_v6_female_bright",
+    "displayName": "Curious",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_female_bright_Eyes",
+    "mask": "Texture2D:T_V6_female_bright_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_female_bright_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "resources.assets#3386"
+  },
+  {
+    "m_Name": "FF_V6_female_bright_Mouth",
+    "id": "mouth_v6_female_bright",
+    "displayName": "Curious",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_female_bright_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "resources.assets#3387"
+  },
+  {
+    "m_Name": "FF_V6_female_composed",
+    "id": "face_v6_female_composed",
+    "displayName": "Composed",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_female_composed_Eyes",
+    "mask": "Texture2D:T_V6_female_composed_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_female_composed_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7449"
+  },
+  {
+    "m_Name": "FF_V6_female_composed_Mouth",
+    "id": "mouth_v6_female_composed",
+    "displayName": "Composed",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_female_composed_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7450"
+  },
+  {
+    "m_Name": "FF_V6_female_cool",
+    "id": "face_v6_female_cool",
+    "displayName": "Sharp",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_female_cool_Eyes",
+    "mask": "Texture2D:T_V6_female_cool_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_female_cool_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "resources.assets#3388"
+  },
+  {
+    "m_Name": "FF_V6_female_cool_Mouth",
+    "id": "mouth_v6_female_cool",
+    "displayName": "Sharp",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_female_cool_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "resources.assets#3389"
+  },
+  {
+    "m_Name": "FF_V6_female_gentle",
+    "id": "face_v6_female_gentle",
+    "displayName": "Sweet",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_female_gentle_Eyes",
+    "mask": "Texture2D:T_V6_female_gentle_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_female_gentle_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "resources.assets#3390"
+  },
+  {
+    "m_Name": "FF_V6_female_gentle_Mouth",
+    "id": "mouth_v6_female_gentle",
+    "displayName": "Sweet",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_female_gentle_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "resources.assets#3391"
+  },
+  {
+    "m_Name": "FF_V6_male_daydream",
+    "id": "face_v6_male_daydream",
+    "displayName": "Daydreamer",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_male_daydream_Eyes",
+    "mask": "Texture2D:T_V6_male_daydream_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_male_daydream_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7451"
+  },
+  {
+    "m_Name": "FF_V6_male_daydream_Mouth",
+    "id": "mouth_v6_male_daydream",
+    "displayName": "Daydreamer",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_male_daydream_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7452"
+  },
+  {
+    "m_Name": "FF_V6_male_kind",
+    "id": "face_v6_male_kind",
+    "displayName": "Lazy",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_male_kind_Eyes",
+    "mask": "Texture2D:T_V6_male_kind_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_male_kind_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7453"
+  },
+  {
+    "m_Name": "FF_V6_male_kind_Mouth",
+    "id": "mouth_v6_male_kind",
+    "displayName": "Lazy",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_male_kind_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7454"
+  },
+  {
+    "m_Name": "FF_V6_male_square",
+    "id": "face_v6_male_square",
+    "displayName": "Square",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_male_square_Eyes",
+    "mask": "Texture2D:T_V6_male_square_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_male_square_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7455"
+  },
+  {
+    "m_Name": "FF_V6_male_square_Mouth",
+    "id": "mouth_v6_male_square",
+    "displayName": "Square",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_male_square_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7456"
+  },
+  {
+    "m_Name": "FF_V6_male_steadfast",
+    "id": "face_v6_male_steadfast",
+    "displayName": "Stern",
+    "kind": 0,
+    "atlas": "Texture2D:T_V6_male_steadfast_Eyes",
+    "mask": "Texture2D:T_V6_male_steadfast_Mask",
+    "pairedMouth": "MonoBehaviour:FF_V6_male_steadfast_Mouth",
+    "columns": 3,
+    "rows": 2,
+    "cellNames": [
+      "Open",
+      "Half",
+      "Closed",
+      "Happy",
+      "Lid25",
+      "Lid75"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [
+      4,
+      1,
+      5,
+      2
+    ],
+    "_asset": "sharedassets0.assets#7457"
+  },
+  {
+    "m_Name": "FF_V6_male_steadfast_Mouth",
+    "id": "mouth_v6_male_steadfast",
+    "displayName": "Stern",
+    "kind": 1,
+    "atlas": "Texture2D:T_V6_male_steadfast_Mouth",
+    "mask": null,
+    "pairedMouth": null,
+    "columns": 1,
+    "rows": 1,
+    "cellNames": [
+      "Rest"
+    ],
+    "defaultCell": 0,
+    "halfClosedCell": 1,
+    "closedCell": 2,
+    "blinkCells": [],
+    "_asset": "sharedassets0.assets#7458"
+  }
+]

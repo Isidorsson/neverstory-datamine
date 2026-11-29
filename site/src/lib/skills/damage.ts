@@ -3,6 +3,7 @@ import { rankOf, weaponAllows, type Character } from "./character";
 import type { CombatConstants, Skill, Stance } from "./data";
 import {
   BELT_SKILL_TARGETS,
+  MAX_BURST_TARGETS,
   cooldownAt,
   expectedHit,
   mitigation,
@@ -114,11 +115,11 @@ function skillDamage(character: Character, skill: Skill, constants: CombatConsta
 
 /**
  * How many enemies one cast can hit (PlayerCombat target caps). areaCap applies to a Strike without its own cap;
- * bursts hit everything in their radius (Projectile.cs).
+ * bursts hit the nearest MAX_BURST_TARGETS in their radius (Projectile.BurstVictims).
  */
 export function targetCap(skill: Skill, areaCap: number): number {
   if (skill.effect === "Strike") return skill.maxTargets > 0 ? skill.maxTargets : areaCap;
-  if (skill.explosionRadius > 0) return skill.maxTargets > 0 ? skill.maxTargets : Number.POSITIVE_INFINITY;
+  if (skill.explosionRadius > 0) return skill.maxTargets > 0 ? skill.maxTargets : MAX_BURST_TARGETS;
   if (skill.pierce > 0) return Math.max(1, skill.maxTargets);
   return 1;
 }
@@ -161,9 +162,11 @@ export function basicAttackRow(character: Character, constants: CombatConstants,
   const { stats, build } = character;
   const power = powerFor(stats, basic.type, basic.ranged);
   const scale = (base: number) => expectedHit(base, power, stats) * mitigation(target.defense, build.level, basic.type);
-  const mainTargets = Math.min(build.targets, basic.maxTargets);
+  const shares = basic.targetShares.slice(0, build.targets);
+  const mainTargets = shares.length;
   const splashTargets = Math.min(Math.max(0, build.targets - 1), basic.splashTargets);
-  const perCycle = basic.hits.reduce((total, hit) => total + scale(hit), 0) * mainTargets + scale(basic.splash) * splashTargets * basic.hits.length;
+  const perSwing = (hit: number) => shares.reduce((total, share) => total + scale(Math.max(1, roundToInt(hit * share))), 0);
+  const perCycle = basic.hits.reduce((total, hit) => total + perSwing(hit), 0) + scale(basic.splash) * splashTargets * basic.hits.length;
   const perHit = scale(basic.hits[0] ?? 0);
   return {
     key: "@basic",
@@ -195,24 +198,28 @@ type BasicAttack = {
   hits: number[];
   splash: number;
   splashTargets: number;
-  maxTargets: number;
+  /** Share of each swing's damage per enemy hit, nearest first; its length is the target cap. */
+  targetShares: number[];
   cycleSeconds: number;
   note: string;
 };
 
-// PlayerCombat.cs:3169-3177 (melee combo, finisher x1.4), 1966-1969 (swing timing, two-handed x1.35), 1893-1924 (bow, wand).
+// PlayerCombat.cs:3201-3227 (melee combo, finisher x1.4, sword-stance falloff), 1966-1969 (swing timing, two-handed x1.35), 1893-1924 (bow, wand).
 const FINISHER_MULTIPLIER = 1.4;
 const TWO_HANDED_SLOWDOWN = 1.35;
-const MELEE_MAX_TARGETS = 2;
+/** Sword, sword and shield, and greatsword combos hit 3 enemies: the second takes half, the third a quarter. */
+const SWORD_TARGET_SHARES = [1, 0.5, 0.25];
+/** Unarmed combos hit 2 enemies at full damage. */
+const UNARMED_TARGET_SHARES = [1, 1];
 
 export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
   if (stance === "Bow") {
-    return { label: "bow", type: "Physical", ranged: true, hits: [c.basicBow], splash: 0, splashTargets: 0, maxTargets: 1, cycleSeconds: c.bowTap, note: "One arrow per tap" };
+    return { label: "bow", type: "Physical", ranged: true, hits: [c.basicBow], splash: 0, splashTargets: 0, targetShares: [1], cycleSeconds: c.bowTap, note: "One arrow per tap" };
   }
   if (stance === "Wand") {
     return {
       label: "wand", type: "Magic", ranged: false, hits: [c.basicWand], splash: roundToInt(c.basicWand * c.secondaryDamage),
-      splashTargets: c.wandSplashTargets, maxTargets: 1, cycleSeconds: c.wandTap, note: "Bolt per tap, chains to nearby enemies",
+      splashTargets: c.wandSplashTargets, targetShares: [1], cycleSeconds: c.wandTap, note: "Bolt per tap, chains to nearby enemies",
     };
   }
   const base = stance === "Sword" || stance === "SwordShield" ? c.basicSword : c.weaponBase[stance];
@@ -223,7 +230,8 @@ export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
   return {
     label: stance === "TwoHanded" ? "greatsword" : stance === "Unarmed" ? "unarmed" : "sword",
     type: "Physical", ranged: false, hits: [hit(base), hit(base), hit(finisherBase)], splash: 0, splashTargets: 0,
-    maxTargets: MELEE_MAX_TARGETS, cycleSeconds, note: "3-hit combo, hits up to 2 enemies",
+    targetShares: stance === "Unarmed" ? UNARMED_TARGET_SHARES : SWORD_TARGET_SHARES, cycleSeconds,
+    note: stance === "Unarmed" ? "3-hit combo, hits up to 2 enemies" : "3-hit combo, hits up to 3 enemies (2nd 50%, 3rd 25%)",
   };
 }
 

@@ -1,0 +1,731 @@
+{
+  "scene": "Rosetta_Village",
+  "file": "level5",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_Village.unity",
+  "object_count": 591,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Exits/Exit_back",
+      "active": true,
+      "position": [
+        0.6,
+        0.0,
+        5.3
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "back",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Exits/Exit_right",
+      "active": true,
+      "position": [
+        14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "right",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Bunting (over the stairs)",
+      "active": true,
+      "position": [
+        0.8,
+        3.55,
+        8.65
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "BuntingWind": {
+          "lean": 20.0,
+          "swing": 10.0,
+          "twist": 13.0,
+          "speed": 1.5,
+          "travel": 0.18000000715255737,
+          "defaultWind": 0.6000000238418579
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Street dressing/Forge",
+      "active": true,
+      "position": [
+        -12.9,
+        0.0,
+        7.7
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "ForgeFire": {
+          "flamesPrefab": "GameObject:PF_CampfireFlames",
+          "smokeMaterial": "Material:M_FX_ChimneySmoke",
+          "bellows": "Transform:Bellows",
+          "fireLocal": {
+            "x": 0.15199999511241913,
+            "y": 0.9200000166893005,
+            "z": 0.3499999940395355
+          },
+          "chimneyLocal": {
+            "x": 0.08500000089406967,
+            "y": 2.740000009536743,
+            "z": -0.13500000536441803
+          },
+          "flameScale": 0.800000011920929,
+          "period": 3.4000000953674316,
+          "closeDistance": 0.10000000149011612
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Town's right edge (join with the Forest Trail)/Bench (town's edge)",
+      "active": true,
+      "position": [
+        12.6,
+        0.0,
+        5.3
+      ],
+      "rotation": [
+        0.0,
+        0.9997,
+        0.0,
+        0.0262
+      ],
+      "components": {
+        "Seat": {
+          "id": "rosetta_village/Bench (town's edge)",
+          "places": 2,
+          "spacing": 0.3799999952316284,
+          "range": 1.7999999523162842,
+          "bothSides": 0,
+          "faceToward": null
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Town's right edge (join with the Forest Trail)/Loose stones (forest side)",
+      "active": true,
+      "position": [
+        17.4,
+        0.012,
+        -2.8
+      ],
+      "rotation": [
+        0.7071,
+        0.0,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Town's right edge (join with the Forest Trail)/Loose stones (forest side)",
+      "active": true,
+      "position": [
+        17.4,
+        0.012,
+        0.4
+      ],
+      "rotation": [
+        0.7071,
+        0.0,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Town's right edge (join with the Forest Trail)/Loose stones (forest side)",
+      "active": true,
+      "position": [
+        17.4,
+        0.012,
+        3.6
+      ],
+      "rotation": [
+        0.7071,
+        0.0,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Town's right edge (join with the Forest Trail)/Loose stones (forest side)",
+      "active": true,
+      "position": [
+        17.4,
+        0.012,
+        -6.0
+      ],
+      "rotation": [
+        0.7071,
+        0.0,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "SeamExempt": {
+          "keepWhole": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/RoomArt/Wanted board",
+      "active": true,
+      "position": [
+        8.05,
+        0.0,
+        7.05
+      ],
+      "rotation": [
+        0.0,
+        0.9994,
+        0.0,
+        -0.0349
+      ],
+      "components": {
+        "BountyBoard": {
+          "definition": "MonoBehaviour:NPC_rosetta_bounty_board",
+          "labelHeight": 2.200000047683716,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Townsfolk/Alchemist",
+      "active": true,
+      "position": [
+        4.65,
+        0.0,
+        5.15
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_rosetta_alchemist",
+          "model": null,
+          "nameplateHeight": 1.5,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Townsfolk/Banker",
+      "active": true,
+      "position": [
+        -8.8,
+        0.0,
+        4.9
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_coast_florist",
+          "model": null,
+          "nameplateHeight": 1.5199999809265137,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Townsfolk/Blacksmith",
+      "active": true,
+      "position": [
+        -13.85,
+        0.0,
+        6.2
+      ],
+      "rotation": [
+        0.0,
+        0.999,
+        0.0,
+        0.0436
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_rosetta_blacksmith",
+          "model": null,
+          "nameplateHeight": 1.600000023841858,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_village/Townsfolk/Merchant",
+      "active": true,
+      "position": [
+        -3.54,
+        0.2,
+        8.701
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_rosetta_armourer",
+          "model": null,
+          "nameplateHeight": 1.6699999570846558,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestShrub": 66,
+    "Mesh:SM_ForestGrassTuft_Lo": 43,
+    "Mesh:SM_ForestTree": 26,
+    "Mesh:SM_Rosetta_VillageTerraceWall": 17,
+    "Mesh:SM_ForestDaisy": 10,
+    "Mesh:SM_ForestTree_Shadow": 10,
+    "Mesh:SM_Rosetta_Planter": 6,
+    "Mesh:SM_Potion_Health": 5,
+    "Mesh:SM_Potion_HealthMedium": 5,
+    "Mesh:SM_Rosetta_Barrel": 5,
+    "Mesh:SM_Rosetta_CottageRed": 5,
+    "Mesh:SM_ForestCard": 5,
+    "Mesh:SM_Potion_Mana": 4,
+    "Mesh:SM_Potion_ManaMedium": 4,
+    "Mesh:SM_Rosetta_Crate": 4,
+    "Mesh:Headgear_Warrior10Helmet": 3,
+    "Mesh:Headgear_WarriorHelm": 3,
+    "Mesh:SM_Rosetta_CottageBlue": 3,
+    "Mesh:SM_Rosetta_Counter": 2,
+    "Mesh:SM_Rosetta_PotionShelf": 2,
+    "Mesh:Sword_Level15": 2,
+    "Mesh:SM_Rosetta_HeraldBanner": 2,
+    "Mesh:SM_Rosetta_WallLantern": 2,
+    "Mesh:SM_Rosetta_Armory": 2,
+    "Mesh:SM_Rosetta_Awning": 1,
+    "Mesh:SM_ForestGround": 1,
+    "Mesh:SM_Rosetta_VillageStairs": 1,
+    "Mesh:SM_Prop_Anvil": 1,
+    "Mesh:SM_Rosetta_WantedBoard": 1,
+    "Mesh:SM_Rosetta_Bench": 1,
+    "Mesh:SM_Rosetta_PolearmRack": 1,
+    "Mesh:SM_Prop_Forge": 1,
+    "Mesh:SM_Rosetta_SwordsBanner": 1,
+    "Mesh:SM_Prop_SmithHammer": 1
+  }
+}

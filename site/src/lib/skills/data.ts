@@ -89,10 +89,10 @@ export type CombatConstants = {
   wandSplashTargets: number;
 };
 
-// PlayerCombat.cs:266-284 defaults, used when no scene carries the component.
+// PlayerCombat.cs:239-351 defaults, used when no scene carries the component.
 const DEFAULT_CONSTANTS: CombatConstants = {
   weaponBase: { Unarmed: 6, Sword: 12, SwordShield: 12, TwoHanded: 16, Bow: 15, Wand: 16 },
-  basicSword: 13,
+  basicSword: 14,
   basicBow: 14,
   basicWand: 13,
   meleeDamageScale: 0.52,
@@ -101,7 +101,7 @@ const DEFAULT_CONSTANTS: CombatConstants = {
   finisherInterval: 0.8,
   bowTap: 1.25,
   wandTap: 1.6,
-  secondaryDamage: 0.25,
+  secondaryDamage: 0.5,
   wandSplashTargets: 2,
 };
 

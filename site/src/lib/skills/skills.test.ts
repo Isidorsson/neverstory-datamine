@@ -146,9 +146,36 @@ describe("damage", () => {
     if (!cleave || !character) throw new Error("fixture");
     expect(attackRow(character, cleave, data.constants, { defense: 0 }).note).toBe("Needs another weapon");
   });
+  test("a burst with no cap of its own hits at most 5 enemies", () => {
+    const data = fixture({ SkillDefinition: [skill("bomb", { effect: 6, damagePercent: 100, cooldown: 8, explosionRadius: 2.5 })] });
+    const bomb = data.skills.find((s) => s.id === "bomb");
+    if (!bomb) throw new Error("fixture");
+    expect(targetCap(bomb, Number.POSITIVE_INFINITY)).toBe(5);
+    expect(targetCap({ ...bomb, maxTargets: 3 }, Number.POSITIVE_INFINITY)).toBe(3);
+  });
+  test("sword-stance basics hit up to 3 enemies at 100/50/25%, unarmed 2 at full damage", () => {
+    const c = readConstants({});
+    expect(basicAttack("Sword", c).targetShares).toEqual([1, 0.5, 0.25]);
+    expect(basicAttack("SwordShield", c).targetShares).toEqual([1, 0.5, 0.25]);
+    expect(basicAttack("TwoHanded", c).targetShares).toEqual([1, 0.5, 0.25]);
+    expect(basicAttack("Unarmed", c).targetShares).toEqual([1, 1]);
+    expect(basicAttack("Bow", c).targetShares).toEqual([1]);
+  });
+  test("basic sword damage per extra target is the rounded share of each hit", () => {
+    const data = fixture();
+    const at = (targets: number) => {
+      const character = resolveCharacter(data, { ...warrior, targets });
+      if (!character) throw new Error("fixture");
+      return basicAttackRow(character, data.constants, { defense: 0 });
+    };
+    // Hits 7, 7, 10: second targets take 4, 4, 5 and third targets 2, 2, 2 (Mathf.RoundToInt).
+    expect(at(2).perCast / at(1).perCast).toBeCloseTo(37 / 24);
+    expect(at(5).perCast / at(1).perCast).toBeCloseTo(43 / 24);
+    expect(at(5).targetsHit).toBe(3);
+  });
   test("basic sword combo uses the 0.52 scale and finisher", () => {
     const basic = basicAttack("Sword", readConstants({}));
-    expect(basic.hits).toEqual([7, 7, 9]);
+    expect(basic.hits).toEqual([7, 7, 10]);
     expect(basic.cycleSeconds).toBeCloseTo(1.8 / 0.95);
     const data = fixture();
     const character = resolveCharacter(data, warrior);

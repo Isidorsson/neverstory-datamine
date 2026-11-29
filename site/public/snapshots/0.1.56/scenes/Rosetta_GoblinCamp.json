@@ -1,0 +1,1005 @@
+{
+  "scene": "Rosetta_GoblinCamp",
+  "file": "level8",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_GoblinCamp.unity",
+  "object_count": 910,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_1",
+      "active": true,
+      "position": [
+        -11.8,
+        0.0,
+        -1.2
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_2",
+      "active": true,
+      "position": [
+        -7.2,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        0.9848,
+        0.0,
+        -0.1736
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_3",
+      "active": true,
+      "position": [
+        -3.6,
+        0.0,
+        -2.6
+      ],
+      "rotation": [
+        0.0,
+        0.5,
+        0.0,
+        0.866
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_4",
+      "active": true,
+      "position": [
+        1.8,
+        0.0,
+        0.4
+      ],
+      "rotation": [
+        0.0,
+        0.8192,
+        0.0,
+        -0.5736
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_5",
+      "active": true,
+      "position": [
+        5.6,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0.0,
+        0.5,
+        0.0,
+        -0.866
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Enemies/Goblin_6",
+      "active": true,
+      "position": [
+        11.4,
+        0.0,
+        1.2
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        -0.6428
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_goblin",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_Goblin_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_Goblin_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:A_Enemy_Goblin_death",
+          "walkSpeed": 0.6372799873352051,
+          "runSpeed": 1.9208000898361206,
+          "attackImpact": 0.4189999997615814,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.25,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 1.0,
+          "gazeDownMoving": 8.0,
+          "faceForwardMoving": 0.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 1,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.26168763637542725
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Exits/Exit_back",
+      "active": true,
+      "position": [
+        9.6,
+        0.0,
+        5.3
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "back",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Exits/Exit_front",
+      "active": true,
+      "position": [
+        -8.0,
+        0.0,
+        -6.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "front",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/Exits/Exit_right",
+      "active": true,
+      "position": [
+        14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "right",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/ForestArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/ForestArt/Drifting mist",
+      "active": true,
+      "position": [
+        0.0,
+        4.6,
+        8.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitMist",
+          "size": {
+            "x": 46.0,
+            "y": 2.5999999046325684,
+            "z": 3.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 7.0,
+            "y": 12.0
+          },
+          "lifetime": {
+            "x": 30.0,
+            "y": 45.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.2199999988079071,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.05000000074505806,
+            "y": 0.05000000074505806
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_goblin_camp/ForestArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestShrub": 103,
+    "Mesh:SM_ForestGrassTuft_Lo": 93,
+    "Mesh:SM_Rosetta_GrassBush": 80,
+    "Mesh:SM_Rosetta_GrassFan": 41,
+    "Mesh:SM_ForestDaisy": 32,
+    "Mesh:SM_ForestTree": 30,
+    "Mesh:SM_ForestTree_Shadow": 10,
+    "Mesh:SM_ForestCard": 6,
+    "Mesh:SM_EnemyWeapon_GoblinDagger": 6,
+    "Mesh:SM_Rosetta_Rock2_Lo": 3,
+    "Mesh:SM_Rosetta_LogTent": 3,
+    "Mesh:SM_Rosetta_RockMoss": 2,
+    "Mesh:SM_Rosetta_Rock1": 2,
+    "Mesh:SM_Rosetta_Sack": 1,
+    "Mesh:SM_Rosetta_CampFire": 1,
+    "Mesh:SM_ForestGround": 1,
+    "Mesh:SM_Rosetta_Stump": 1,
+    "Mesh:SM_Rosetta_Crate": 1,
+    "Mesh:SM_Rosetta_WarBanner": 1,
+    "Mesh:SM_Rosetta_FallenLog": 1,
+    "Mesh:SM_Rosetta_BearRug": 1,
+    "Mesh:SM_Rosetta_SpearFence": 1,
+    "Mesh:SM_ForestGrassFloor": 1,
+    "Mesh:SM_Rosetta_Rock2": 1,
+    "Mesh:SM_Rosetta_RockCave": 1
+  }
+}

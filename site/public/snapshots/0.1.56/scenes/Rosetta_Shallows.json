@@ -1,0 +1,1441 @@
+{
+  "scene": "Rosetta_Shallows",
+  "file": "level15",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_Shallows.unity",
+  "object_count": 678,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 140.0,
+          "cloudStrength": 0.18000000715255737,
+          "cloudCoverage": 0.699999988079071,
+          "cloudSoftness": 0.11999999731779099,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_1",
+      "active": true,
+      "position": [
+        -4.7,
+        -0.244,
+        -6.5
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_1/Model",
+      "active": true,
+      "position": [
+        -4.7,
+        -0.244,
+        -6.5
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_2",
+      "active": true,
+      "position": [
+        4.9,
+        -0.268,
+        -1.2
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_2/Model",
+      "active": true,
+      "position": [
+        4.9,
+        -0.268,
+        -1.2
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_3",
+      "active": true,
+      "position": [
+        -4.6,
+        -0.295,
+        3.6
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_3/Model",
+      "active": true,
+      "position": [
+        -4.6,
+        -0.295,
+        3.6
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_4",
+      "active": true,
+      "position": [
+        4.8,
+        -0.289,
+        7.4
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_4/Model",
+      "active": true,
+      "position": [
+        4.8,
+        -0.289,
+        7.4
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_5",
+      "active": true,
+      "position": [
+        -11.2,
+        -0.299,
+        0.8
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_5/Model",
+      "active": true,
+      "position": [
+        -11.2,
+        -0.299,
+        0.8
+      ],
+      "rotation": [
+        0.0,
+        -0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_6",
+      "active": true,
+      "position": [
+        11.4,
+        -0.275,
+        -6.2
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.320000022649765,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_sand_shell_crab",
+          "levelOverride": 0
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:tripo::Root",
+          "above": 0.4509817063808441
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Enemies/SandShellCrab_6/Model",
+      "active": true,
+      "position": [
+        11.4,
+        -0.275,
+        -6.2
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "CreatureLegs": {
+          "legRoots": [
+            "bone_1",
+            "bone_4",
+            "bone_7",
+            "bone_10",
+            "tripo::0_Left_Limb_0",
+            "tripo::0_Right_Limb_0"
+          ],
+          "clawRoots": [
+            "tripo::1_Left_Limb_0",
+            "tripo::1_Right_Limb_0"
+          ],
+          "stride": 0.3400000035762787,
+          "liftDegrees": 28.0,
+          "swingDegrees": 22.0,
+          "kneeDegrees": 26.0,
+          "liftSign": 1.0,
+          "idle": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Exits/Exit_back",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        12.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "back",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/Exits/Exit_front",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        -17.6
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "front",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.348,
+        0.218,
+        -32.257
+      ],
+      "rotation": [
+        0.0,
+        0.9977,
+        0.0,
+        0.0682
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.309,
+        0.203,
+        -30.959
+      ],
+      "rotation": [
+        0.0,
+        0.4986,
+        0.0,
+        0.8669
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -8.555,
+        0.108,
+        -22.212
+      ],
+      "rotation": [
+        0.0,
+        0.2635,
+        0.0,
+        -0.9647
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.803,
+        0.108,
+        -23.109
+      ],
+      "rotation": [
+        0.0,
+        0.3819,
+        0.0,
+        -0.9242
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -7.036,
+        0.187,
+        -29.338
+      ],
+      "rotation": [
+        0.0,
+        0.2388,
+        0.0,
+        0.9711
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -6.459,
+        0.12,
+        -23.923
+      ],
+      "rotation": [
+        0.0,
+        0.8155,
+        0.0,
+        -0.5788
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        6.988,
+        0.081,
+        -20.353
+      ],
+      "rotation": [
+        0.0,
+        0.9675,
+        0.0,
+        -0.2529
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -8.742,
+        0.159,
+        -26.498
+      ],
+      "rotation": [
+        0.0,
+        0.9901,
+        0.0,
+        -0.1404
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.403,
+        0.13,
+        -24.878
+      ],
+      "rotation": [
+        0.0,
+        0.9862,
+        0.0,
+        0.1658
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -7.444,
+        0.23,
+        -32.734
+      ],
+      "rotation": [
+        0.0,
+        0.2533,
+        0.0,
+        0.9674
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -6.523,
+        0.206,
+        -31.102
+      ],
+      "rotation": [
+        0.0,
+        0.0531,
+        0.0,
+        0.9986
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.518,
+        0.239,
+        -34.0
+      ],
+      "rotation": [
+        0.0,
+        0.5836,
+        0.0,
+        0.812
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        7.333,
+        0.167,
+        -27.653
+      ],
+      "rotation": [
+        0.0,
+        0.649,
+        0.0,
+        0.7607
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -8.303,
+        0.249,
+        -34.0
+      ],
+      "rotation": [
+        0.0,
+        0.9947,
+        0.0,
+        0.1024
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -8.356,
+        0.172,
+        -27.622
+      ],
+      "rotation": [
+        0.0,
+        0.997,
+        0.0,
+        0.078
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        7.235,
+        0.094,
+        -21.555
+      ],
+      "rotation": [
+        0.0,
+        0.9909,
+        0.0,
+        -0.1348
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -8.334,
+        0.073,
+        -19.361
+      ],
+      "rotation": [
+        0.0,
+        0.972,
+        0.0,
+        0.2348
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -6.497,
+        0.134,
+        -25.103
+      ],
+      "rotation": [
+        0.0,
+        0.0353,
+        0.0,
+        0.9994
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        6.851,
+        0.066,
+        -19.016
+      ],
+      "rotation": [
+        0.0,
+        0.8175,
+        0.0,
+        -0.576
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        6.971,
+        0.154,
+        -26.402
+      ],
+      "rotation": [
+        0.0,
+        0.1234,
+        0.0,
+        0.9924
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        -6.703,
+        0.082,
+        -20.64
+      ],
+      "rotation": [
+        0.0,
+        0.7919,
+        0.0,
+        0.6107
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Bush",
+      "active": true,
+      "position": [
+        8.55,
+        0.184,
+        -29.404
+      ],
+      "rotation": [
+        0.0,
+        0.995,
+        0.0,
+        -0.1001
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Tree",
+      "active": true,
+      "position": [
+        -22.0,
+        0.207,
+        -24.0
+      ],
+      "rotation": [
+        0.0,
+        -0.342,
+        0.0,
+        0.9397
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Beach (south)/Tree",
+      "active": true,
+      "position": [
+        22.0,
+        0.201,
+        -24.0
+      ],
+      "rotation": [
+        0.0,
+        0.342,
+        0.0,
+        0.9397
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Sea",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "WaterVolume": {
+          "surface": -0.05000000074505806,
+          "outline": [
+            {
+              "x": -80.0,
+              "y": -70.0
+            },
+            {
+              "x": 80.0,
+              "y": -70.0
+            },
+            {
+              "x": 80.0,
+              "y": 160.0
+            },
+            {
+              "x": -80.0,
+              "y": 160.0
+            }
+          ],
+          "rippleMaterial": "Material:M_FX_WaterRing"
+        },
+        "WaterSplashes": {
+          "dropMaterial": "Material:M_FX_SplashDrop",
+          "mistMaterial": "Material:M_FX_SplashMist",
+          "ringMaterial": "Material:M_FX_WaterRing",
+          "foamMaterial": "Material:M_FX_SplashFoam",
+          "glintMaterial": "Material:M_FX_SplashGlint"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_shallows/RoomArt/Seagulls",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SkyBirds": {
+          "loop": {
+            "x": 14.0,
+            "y": 5.0
+          },
+          "speed": {
+            "x": 4.5,
+            "y": 6.5
+          },
+          "flapRate": 2.5999999046325684,
+          "flapAngle": 32.0,
+          "seed": 7
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestGrassTuft_Lo": 176,
+    "Mesh:SM_ForestDaisy": 42,
+    "Mesh:SM_Rosetta_Rock2_Lo": 40,
+    "Mesh:SM_ForestShrub": 26,
+    "Mesh:SM_ForestTree_Shadow": 22,
+    "Mesh:SM_Rosetta_Rock2": 10,
+    "Mesh:SM_Rosetta_Rock1": 9,
+    "Mesh:SM_Rosetta_RockMoss": 6,
+    "Mesh:Wing_R": 4,
+    "Mesh:SM_ForestTree": 4,
+    "Mesh:SM_Rosetta_Gull": 4,
+    "Mesh:Wing_L": 4,
+    "Mesh:Wing_L_Tip": 4,
+    "Mesh:Wing_R_Tip": 4,
+    "Mesh:SM_Rosetta_ShallowsSea": 1,
+    "Mesh:SM_Rosetta_ShallowsGround": 1,
+    "Mesh:SM_Rosetta_ShallowsGrass": 1
+  }
+}

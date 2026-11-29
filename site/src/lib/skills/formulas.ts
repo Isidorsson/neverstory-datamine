@@ -1,4 +1,4 @@
-// Combat math mirrored from the client (DesertRPG.Runtime, 0.1.50). File references point into snapshots/<v>/code.
+// Combat math mirrored from the client (DesertRPG.Runtime, 0.1.56). File references point into snapshots/<v>/code.
 // Online the server decides final damage; these are the client's offline and tooltip formulas.
 
 /** Each rank above 1 adds 8% power (SkillDefinition.Power, used by SkillText for tooltips). */
@@ -31,6 +31,8 @@ export const MIN_DAMAGE_TAKEN = 0.1;
 export const MAX_MANA_SHIELD = 0.9;
 /** content.belt.skillTargets (server content, named in the SkillDefinition.maxTargets tooltip): side-view rooms' cap for a Strike with maxTargets 0. */
 export const BELT_SKILL_TARGETS = 5;
+/** Projectile.MaxBurstTargets: a bomb arrow or frost burst hits at most this many enemies, nearest first. */
+export const MAX_BURST_TARGETS = 5;
 /** Gear cooldown reduction is clamped to this (PlayerStats.cs). */
 export const MAX_GEAR_COOLDOWN = 0.25;
 
