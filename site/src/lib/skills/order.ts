@@ -43,6 +43,11 @@ export function ranksAfter(order: Pick<BuildOrder, "steps" | "startRanks">, k: n
   return ranks;
 }
 
+/** The display name of the pool a step's point came from, e.g. "Adventurer". */
+export function tierName(order: Pick<BuildOrder, "budget">, step: PlanStep): string {
+  return order.budget.find((b) => b.tier.entity.key === step.tier)?.tier.name ?? "skill";
+}
+
 /** Each tier's points still unspent after the first k points of the order. */
 function pointsAt(character: Character, order: BuildOrder, k: number): Budget {
   const left: Budget = Object.fromEntries(order.budget.map((b) => [b.tier.entity.key, b.points]));

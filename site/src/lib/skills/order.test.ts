@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, type Build } from "./build";
 import { resolveCharacter } from "./character";
 import { fixture, skill } from "./fixture";
-import { buildOrder, ranksAfter, runnersUp, skippedSkills } from "./order";
+import { buildOrder, ranksAfter, runnersUp, skippedSkills, tierName } from "./order";
 import { goalScores, improvement } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
@@ -59,6 +59,13 @@ describe("buildOrder", () => {
     expect(fills.every((s) => s.gain > 0)).toBe(true);
     full.steps.forEach((_, i) => expect(full.totals[i + 1]?.damage ?? 0).toBeGreaterThanOrEqual((full.totals[i]?.damage ?? 0) - 1e-9));
     expect(full.steps.some((s) => s.skill.id === "idle")).toBe(false);
+  });
+
+  test("each step names the pool its point came from", () => {
+    const full = buildOrder(data, build({}, 60), target, "damage", "scratch");
+    for (const step of full.steps) expect(step.tier).toBe(tierOf(step.skill.id) === "novice" ? "CLS_novice" : "CLS_warrior");
+    const fill = full.steps.find((s) => s.goal !== "damage");
+    expect(fill && tierName(full, fill)).toBe("Warrior");
   });
 
   test("from current ranks continues the build with the points still unspent", () => {

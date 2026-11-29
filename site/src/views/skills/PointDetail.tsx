@@ -2,7 +2,7 @@
 import type { Build } from "../../lib/skills/build";
 import type { Target } from "../../lib/skills/damage";
 import type { Skill, SkillData } from "../../lib/skills/data";
-import { ranksAfter, runnersUp, type BuildOrder, type Ranks } from "../../lib/skills/order";
+import { ranksAfter, runnersUp, tierName, type BuildOrder, type Ranks } from "../../lib/skills/order";
 import { nextPointLines, skillKind, skillLines } from "../../lib/skills/support";
 import { GOALS, goalInfo, improvement, type Goal } from "../../lib/skills/value";
 import { Badge, buttonClass, cx } from "../../ui/primitives";
@@ -33,7 +33,7 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
         </div>
         {step.goal !== goal && (
           <p className="mt-2 text-xs text-sky-300">
-            No skill adds to {goalInfo(goal).label.toLowerCase()} any more, so this point goes to {forGoal}, where it helps most.
+            No {tierName(order, step)} skill adds to {goalInfo(goal).label.toLowerCase()} any more, so this {tierName(order, step)} point goes to {forGoal}, where it helps most.
           </p>
         )}
         {step.rank === 1 && <p className="mt-2 text-xs text-sky-300">First point: this learns the skill.</p>}

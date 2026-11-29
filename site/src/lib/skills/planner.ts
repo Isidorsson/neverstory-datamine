@@ -7,8 +7,11 @@ import type { Skill, SkillData } from "./data";
 import { skillTier, totalPoints, type Budget } from "./points";
 import { GOALS, goalScore, improvement, type Goal } from "./value";
 
-/** gain is in the units of goal: the planned goal, or another one once the planned goal has no use for the point. */
-export type PlanStep = { skill: Skill; rank: number; goal: Goal; gain: number };
+/**
+ * tier is the class key of the pool the point came from. gain is in the units of goal: the planned goal, or another
+ * one once no skill of that tier helps the planned goal.
+ */
+export type PlanStep = { skill: Skill; rank: number; tier: string; goal: Goal; gain: number };
 export type Plan = {
   ranks: Record<string, number>;
   steps: PlanStep[];
@@ -54,7 +57,7 @@ function spend(data: SkillData, build: Build, start: Ranks, budget: Budget, targ
     if (!pick) return { ranks, steps, left, leftover: totalPoints(left) };
     ranks = pick.ranks;
     left[pick.tier] = (left[pick.tier] ?? 0) - 1;
-    steps.push({ skill: pick.skill, rank: ranks[pick.skill.id] ?? 0, goal: pick.goal, gain: pick.gain });
+    steps.push({ skill: pick.skill, rank: ranks[pick.skill.id] ?? 0, tier: pick.tier, goal: pick.goal, gain: pick.gain });
   }
 }
 
