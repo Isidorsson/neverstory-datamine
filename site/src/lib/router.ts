@@ -9,7 +9,8 @@ export type Route =
   | { view: "gallery"; folder: string; file?: string }
   | { view: "changelog"; from?: string; to?: string }
   /** build: the planner's own query string (see lib/skills/build.ts). */
-  | { view: "skills"; build: string };
+  | { view: "skills"; build: string }
+  | { view: "damage" };
 
 export type AppLocation = { route: Route; version: string | null };
 
@@ -34,6 +35,8 @@ export function parseHash(hash: string): AppLocation {
       params.delete("v");
       return at({ view: "skills", build: params.toString() });
     }
+    case "damage":
+      return at({ view: "damage" });
     default:
       return at({ view: "overview" });
   }
@@ -67,6 +70,8 @@ function routePath(route: Route, params: URLSearchParams): string {
     case "skills":
       for (const [key, value] of new URLSearchParams(route.build)) params.set(key, value);
       return "skills";
+    case "damage":
+      return "damage";
   }
 }
 

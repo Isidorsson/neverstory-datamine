@@ -12,6 +12,7 @@ import { GalleryView } from "./views/GalleryView";
 import { OverviewView } from "./views/OverviewView";
 import { ChangelogView } from "./views/changelog/ChangelogView";
 import { ScenesView } from "./views/scenes/ScenesView";
+import { DamageCompareView } from "./views/skills/DamageCompareView";
 import { SkillsView } from "./views/skills/SkillsView";
 import { TypeView } from "./views/TypeView";
 import { WorldMapView } from "./views/WorldMapView";
@@ -67,6 +68,8 @@ function RouteView({ route }: { route: Route }) {
       return <ChangelogView from={route.from} to={route.to} />;
     case "skills":
       return <SkillsView query={route.build} />;
+    case "damage":
+      return <DamageCompareView />;
     case "overview":
       return <OverviewView />;
   }

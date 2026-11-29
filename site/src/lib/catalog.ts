@@ -3,7 +3,7 @@ import type { AssetFolder } from "./model";
 import { ITEM_TYPES } from "./prices";
 import type { Route } from "./router";
 
-export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills";
+export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills" | "damage";
 
 export type NavItem =
   | { kind: "type"; type: string; title: string }
@@ -32,6 +32,7 @@ export const NAV_GROUPS: NavGroup[] = [
     title: "Combat",
     items: [
       view("skills", "Skill planner"),
+      view("damage", "Skill damage"),
       type("EnemyDefinition", "Enemies"),
       type("SkillDefinition", "Skills"),
       type("StatusEffectDefinition", "Effects"),

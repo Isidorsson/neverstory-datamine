@@ -121,6 +121,7 @@ describe("router", () => {
       { view: "gallery", folder: "sprites", file: "x.png" },
       { view: "changelog", from: "0.1.49", to: "0.1.50" },
       { view: "changelog" },
+      { view: "damage" },
       { view: "overview" },
     ] as const) {
       expect(parseHash(toHash(route, "0.1.50"))).toEqual({ route, version: "0.1.50" });
