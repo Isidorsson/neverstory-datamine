@@ -1,8 +1,9 @@
 // The build order grid: points across, skills down. Bars on top show what each point adds; the lines below show
-// how all four goals move along the order. Every column is clickable and picks that point.
+// how all four goals move along the order. Every column is clickable and picks that point. Points that go to
+// another goal, once the planned one has no use for them, are drawn in that goal's color.
 import type { Skill } from "../../lib/skills/data";
 import { ranksAfter, type BuildOrder } from "../../lib/skills/order";
-import { GOALS, type Goal } from "../../lib/skills/value";
+import { GOALS, goalInfo, type Goal } from "../../lib/skills/value";
 import { cx } from "../../ui/primitives";
 import { formatGain, formatValue, GOAL_COLOR, GoalDot } from "./goals";
 import { SkillIcon } from "./SkillIcon";
@@ -13,6 +14,8 @@ const BAR_HEIGHT = 34;
 const LINE_HEIGHT = 38;
 /** Learning a skill can dwarf every later point; the bar scale tops out at this many times the runner-up. */
 const BAR_CAP = 1.5;
+/** A point for another goal is in other units, so its bar is a short marker rather than to scale. */
+const OTHER_GOAL_BAR = 6;
 
 type Props = { order: BuildOrder; skills: Skill[]; goal: Goal; point: number; onPick: (point: number) => void };
 
@@ -52,19 +55,21 @@ export function OrderGrid({ order, skills, goal, point, onPick }: Props) {
 }
 
 function GainBars({ order, goal, point, onPick }: Omit<Props, "skills">) {
-  const sorted = order.steps.map((s) => s.gain).sort((a, b) => b - a);
+  const sorted = order.steps.filter((s) => s.goal === goal).map((s) => s.gain).sort((a, b) => b - a);
   const top = Math.min(sorted[0] ?? 1, (sorted[1] ?? sorted[0] ?? 1) * BAR_CAP) || 1;
   return (
     <svg width={order.steps.length * CELL} height={BAR_HEIGHT + 10} className="block">
       {order.steps.map((s, i) => {
-        const h = Math.max(2, (Math.min(s.gain, top) / top) * BAR_HEIGHT);
+        const planned = s.goal === goal;
+        const h = planned ? Math.max(2, (Math.min(s.gain, top) / top) * BAR_HEIGHT) : OTHER_GOAL_BAR;
         const x = i * CELL;
+        const why = planned ? "" : ` (nothing left for ${goalInfo(goal).label.toLowerCase()})`;
         return (
           <g key={i} opacity={i + 1 <= point ? 1 : 0.3} className="cursor-pointer" onClick={() => onPick(i + 1)}>
-            <title>{`Point ${i + 1}: ${s.skill.name} to rank ${s.rank}, ${formatGain(goal, s.gain)}`}</title>
+            <title>{`Point ${i + 1}: ${s.skill.name} to rank ${s.rank}, ${formatGain(s.goal, s.gain)}${why}`}</title>
             <rect x={x} y={0} width={CELL} height={BAR_HEIGHT + 10} fill="transparent" />
-            <rect x={x + 4} y={BAR_HEIGHT + 6 - h} width={CELL - 8} height={h} rx={2} fill={GOAL_COLOR[goal]} />
-            {s.gain > top && <path d={`M${x + 3} 14 l${CELL - 6} -4 M${x + 3} 18 l${CELL - 6} -4`} stroke="var(--color-surface)" strokeWidth={2} />}
+            <rect x={x + 4} y={BAR_HEIGHT + 6 - h} width={CELL - 8} height={h} rx={2} fill={GOAL_COLOR[s.goal]} />
+            {planned && s.gain > top && <path d={`M${x + 3} 14 l${CELL - 6} -4 M${x + 3} 18 l${CELL - 6} -4`} stroke="var(--color-surface)" strokeWidth={2} />}
           </g>
         );
       })}
@@ -75,20 +80,23 @@ function GainBars({ order, goal, point, onPick }: Omit<Props, "skills">) {
 type RowProps = { skill: Skill; order: BuildOrder; goal: Goal; point: number; rank: number; onPick: (point: number) => void };
 
 function SkillRow({ skill, order, goal, point, rank, onPick }: RowProps) {
-  const total = order.steps.reduce((sum, p) => sum + (p.skill.id === skill.id ? p.gain : 0), 0);
+  const totals = GOALS.flatMap((g) => {
+    const total = order.steps.reduce((sum, p) => sum + (p.skill.id === skill.id && p.goal === g.id ? p.gain : 0), 0);
+    return total > 0 ? [formatGain(g.id, total)] : [];
+  });
   return (
     <div className="contents">
       <div className="sticky-name flex items-center gap-2 border-b border-line/50 px-3 py-1">
         <SkillIcon skill={skill} size={20} dim={rank === 0} />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm text-zinc-100">{skill.name}</span>
-          <span className="block truncate text-[10px] text-muted">rank {rank}/{skill.maxRank} at point {point} · {formatGain(goal, total)} in all</span>
+          <span className="block truncate text-[10px] text-muted">rank {rank}/{skill.maxRank} at point {point} · {totals.join(", ") || formatGain(goal, 0)} in all</span>
         </span>
       </div>
       <div className="flex border-b border-line/50">
         {order.steps.map((step, i) => (
           <button key={i} type="button" onClick={() => onPick(i + 1)} style={{ width: CELL }} className={cx("grid place-items-center", i + 1 > point && "opacity-25", point === i + 1 && "bg-accent/10")}>
-            {step.skill.id === skill.id && <RankCell rank={step.rank} maxRank={skill.maxRank} goal={goal} title={`Point ${i + 1}: ${skill.name} to rank ${step.rank}`} />}
+            {step.skill.id === skill.id && <RankCell rank={step.rank} maxRank={skill.maxRank} goal={step.goal} title={`Point ${i + 1}: ${skill.name} to rank ${step.rank}, for ${goalInfo(step.goal).label.toLowerCase()}`} />}
           </button>
         ))}
       </div>

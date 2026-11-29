@@ -15,7 +15,7 @@ export type BuildOrder = {
   steps: PlanStep[];
   /** The points this order spends, per tier: all the level gives from scratch, what is left from current ranks. */
   budget: { tier: GameClass; points: number }[];
-  /** Points no skill of their tier could use for the goal, so the order stops early. */
+  /** Points no skill of their tier could use for any goal, so the order stops early. */
   left: Budget;
   leftover: number;
   startRanks: Ranks;
@@ -55,14 +55,20 @@ function pointsAt(character: Character, order: BuildOrder, k: number): Budget {
 
 export type RunnerUp = { skill: Skill; gain: number };
 
-/** What else would have helped at point k (1-based), best first: the close calls behind the pick. */
+/**
+ * What else would have helped at point k (1-based), best first: the close calls behind the pick, in the goal that
+ * point went to. For a point that went to another goal, only skills that cost the planned goal nothing.
+ */
 export function runnersUp(data: SkillData, build: Build, target: Target, goal: Goal, order: BuildOrder, k: number, limit = 3): RunnerUp[] {
   const character = resolveCharacter(data, build);
-  if (!character) return [];
-  const picked = order.steps[k - 1]?.skill.id;
+  const step = order.steps[k - 1];
+  if (!character || !step) return [];
   const left = pointsAt(character, order, k - 1);
-  return upgrades(data, { ...build, ranks: ranksAfter(order, k - 1) }, target, goal)
-    .filter((u) => u.learnable && u.skill.id !== picked && (u.next ?? 0) > 0 && (left[skillTier(character, u.skill)] ?? 0) > 0)
+  const at = { ...build, ranks: ranksAfter(order, k - 1) };
+  const harmless = step.goal === goal ? null : new Set(upgrades(data, at, target, goal).filter((u) => (u.next ?? 0) >= 0).map((u) => u.skill.id));
+  return upgrades(data, at, target, step.goal)
+    .filter((u) => u.learnable && u.skill.id !== step.skill.id && (u.next ?? 0) > 0 && (left[skillTier(character, u.skill)] ?? 0) > 0)
+    .filter((u) => !harmless || harmless.has(u.skill.id))
     .map((u) => ({ skill: u.skill, gain: u.next ?? 0 }))
     .sort((a, b) => b.gain - a.gain)
     .slice(0, limit);

@@ -46,7 +46,7 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
             </button>
           ))}
         </div>
-        <CopyOrder order={order} />
+        <CopyOrder order={order} goal={goal} />
         <Budget order={order} level={build.level} start={start} />
       </div>
 
@@ -54,7 +54,7 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
         <p className="rounded-lg border border-line px-4 py-6 text-center text-sm text-muted">
           {order.budget.every((b) => b.points === 0)
             ? `No skill points ${start === "current" ? "left" : "yet"} at level ${build.level}.`
-            : `No point helps ${goalInfo(goal).label.toLowerCase()} ${start === "current" ? "from your current ranks" : "for this build"}.`}
+            : `No point helps any goal ${start === "current" ? "from your current ranks" : "for this build"}.`}
         </p>
       ) : (
         <>
@@ -62,7 +62,7 @@ export function BuildOrderView({ data, character, skills, target, onChange }: Pr
           <PointDetail data={data} build={build} skills={skills} target={target} goal={goal} order={order} point={point} onUse={(ranks) => onChange({ ...build, ranks })} />
         </>
       )}
-      <Skipped data={data} character={character} order={order} goal={goal} />
+      <Skipped data={data} character={character} order={order} />
     </div>
   );
 }
@@ -83,11 +83,11 @@ function tierName(character: Character, skill: Skill): string {
   return character.lineage.find((t) => t.entity.key === key)?.name ?? "skill";
 }
 
-function CopyOrder({ order }: { order: BuildOrder }) {
+function CopyOrder({ order, goal }: { order: BuildOrder; goal: Goal }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(order.steps.map((s, i) => `${i + 1}. ${s.skill.name} → rank ${s.rank}`).join("\n"));
+      await navigator.clipboard.writeText(order.steps.map((s, i) => `${i + 1}. ${s.skill.name} → rank ${s.rank}${s.goal === goal ? "" : ` (for ${goalInfo(s.goal).label.toLowerCase()})`}`).join("\n"));
       setCopied(true);
       setTimeout(() => setCopied(false), 1500);
     } catch (error) {
@@ -101,7 +101,7 @@ function CopyOrder({ order }: { order: BuildOrder }) {
   );
 }
 
-function Skipped({ data, character, order, goal }: { data: SkillData; character: Character; order: BuildOrder; goal: Goal }) {
+function Skipped({ data, character, order }: { data: SkillData; character: Character; order: BuildOrder }) {
   const skipped = skippedSkills(data, character, order);
   const leftovers = order.budget.flatMap((b) => {
     const left = order.left[b.tier.entity.key] ?? 0;
@@ -112,12 +112,12 @@ function Skipped({ data, character, order, goal }: { data: SkillData; character:
     level: (s) => `unlocks at level ${s.requiredLevel}`,
     weapon: (s) => `needs ${s.weapons.map((w) => data.weaponName(w)).join(" or ")}`,
     points: (s) => `no ${tierName(character, s)} points left`,
-    "no-gain": () => `doesn't help ${goalInfo(goal).label.toLowerCase()}`,
+    "no-gain": () => "doesn't help any goal",
   };
   return (
     <p className="text-xs text-muted">
       {skipped.length > 0 && `Not in this order: ${skipped.map((s) => `${s.skill.name} (${why[s.reason](s.skill)})`).join(", ")}.`}
-      {leftovers.length > 0 && ` Left over: ${leftovers.join(" and ")}, since no skill of that tier helps ${goalInfo(goal).label.toLowerCase()} any further.`}
+      {leftovers.length > 0 && ` Left over: ${leftovers.join(" and ")}, since no skill of that tier helps any goal further.`}
     </p>
   );
 }

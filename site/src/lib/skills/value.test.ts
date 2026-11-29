@@ -114,8 +114,15 @@ describe("upgrades", () => {
   });
   test("next points start from the current ranks and skip maxed skills", () => {
     const plan = nextPoints(data, build({ flow: 9 }), { CLS_warrior: 3 }, { defense: 0 }, "mana");
-    expect(plan.steps.map((s) => [s.skill.id, s.rank])).toEqual([["flow", 10]]);
-    expect(plan.leftover).toBe(2);
+    expect(plan.steps[0]).toMatchObject({ skill: { id: "flow" }, rank: 10, goal: "mana" });
+    expect(plan.steps.slice(1).every((s) => s.skill.id !== "flow")).toBe(true);
+  });
+  test("once the goal has no use for a point, it goes to the skill that helps another goal most", () => {
+    const plan = nextPoints(data, build({ flow: 9 }), { CLS_warrior: 3 }, { defense: 0 }, "mana");
+    const fills = plan.steps.slice(1);
+    expect(fills).toHaveLength(2);
+    expect(fills.every((s) => s.goal !== "mana" && s.gain > 0)).toBe(true);
+    expect(plan.leftover).toBe(0);
   });
   test("a tier's points only go to that tier's skills", () => {
     const plan = planPoints(data, build({}), { CLS_novice: 5, CLS_warrior: 0 }, { defense: 0 }, "damage");

@@ -15,6 +15,7 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
   const step = order.steps[point - 1];
   if (!step) return null;
   const others = runnersUp(data, build, target, goal, order, point);
+  const forGoal = goalInfo(step.goal).label.toLowerCase();
   const gained = nextPointLines(step.skill, step.rank - 1, data);
   const atRank = skillLines(step.skill, step.rank, data);
   return (
@@ -27,9 +28,14 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
             <div className="text-lg font-semibold text-white">
               {step.skill.name} <span className="font-mono text-accent">{step.rank - 1} → {step.rank}</span> <Badge>{skillKind(step.skill)}</Badge>
             </div>
-            <div className="font-mono text-sm text-emerald-300">{formatGain(goal, step.gain)}</div>
+            <div className="font-mono text-sm text-emerald-300">{formatGain(step.goal, step.gain)}</div>
           </div>
         </div>
+        {step.goal !== goal && (
+          <p className="mt-2 text-xs text-sky-300">
+            No skill adds to {goalInfo(goal).label.toLowerCase()} any more, so this point goes to {forGoal}, where it helps most.
+          </p>
+        )}
         {step.rank === 1 && <p className="mt-2 text-xs text-sky-300">First point: this learns the skill.</p>}
         {step.rank === step.skill.maxRank && <p className="mt-2 text-xs text-sky-300">Last point: the skill is maxed after this.</p>}
         <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
@@ -51,13 +57,13 @@ export function PointDetail({ data, build, skills, target, goal, order, point, o
               <li key={r.skill.id} className="flex items-center gap-2" title={`${Math.round((r.gain / step.gain) * 100)}% of what ${step.skill.name} adds`}>
                 <SkillIcon skill={r.skill} size={18} />
                 <span className="flex-1 text-zinc-300">{r.skill.name}</span>
-                <span className="font-mono text-xs text-muted">{formatGain(goal, r.gain)}</span>
+                <span className="font-mono text-xs text-muted">{formatGain(step.goal, r.gain)}</span>
                 <span className="w-10 text-right font-mono text-[11px] text-subtle">{Math.round((r.gain / step.gain) * 100)}%</span>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="mt-1 text-sm text-muted">Nothing else helps {goalInfo(goal).label.toLowerCase()} here.</p>
+          <p className="mt-1 text-sm text-muted">Nothing else helps {forGoal} here.</p>
         )}
       </section>
       <BuildAtPoint skills={skills} goal={goal} order={order} point={point} onUse={onUse} />

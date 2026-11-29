@@ -230,7 +230,7 @@ describe("support and tooltips", () => {
 });
 
 describe("planner", () => {
-  test("planPoints spends on damage only, best gain first, and reports leftovers", () => {
+  test("planPoints spends on damage, best gain first, and reports points no skill can use", () => {
     const data = fixture();
     const plan = planPoints(data, warrior, { CLS_novice: 10, CLS_warrior: 30 }, { defense: 0 });
     expect(plan.steps[0]?.skill.id).toBe("slash");

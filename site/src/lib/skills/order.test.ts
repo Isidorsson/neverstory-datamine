@@ -3,7 +3,7 @@ import { DEFAULT_BUILD, type Build } from "./build";
 import { resolveCharacter } from "./character";
 import { fixture, skill } from "./fixture";
 import { buildOrder, ranksAfter, runnersUp, skippedSkills } from "./order";
-import { goalScores } from "./value";
+import { goalScores, improvement } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
 const data = fixture({
@@ -12,6 +12,7 @@ const data = fixture({
     skill("bolt", { requiredClass: "MonoBehaviour:CLS_mage", effect: 1, damage: 50, cooldown: 3 }),
     skill("tough", { requiredClass: W, effect: 7, passive: { hpPercent: 4 }, passivePerRank: { hpPercent: 1.5 } }),
     skill("late", { requiredClass: W, effect: 7, requiredLevel: 30, passive: { crit: 5 }, passivePerRank: { crit: 1 } }),
+    skill("idle", { requiredClass: W, effect: 7 }),
   ],
 });
 const target = { defense: 0 };
@@ -29,7 +30,7 @@ describe("buildOrder", () => {
 
   test("from scratch spends the points the level gives, each tier on its own skills", () => {
     expect(Object.values(order.startRanks).every((r) => r === 0)).toBe(true);
-    expect(Object.keys(order.startRanks).sort()).toEqual(["cleave", "cry", "eye", "late", "slash", "tough"]);
+    expect(Object.keys(order.startRanks).sort()).toEqual(["cleave", "cry", "eye", "idle", "late", "slash", "tough"]);
     expect(order.budget.map((b) => [b.tier.entity.key, b.points])).toEqual([["CLS_novice", 8], ["CLS_warrior", 6]]);
     expect(order.steps.length + order.leftover).toBe(14);
     expect(order.steps.filter((s) => tierOf(s.skill.id) === "warrior").length).toBeLessThanOrEqual(6);
@@ -44,9 +45,20 @@ describe("buildOrder", () => {
   });
 
   test("each step's gain is the change in the goal it was planned for", () => {
-    order.steps.forEach((step, i) => {
-      expect(step.gain).toBeCloseTo((order.totals[i + 1]?.damage ?? 0) - (order.totals[i]?.damage ?? 0), 6);
-    });
+    for (const o of [order, buildOrder(data, build({}, 60), target, "damage", "scratch")]) {
+      o.steps.forEach((step, i) => {
+        expect(step.gain).toBeCloseTo(improvement(step.goal, o.totals[i]?.[step.goal] ?? 0, o.totals[i + 1]?.[step.goal] ?? 0), 6);
+      });
+    }
+  });
+
+  test("points the goal has no use for go to other goals, never at its cost", () => {
+    const full = buildOrder(data, build({}, 60), target, "damage", "scratch");
+    const fills = full.steps.filter((s) => s.goal !== "damage");
+    expect(fills.map((s) => s.skill.id)).toContain("tough");
+    expect(fills.every((s) => s.gain > 0)).toBe(true);
+    full.steps.forEach((_, i) => expect(full.totals[i + 1]?.damage ?? 0).toBeGreaterThanOrEqual((full.totals[i]?.damage ?? 0) - 1e-9));
+    expect(full.steps.some((s) => s.skill.id === "idle")).toBe(false);
   });
 
   test("from current ranks continues the build with the points still unspent", () => {
@@ -95,6 +107,15 @@ describe("runnersUp", () => {
     }
   });
 
+  test("for a point that went to another goal, compares in that goal and never above the pick", () => {
+    const full = buildOrder(data, build({}, 60), target, "damage", "scratch");
+    const k = full.steps.findIndex((s) => s.goal !== "damage") + 1;
+    expect(k).toBeGreaterThan(0);
+    const picked = full.steps[k - 1];
+    const others = runnersUp(data, build({}, 60), target, "damage", full, k);
+    expect(others.every((r) => r.gain > 0 && r.gain <= (picked?.gain ?? 0) + 1e-9)).toBe(true);
+  });
+
   test("never offers a skill whose tier has no points left", () => {
     const lastWarrior = order.steps.findLastIndex((s) => tierOf(s.skill.id) === "warrior") + 1;
     expect(lastWarrior).toBeGreaterThan(0);
@@ -122,6 +143,7 @@ describe("skippedSkills", () => {
   });
 
   test("with points to spare, a skill that does not help is called out as such", () => {
-    expect(reasonsAt(60).tough).toBe("no-gain");
+    expect(reasonsAt(60).idle).toBe("no-gain");
+    expect(reasonsAt(60).tough).toBeUndefined();
   });
 });
