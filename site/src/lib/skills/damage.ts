@@ -204,7 +204,8 @@ type BasicAttack = {
   note: string;
 };
 
-// PlayerCombat.cs:3201-3227 (melee combo, finisher, sword-stance falloff), 1966-1969 (swing timing, two-handed pace), 1893-1924 (bow, wand).
+// PlayerCombat.cs as of 0.1.62: Sweep (melee combo, finisher, sword-stance falloff), BeltSwingInterval (swing timing, two-handed pace),
+// FireArrow and BeltRangedReady (bow), CastBolt and WandSecondTarget (wand). Line numbers drift every patch, so look these up by name.
 /** Sword, sword and shield, and greatsword combos hit 3 enemies: the second takes half, the third a quarter. */
 const SWORD_TARGET_SHARES = [1, 0.5, 0.25];
 /** Unarmed combos hit 2 enemies at full damage. */

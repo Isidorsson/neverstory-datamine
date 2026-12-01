@@ -94,7 +94,7 @@ export type CombatConstants = {
   hpRegenPer5: number;
 };
 
-// PlayerCombat.cs:239-357 and PlayerStats.cs:37 defaults, used when no scene carries the components.
+// The belt* field defaults on PlayerCombat.cs and PlayerStats.regenPer5, used when no scene carries the components.
 const DEFAULT_CONSTANTS: CombatConstants = {
   weaponBase: { Unarmed: 6, Sword: 12, SwordShield: 12, TwoHanded: 16, Bow: 15, Wand: 16 },
   basicSword: 14,
