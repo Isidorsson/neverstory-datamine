@@ -52,6 +52,21 @@ public class QuestDefinition : ScriptableObject
 
 \tprivate const string Prefix = "QST_";
 
+\tprivate const float SecondShare = 0.5f;
+
+\tpublic const int MaxSteps = 3;
+
+\t[Range(0f, 1f)]
+\tpublic float share = 0.75f;
+
+\tpublic float tiny = 1E-05f;
+
+\tpublic int offset = -2;
+
+\tpublic bool repeatable = true;
+
+\tpublic string title = "x";
+
 \tpublic string Label => "x";
 
 \tpublic void Do()
@@ -81,7 +96,24 @@ class ParseSourceTest(unittest.TestCase):
         self.assertEqual(fields["slots"]["type"], "Slot[]")
 
     def test_static_const_properties_and_locals_are_skipped(self):
-        self.assertEqual(set(self.classes["QuestDefinition"]["fields"]), {"turnIn", "objectives", "slots"})
+        self.assertEqual(set(self.classes["QuestDefinition"]["fields"]),
+                         {"turnIn", "objectives", "slots", "share", "tiny", "offset", "repeatable", "title"})
+
+    def test_literal_initializers_become_defaults(self):
+        fields = self.classes["QuestDefinition"]["fields"]
+        self.assertEqual(fields["share"], {"type": "float", "default": 0.75})
+        self.assertEqual(fields["tiny"]["default"], 1e-05)
+        self.assertEqual(fields["offset"]["default"], -2)
+        self.assertIs(fields["repeatable"]["default"], True)
+        self.assertEqual(self.classes["QuestDefinition.Objective"]["fields"]["quantity"]["default"], 1)
+        self.assertNotIn("default", fields["title"])
+        self.assertNotIn("default", fields["objectives"])
+        self.assertNotIn("default", fields["turnIn"])
+
+    def test_numeric_constants_are_recorded(self):
+        self.assertEqual(self.classes["QuestDefinition"]["constants"],
+                         {"SecondShare": {"type": "float", "value": 0.5}, "MaxSteps": {"type": "int", "value": 3}})
+        self.assertNotIn("constants", self.classes["QuestDefinition.Objective"])
 
     def test_nested_types_are_qualified(self):
         objective = self.classes["QuestDefinition.Objective"]["fields"]

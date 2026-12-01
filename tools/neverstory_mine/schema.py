@@ -1,5 +1,6 @@
-"""Type info from the decompiled C#: enum names and the declared type, tooltip and header
-of each serialized field. Lets consumers show `slot: MainHand` instead of `slot: 6`."""
+"""Type info from the decompiled C#: enum names, the declared type, tooltip, header and literal
+default of each serialized field, and each class's numeric constants. Lets consumers show
+`slot: MainHand` instead of `slot: 6`, and fall back to the client's defaults where no scene says otherwise."""
 
 import re
 from dataclasses import dataclass, field
@@ -10,8 +11,10 @@ from .output import write_json
 STRING_LITERAL = re.compile(r'@?"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'')
 TYPE_DECL = re.compile(r"^(?:\w+\s+)*?(?P<kind>class|struct|enum)\s+(?P<name>\w+)(?:\s*:\s*(?P<base>[\w.]+))?")
 FIELD_DECL = re.compile(
-    r"^(?:public|private|protected|internal)\s+(?:readonly\s+)?(?P<type>[\w.]+(?:<[\w.]+>)?(?:\[\])?)\s+(?P<name>\w+)\s*(?:=(?!>).*)?;$"  # "=>" is an expression-bodied property
+    r"^(?:public|private|protected|internal)\s+(?:readonly\s+)?(?P<type>[\w.]+(?:<[\w.]+>)?(?:\[\])?)\s+(?P<name>\w+)\s*(?:=(?!>)\s*(?P<init>.*))?;$"  # "=>" is an expression-bodied property
 )
+CONST_DECL = re.compile(r"^(?:(?:public|private|protected|internal)\s+)+const\s+(?P<type>\w+)\s+(?P<name>\w+)\s*=\s*(?P<init>[^;]+);$")
+NUMBER_LITERAL = re.compile(r"^(?P<number>-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)[fFdDmMuUlL]*$")
 ENUM_MEMBER = re.compile(r"^(?P<name>\w+)\s*(?:=\s*(?P<value>[^,]+?))?\s*,?$")
 ATTRIBUTE_TEXT = re.compile(r'^\[(?P<attr>Tooltip|Header)\("(?P<text>(?:[^"\\]|\\.)*)"')
 LIST_TYPE = re.compile(r"^List<(?P<item>[\w.]+)>$")
@@ -25,6 +28,7 @@ class TypeScope:
     base: str | None = None
     flags: bool = False
     fields: dict[str, dict] = field(default_factory=dict)
+    constants: dict[str, dict] = field(default_factory=dict)
     members: dict[int, str] = field(default_factory=dict)
     next_value: int = 0
 
@@ -60,8 +64,15 @@ def parse_source(text: str) -> tuple[dict, dict]:
         elif current is not None and current.kind == "enum" and line not in ("{", "}"):
             add_enum_member(current, code)
             attributes = []
+        elif current is not None and (match := CONST_DECL.match(code)):
+            if (value := parse_literal(match["init"])) is not None:
+                current.constants[match["name"]] = {"type": match["type"], "value": value}
+            attributes = []
         elif current is not None and (match := FIELD_DECL.match(code)) and not is_static(code):
-            current.fields[match["name"]] = {"type": normalize_type(match["type"]), **read_attributes(attributes)}
+            spec = {"type": normalize_type(match["type"]), **read_attributes(attributes)}
+            if match["init"] is not None and (value := parse_literal(match["init"])) is not None:
+                spec["default"] = value
+            current.fields[match["name"]] = spec
             attributes = []
         elif line:
             attributes = []
@@ -88,6 +99,8 @@ def close_scope(scope: TypeScope, enums: dict, classes: dict) -> None:
         enums[scope.name] = {"flags": scope.flags, "values": {str(v): n for v, n in scope.members.items()}}
     else:
         classes[scope.name] = {"base": scope.base, "fields": scope.fields}
+        if scope.constants:
+            classes[scope.name]["constants"] = scope.constants
 
 
 def add_enum_member(scope: TypeScope, code: str) -> None:
@@ -117,6 +130,17 @@ def evaluate_enum_value(expression: str, scope: TypeScope) -> int | None:
             result |= by_name[part]
         return result
     return None
+
+
+def parse_literal(expression: str) -> int | float | bool | None:
+    """A number or bool written as a C# literal (`0.75f`, `-2`, `1E-05f`, `true`); anything else is None."""
+    text = expression.strip()
+    if text in ("true", "false"):
+        return text == "true"
+    if not (match := NUMBER_LITERAL.match(text)):
+        return None
+    number = match["number"]
+    return float(number) if any(c in number for c in ".eE") or text[-1] in "fFdDmM" else int(number)
 
 
 def is_static(code: str) -> bool:
