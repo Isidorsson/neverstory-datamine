@@ -3,7 +3,8 @@ import { DEFAULT_BUILD, parseBuild, serializeBuild, type Build } from "./build";
 import { bestGear, lineageOf, rankOf, resolveCharacter } from "./character";
 import { attackRow, basicAttack, basicAttackRow, manaLimitedDps, targetCap } from "./damage";
 import { readConstants } from "./data";
-import { fixture, skill } from "./fixture";
+import { TypeInfo } from "../typeinfo";
+import { fixture, PLAYER_CLASSES, plannerTypeInfo, skill } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
 import { planPoints } from "./planner";
 import { nextPointLines, skillKind, skillLines } from "./support";
@@ -21,12 +22,12 @@ describe("formulas", () => {
     expect(cooldownAt(skill, 1, 0.5)).toBeCloseTo(7.5);
   });
   test("player stats at level 15 with no gear", () => {
-    const stats = playerStats(15, EMPTY_STATS, NO_BONUSES);
+    const stats = playerStats(15, EMPTY_STATS, NO_BONUSES, fixture().constants.player);
     expect(stats.attackPower).toBe(34);
     expect(stats.critChance).toBeCloseTo(0.08);
   });
   test("expected hit folds in power and crit; mitigation uses K = max(60, 4 x level), magic halves defense", () => {
-    const stats = { ...playerStats(1, EMPTY_STATS, NO_BONUSES), critChance: 0.5, critDamage: 2 };
+    const stats = { ...playerStats(1, EMPTY_STATS, NO_BONUSES, fixture().constants.player), critChance: 0.5, critDamage: 2 };
     expect(expectedHit(10, 25, stats)).toBeCloseTo(30);
     expect(mitigation(60, 1, "Physical")).toBeCloseTo(0.5);
     expect(mitigation(60, 1, "Magic")).toBeCloseTo(60 / 90);
@@ -154,7 +155,7 @@ describe("damage", () => {
     expect(targetCap({ ...bomb, maxTargets: 3 }, Number.POSITIVE_INFINITY)).toBe(3);
   });
   test("sword-stance basics hit up to 3 enemies at 100/50/25%, unarmed 2 at full damage", () => {
-    const c = readConstants({});
+    const c = readConstants({}, plannerTypeInfo);
     expect(basicAttack("Sword", c).targetShares).toEqual([1, 0.5, 0.25]);
     expect(basicAttack("SwordShield", c).targetShares).toEqual([1, 0.5, 0.25]);
     expect(basicAttack("TwoHanded", c).targetShares).toEqual([1, 0.5, 0.25]);
@@ -174,16 +175,35 @@ describe("damage", () => {
     expect(at(5).targetsHit).toBe(3);
   });
   test("finisher damage and greatsword pace come from the scene's PlayerCombat", () => {
-    const c = readConstants({ beltBasicSword: 20, beltMeleeDamageScale: 1, beltFinisherDamage: 2, beltTwoHandPace: 2 });
+    const c = readConstants({ PlayerCombat: { beltBasicSword: 20, beltMeleeDamageScale: 1, beltFinisherDamage: 2, beltTwoHandPace: 2 } }, plannerTypeInfo);
     expect(basicAttack("Sword", c).hits).toEqual([20, 20, 40]);
     expect(basicAttack("TwoHanded", c).cycleSeconds).toBeCloseTo(basicAttack("Sword", c).cycleSeconds * 2);
   });
   test("out-of-combat health regen comes from the scene's PlayerStats, not the code default", () => {
-    expect(readConstants({}).hpRegenPer5).toBe(0.03);
-    expect(readConstants({}, { regenPer5: 0.02 }).hpRegenPer5).toBe(0.02);
+    expect(readConstants({}, plannerTypeInfo).player.hpRegenPer5).toBe(0.03);
+    expect(readConstants({ PlayerStats: { regenPer5: 0.02 } }, plannerTypeInfo).player.hpRegenPer5).toBe(0.02);
+  });
+  test("base stats and mana come from the scene's PlayerStats and PlayerMana over the code defaults", () => {
+    const c = readConstants({ PlayerStats: { baseHealth: 200, baseSpell: 9 }, PlayerMana: { regenInCombatPer5: 0.05 } }, plannerTypeInfo);
+    expect(c.player).toMatchObject({ baseHealth: 200, healthPerLevel: 14, baseAttack: 6, baseSpell: 9, baseMana: 60, mpRegenInCombat: 0.05 });
+    const stats = playerStats(2, EMPTY_STATS, NO_BONUSES, c.player);
+    expect(stats.attackPower).toBe(8);
+    expect(stats.spellPower).toBe(11);
+  });
+  test("a client without SwordMaxTargets (before 0.1.56) hits MeleeMaxTargets enemies at full damage with every stance", () => {
+    const { SwordMaxTargets: _cap, SwordSecondaryShare: _second, SwordThirdShare: _third, ...older } = PLAYER_CLASSES.PlayerCombat?.constants ?? {};
+    const combat = PLAYER_CLASSES.PlayerCombat;
+    if (!combat) throw new Error("fixture");
+    const info = new TypeInfo({ enums: {}, classes: { ...PLAYER_CLASSES, PlayerCombat: { ...combat, constants: older } } });
+    const c = readConstants({}, info);
+    expect(basicAttack("Sword", c).targetShares).toEqual([1, 1]);
+    expect(basicAttack("Unarmed", c).targetShares).toEqual([1, 1]);
+  });
+  test("a number neither the scene nor the schema carries stops the planner with its name", () => {
+    expect(() => readConstants({}, new TypeInfo({ enums: {}, classes: {} }))).toThrow("PlayerCombat.beltAtkSword");
   });
   test("basic sword combo uses the 0.52 scale and finisher", () => {
-    const basic = basicAttack("Sword", readConstants({}));
+    const basic = basicAttack("Sword", readConstants({}, plannerTypeInfo));
     expect(basic.hits).toEqual([7, 7, 10]);
     expect(basic.cycleSeconds).toBeCloseTo(1.8 / 0.95);
     const data = fixture();

@@ -97,7 +97,7 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
   });
   const passives = passiveTotals(build, skills);
   const bonuses = bonusesFrom(passives, activeEffects.map((a) => a.effect));
-  return { ...base, activeEffects, passives, bonuses, stats: playerStats(build.level, gearStats, bonuses) };
+  return { ...base, activeEffects, passives, bonuses, stats: playerStats(build.level, gearStats, bonuses, data.constants.player) };
 }
 
 /** Tooltip scaling of a buff at a rank: combat stats grow with rank power, utility values and duration do not. */

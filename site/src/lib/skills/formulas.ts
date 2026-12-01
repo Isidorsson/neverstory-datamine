@@ -5,26 +5,11 @@
 export const RANK_POWER_STEP = 0.08;
 /** CombatMath.Offensive: damage * (1 + power / POWER_DIVISOR). */
 export const POWER_DIVISOR = 25;
-/** PlayerStats: base attack and spell power at level 1, and their gain per level. */
-export const BASE_POWER = 6;
-export const POWER_PER_LEVEL = 2;
-export const BASE_CRIT_CHANCE = 0.08;
-export const BASE_CRIT_DAMAGE = 1.5;
 /** CombatMath mitigation: K = max(MITIGATION_FLOOR, MITIGATION_PER_LEVEL * attacker level). */
 export const MITIGATION_FLOOR = 60;
 export const MITIGATION_PER_LEVEL = 4;
-/** PlayerStats / PlayerMana: level-1 base values and growth per level. */
-export const BASE_HEALTH = 110;
-export const HEALTH_PER_LEVEL = 14;
-export const BASE_MANA = 60;
-export const MANA_PER_LEVEL = 5;
-export const BASE_DEFENSE = 2;
-export const DEFENSE_PER_LEVEL = 1;
 /** RegenClock.Interval: every regen and rest tick lands once per this many seconds. */
 export const REGEN_INTERVAL = 5;
-/** Shares of max mana regenerated per tick in / out of combat (PlayerMana). Health regen comes from data: CombatConstants.hpRegenPer5. */
-export const MP_REGEN_IN_COMBAT = 0.015;
-export const MP_REGEN_OUT_OF_COMBAT = 0.03;
 /** PlayerEffects.Filter: damage taken never drops below 10%, and Mana Shield takes at most 90% of a hit. */
 export const MIN_DAMAGE_TAKEN = 0.1;
 export const MAX_MANA_SHIELD = 0.9;
@@ -36,6 +21,27 @@ export const MAX_BURST_TARGETS = 5;
 export const MAX_GEAR_COOLDOWN = 0.25;
 
 export type DamageType = "Physical" | "Magic" | "True";
+
+/** PlayerStats and PlayerMana as the client gives them (data.ts readConstants): level-1 values and growth per level. */
+export type PlayerBase = {
+  baseHealth: number;
+  healthPerLevel: number;
+  baseAttack: number;
+  attackPerLevel: number;
+  baseSpell: number;
+  spellPerLevel: number;
+  baseDefense: number;
+  defensePerLevel: number;
+  baseCrit: number;
+  critDamage: number;
+  /** Share of max mana regained as health per regen tick out of combat (PlayerStats.regenPer5). */
+  hpRegenPer5: number;
+  baseMana: number;
+  manaPerLevel: number;
+  /** Shares of max mana regenerated per tick in / out of combat. */
+  mpRegenInCombat: number;
+  mpRegenOutOfCombat: number;
+};
 export type StatBlock = {
   attackPower: number;
   meleePower: number;
@@ -86,16 +92,16 @@ export function perRank(base: number, step: number, rank: number): number {
   return base + step * Math.max(0, rank - 1);
 }
 
-export function playerStats(level: number, gear: StatBlock, bonuses: Bonuses): PlayerStats {
-  const levelPower = BASE_POWER + POWER_PER_LEVEL * (level - 1);
+export function playerStats(level: number, gear: StatBlock, bonuses: Bonuses, base: PlayerBase): PlayerStats {
+  const levels = level - 1;
   const buff = 1 + bonuses.attackPercent / 100;
   return {
-    attackPower: (levelPower + gear.attackPower) * buff,
+    attackPower: (base.baseAttack + base.attackPerLevel * levels + gear.attackPower) * buff,
     meleePower: gear.meleePower * buff,
     rangedPower: gear.rangedPower * buff,
-    spellPower: (levelPower + gear.spellPower) * buff,
-    critChance: BASE_CRIT_CHANCE + gear.critChance + bonuses.passiveCrit / 100 + bonuses.critPercent / 100,
-    critDamage: BASE_CRIT_DAMAGE + gear.critDamage + bonuses.passiveCritDamage / 100,
+    spellPower: (base.baseSpell + base.spellPerLevel * levels + gear.spellPower) * buff,
+    critChance: base.baseCrit + gear.critChance + bonuses.passiveCrit / 100 + bonuses.critPercent / 100,
+    critDamage: base.critDamage + gear.critDamage + bonuses.passiveCritDamage / 100,
     cooldownReduction: gear.cooldown,
   };
 }

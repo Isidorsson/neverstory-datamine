@@ -60,7 +60,7 @@ describe("vitals", () => {
   test("out-of-combat health regen uses the data's regenPer5", () => {
     const c = resolveCharacter(data, build({}));
     if (!c) throw new Error("no character");
-    const slow = vitals({ ...data, constants: { ...data.constants, hpRegenPer5: 0.02 } }, c);
+    const slow = vitals({ ...data, constants: { ...data.constants, player: { ...data.constants.player, hpRegenPer5: 0.02 } } }, c);
     expect(slow.hpPerSecondResting).toBeCloseTo((105 * 0.02) / 5);
   });
   test("recovery: regen alone, then resting by the fire", () => {

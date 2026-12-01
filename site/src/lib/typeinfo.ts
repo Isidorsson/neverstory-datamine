@@ -38,6 +38,23 @@ export class TypeInfo {
     return null;
   }
 
+  /** The literal default the client code gives a field, following base classes. */
+  fieldDefault(className: string, fieldName: string): number | boolean | undefined {
+    return this.field(className, fieldName)?.default;
+  }
+
+  /** A `const` member's value on a class, following base classes. */
+  constant(className: string, name: string): number | boolean | undefined {
+    let current: string | null = className;
+    for (let guard = 0; current && guard < 10; guard++) {
+      const info: ClassInfo | undefined = this.classes.get(current);
+      const found = info?.constants?.[name];
+      if (found) return found.value;
+      current = info?.base ?? null;
+    }
+    return undefined;
+  }
+
   /** Field info for a dotted path like "objectives.kind" or "stats.critChance" (array indexes ignored). */
   describe(className: string, path: string): FieldInfo {
     const normalized = path.replace(/\[\d+\]/g, "");

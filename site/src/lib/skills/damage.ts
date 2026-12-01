@@ -206,10 +206,6 @@ type BasicAttack = {
 
 // PlayerCombat.cs as of 0.1.62: Sweep (melee combo, finisher, sword-stance falloff), BeltSwingInterval (swing timing, two-handed pace),
 // FireArrow and BeltRangedReady (bow), CastBolt and WandSecondTarget (wand). Line numbers drift every patch, so look these up by name.
-/** Sword, sword and shield, and greatsword combos hit 3 enemies: the second takes half, the third a quarter. */
-const SWORD_TARGET_SHARES = [1, 0.5, 0.25];
-/** Unarmed combos hit 2 enemies at full damage. */
-const UNARMED_TARGET_SHARES = [1, 1];
 
 export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
   if (stance === "Bow") {
@@ -229,7 +225,7 @@ export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
   return {
     label: stance === "TwoHanded" ? "greatsword" : stance === "Unarmed" ? "unarmed" : "sword",
     type: "Physical", ranged: false, hits: [hit(base), hit(base), hit(finisherBase)], splash: 0, splashTargets: 0,
-    targetShares: stance === "Unarmed" ? UNARMED_TARGET_SHARES : SWORD_TARGET_SHARES, cycleSeconds,
+    targetShares: stance === "Unarmed" ? c.unarmedTargetShares : c.swordTargetShares, cycleSeconds,
     note: stance === "Unarmed" ? "3-hit combo, hits up to 2 enemies" : "3-hit combo, hits up to 3 enemies (2nd 50%, 3rd 25%)",
   };
 }

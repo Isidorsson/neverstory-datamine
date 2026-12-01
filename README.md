@@ -57,7 +57,7 @@ datamine/
 
 The game updates itself on launch. After a patch, run `mine.ps1` again: the new version gets a new snapshot folder and is diffed against the last one automatically. To diff code, use `git diff --no-index snapshots/<old>/code snapshots/<new>/code`.
 
-Game data and the tuning values on the scene's `PlayerCombat` reach the site on their own. The planner's formulas are copied from client code, so the diff step warns when a client file the planner names (in `site/src/lib/skills/*.ts`) changed; check those by hand.
+Game data and the player's numbers reach the site on their own: the planner reads `PlayerCombat`, `PlayerStats` and `PlayerMana` from the scene, else the code defaults and `const` values that `schema.json` records. The rest of its formulas are copied from client code, so the diff step warns when a client file the planner names (in `site/src/lib/skills/*.ts`) changed; check those by hand.
 
 Tests: `cd tools; ..\.venv\Scripts\python -m unittest discover -s tests -t .`
 

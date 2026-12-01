@@ -18,10 +18,14 @@ export const versionEntrySchema = z.object({
 });
 export type VersionEntry = z.infer<typeof versionEntrySchema>;
 
+const literalSchema = z.union([z.number(), z.boolean()]);
+
 export const fieldSpecSchema = z.object({
   type: z.string(),
   tooltip: z.string().optional(),
   header: z.string().optional(),
+  /** The field's literal initializer in the client code, when it has one. */
+  default: literalSchema.optional(),
 });
 export type FieldSpec = z.infer<typeof fieldSpecSchema>;
 
@@ -29,7 +33,12 @@ export const typeSchemaSchema = z.object({
   enums: z.record(z.string(), z.object({ flags: z.boolean(), values: z.record(z.string(), z.string()) })),
   classes: z.record(
     z.string(),
-    z.object({ base: z.string().nullable(), fields: z.record(z.string(), fieldSpecSchema) }),
+    z.object({
+      base: z.string().nullable(),
+      fields: z.record(z.string(), fieldSpecSchema),
+      /** Numeric and bool `const` members: values the client never serializes, so no scene carries them. */
+      constants: z.record(z.string(), z.object({ type: z.string(), value: literalSchema })).optional(),
+    }),
   ),
 });
 export type TypeSchema = z.infer<typeof typeSchemaSchema>;

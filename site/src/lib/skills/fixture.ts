@@ -1,9 +1,40 @@
 // Test data for the skill planner: a two-tier warrior line with an attack, a two-hander attack, a buff and a passive.
 import { buildSnapshot, makeAssetCatalog } from "../model";
-import { typeInfo, versionEntry } from "../testing";
+import type { TypeSchema } from "../schemas";
+import { SCHEMA, versionEntry } from "../testing";
+import { TypeInfo } from "../typeinfo";
 import { loadSkillData, type SkillData } from "./data";
 
 type Rec = Record<string, unknown>;
+
+const defaults = (values: Record<string, number>) =>
+  Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { type: "float", default: value }]));
+const constants = (values: Record<string, number>) =>
+  Object.fromEntries(Object.entries(values).map(([name, value]) => [name, { type: "float", value }]));
+
+/** A client whose player classes carry code defaults, as schema.json records them. Scenes override these. */
+export const PLAYER_CLASSES: TypeSchema["classes"] = {
+  PlayerCombat: {
+    base: "MonoBehaviour",
+    fields: defaults({
+      beltAtkUnarmed: 6, beltAtkSword: 12, beltAtkTwoHand: 16, beltAtkBow: 15, beltAtkWand: 16,
+      beltBasicSword: 14, beltBasicBow: 14, beltBasicWand: 13, beltMeleeDamageScale: 0.52, beltMeleeSpeed: 0.95,
+      beltTapInterval: 0.5, beltFinisherInterval: 0.8, beltFinisherDamage: 1.4, beltTwoHandPace: 1.35,
+      beltBowTap: 1.25, beltWandTap: 1.6, beltSecondaryDamage: 0.5, beltWandSplashTargets: 2,
+    }),
+    constants: constants({ MeleeMaxTargets: 2, SwordMaxTargets: 3, SwordSecondaryShare: 0.5, SwordThirdShare: 0.25 }),
+  },
+  PlayerStats: {
+    base: "MonoBehaviour",
+    fields: defaults({
+      baseHealth: 110, healthPerLevel: 14, baseAttack: 6, attackPerLevel: 2, baseSpell: 6, spellPerLevel: 2,
+      baseDefense: 2, defensePerLevel: 1, baseCrit: 0.08, critDamage: 1.5, regenPer5: 0.03,
+    }),
+  },
+  PlayerMana: { base: "MonoBehaviour", fields: defaults({ baseMax: 60, perLevel: 5, regenInCombatPer5: 0.015, regenOutOfCombatPer5: 0.03 }) },
+};
+
+export const plannerTypeInfo = new TypeInfo({ ...SCHEMA, classes: { ...SCHEMA.classes, ...PLAYER_CLASSES } });
 
 export const skill = (id: string, fields: Record<string, unknown>) => ({ m_Name: `SK_${id}`, id, displayName: id, maxRank: 10, minCooldownFraction: 1, hits: 1, requiredLevel: 1, ...fields });
 
@@ -35,7 +66,7 @@ export function fixture(extra: Record<string, Rec[]> = {}): SkillData {
     entry: versionEntry("1"),
     data: records,
     scenes: [],
-    typeInfo,
+    typeInfo: plannerTypeInfo,
     assets: makeAssetCatalog(null, new Map()),
   });
   const data = loadSkillData(snapshot);

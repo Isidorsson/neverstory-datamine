@@ -3,10 +3,7 @@ import type { Build } from "./build";
 import { rankOf, resolveCharacter, skillsFor, weaponAllows, type Character } from "./character";
 import { attackRow, basicAttackRow, isAttack, manaLimitedDps, type DamageRow, type Target } from "./damage";
 import type { Skill, SkillData, StatusEffect } from "./data";
-import {
-  BASE_DEFENSE, BASE_HEALTH, BASE_MANA, clamp, cooldownAt, DEFENSE_PER_LEVEL, HEALTH_PER_LEVEL, MANA_PER_LEVEL,
-  MAX_MANA_SHIELD, MIN_DAMAGE_TAKEN, mitigation, MP_REGEN_IN_COMBAT, MP_REGEN_OUT_OF_COMBAT, perRank, REGEN_INTERVAL,
-} from "./formulas";
+import { clamp, cooldownAt, MAX_MANA_SHIELD, MIN_DAMAGE_TAKEN, mitigation, perRank, REGEN_INTERVAL } from "./formulas";
 
 export type Goal = "damage" | "survival" | "mana" | "recovery";
 
@@ -46,27 +43,28 @@ export function vitals(data: SkillData, character: Character): Vitals {
   const effects = character.activeEffects.map((a) => a.effect);
   const sum = (field: keyof StatusEffect) => effects.reduce((total, e) => total + (typeof e[field] === "number" ? e[field] : 0), 0);
   const passive = (field: string) => passives[field] ?? 0;
+  const base = data.constants.player;
 
-  const maxHp = (BASE_HEALTH + HEALTH_PER_LEVEL * levels + gearStats.health) * (1 + passive("hpPercent") / 100);
-  const maxMp = (BASE_MANA + MANA_PER_LEVEL * levels + gearStats.maxMana) * (1 + passive("mpPercent") / 100);
+  const maxHp = (base.baseHealth + base.healthPerLevel * levels + gearStats.health) * (1 + passive("hpPercent") / 100);
+  const maxMp = (base.baseMana + base.manaPerLevel * levels + gearStats.maxMana) * (1 + passive("mpPercent") / 100);
   const hpPassive = (maxHp * passive("hpPer5")) / 100;
   const mpPassive = (maxMp * passive("mpPer5")) / 100;
   const mpRegen = 1 + passive("mpRegenPercent") / 100;
   // PlayerStats.Update scales out-of-combat health regen by max *mana*; mirrored as the client has it.
-  const hpOutOfCombat = maxMp * data.constants.hpRegenPer5 * (1 + passive("hpRegenPercent") / 100);
+  const hpOutOfCombat = maxMp * base.hpRegenPer5 * (1 + passive("hpRegenPercent") / 100);
   const { hp: restHp, mp: restMp } = restPerTick(data, character, maxHp, maxMp);
   const buffHealing = sum("healthPerSecond");
 
   return {
     maxHp,
     maxMp,
-    defense: (BASE_DEFENSE + DEFENSE_PER_LEVEL * levels + gearStats.defense) * (1 + sum("defensePercent") / 100),
+    defense: (base.baseDefense + base.defensePerLevel * levels + gearStats.defense) * (1 + sum("defensePercent") / 100),
     damageTaken: Math.max(MIN_DAMAGE_TAKEN, 1 + sum("damageTakenPercent") / 100),
     manaShield: clamp(sum("manaShield") / 100, 0, MAX_MANA_SHIELD),
     hpPerSecondInCombat: hpPassive / REGEN_INTERVAL + buffHealing,
-    mpPerSecondInCombat: (maxMp * MP_REGEN_IN_COMBAT * mpRegen + mpPassive) / REGEN_INTERVAL,
+    mpPerSecondInCombat: (maxMp * base.mpRegenInCombat * mpRegen + mpPassive) / REGEN_INTERVAL,
     hpPerSecondResting: (hpPassive + hpOutOfCombat + restHp) / REGEN_INTERVAL + buffHealing,
-    mpPerSecondResting: (maxMp * MP_REGEN_OUT_OF_COMBAT * mpRegen + mpPassive + restMp) / REGEN_INTERVAL,
+    mpPerSecondResting: (maxMp * base.mpRegenOutOfCombat * mpRegen + mpPassive + restMp) / REGEN_INTERVAL,
   };
 }
 

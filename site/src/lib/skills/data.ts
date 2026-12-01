@@ -1,8 +1,9 @@
-// Typed views of the records the skill planner needs: skills, classes, buffs, gear and the player's weapon constants.
+// Typed views of the records the skill planner needs: skills, classes, buffs, gear and the player's combat numbers.
 // Records are untyped JSON, so every field is read through a defaulting accessor here and trusted after.
 import type { Entity, Snapshot } from "../model";
 import { parseRef } from "../refs";
-import { EMPTY_STATS, type DamageType, type StatBlock } from "./formulas";
+import type { TypeInfo } from "../typeinfo";
+import { EMPTY_STATS, type DamageType, type PlayerBase, type StatBlock } from "./formulas";
 
 export type SkillEffect = "Dash" | "Strike" | "Buff" | "Heal" | "Rest" | "Campfire" | "Shot" | "Passive" | "Taunt" | "Unknown";
 export type Stance = "Unarmed" | "Sword" | "SwordShield" | "TwoHanded" | "Bow" | "Wand";
@@ -71,9 +72,9 @@ export type StatusEffect = {
 export type Gear = { entity: Entity; slot: number; requiredLevel: number; classKey: string | null; weaponType: number; cosmetic: boolean; stats: StatBlock };
 
 /**
- * Side-view (belt) room combat numbers, read from the Player's PlayerCombat component in the scenes.
- * weaponBase: what a skill's "% weapon damage" is a percent of. Most of the rest describe basic attacks.
- * hpRegenPer5 comes from the same Player's PlayerStats: the serialized value, which overrides the code default.
+ * The client's combat numbers for the player, as the client gives them: the Player's components in the scenes
+ * (the serialized values the game runs with), else the code defaults recorded in the schema.
+ * weaponBase: what a skill's "% weapon damage" is a percent of. Most of the rest describe side-view (belt) basic attacks.
  */
 export type CombatConstants = {
   weaponBase: Record<Stance, number>;
@@ -90,28 +91,15 @@ export type CombatConstants = {
   wandTap: number;
   secondaryDamage: number;
   wandSplashTargets: number;
-  /** Share of max mana regained as health per regen tick out of combat (PlayerStats.regenPer5). */
-  hpRegenPer5: number;
+  /** Share of each sword-stance swing's damage per enemy hit, nearest first; its length is the target cap. */
+  swordTargetShares: number[];
+  /** The same for unarmed swings. */
+  unarmedTargetShares: number[];
+  player: PlayerBase;
 };
 
-// The belt* field defaults on PlayerCombat.cs and PlayerStats.regenPer5, used when no scene carries the components.
-const DEFAULT_CONSTANTS: CombatConstants = {
-  weaponBase: { Unarmed: 6, Sword: 12, SwordShield: 12, TwoHanded: 16, Bow: 15, Wand: 16 },
-  basicSword: 14,
-  basicBow: 14,
-  basicWand: 13,
-  meleeDamageScale: 0.52,
-  meleeSpeed: 0.95,
-  tapInterval: 0.5,
-  finisherInterval: 0.8,
-  finisherDamage: 1.4,
-  twoHandPace: 1.35,
-  bowTap: 1.25,
-  wandTap: 1.6,
-  secondaryDamage: 0.5,
-  wandSplashTargets: 2,
-  hpRegenPer5: 0.03,
-};
+/** The Player's components that carry combat numbers, as a scene stores them. */
+export type PlayerComponents = Partial<Record<"PlayerCombat" | "PlayerStats" | "PlayerMana", Record<string, unknown>>>;
 
 export type SkillData = {
   skills: Skill[];
@@ -229,44 +217,91 @@ function toGear(entity: Entity): Gear {
   };
 }
 
-export function readConstants(combat: Record<string, unknown>, stats: Record<string, unknown> = {}): CombatConstants {
-  const d = DEFAULT_CONSTANTS;
-  const base = d.weaponBase;
-  const sword = num(combat.beltAtkSword, base.Sword);
+export function readConstants(scene: PlayerComponents, typeInfo: TypeInfo): CombatConstants {
+  const value = (component: keyof PlayerComponents, field: string) =>
+    clientNumber(scene[component]?.[field] ?? typeInfo.fieldDefault(component, field), `${component}.${field}`);
+  const combat = (field: string) => value("PlayerCombat", field);
+  const sword = combat("beltAtkSword");
   return {
     weaponBase: {
-      Unarmed: num(combat.beltAtkUnarmed, base.Unarmed),
+      Unarmed: combat("beltAtkUnarmed"),
       Sword: sword,
       SwordShield: sword,
-      TwoHanded: num(combat.beltAtkTwoHand, base.TwoHanded),
-      Bow: num(combat.beltAtkBow, base.Bow),
-      Wand: num(combat.beltAtkWand, base.Wand),
+      TwoHanded: combat("beltAtkTwoHand"),
+      Bow: combat("beltAtkBow"),
+      Wand: combat("beltAtkWand"),
     },
-    basicSword: num(combat.beltBasicSword, d.basicSword),
-    basicBow: num(combat.beltBasicBow, d.basicBow),
-    basicWand: num(combat.beltBasicWand, d.basicWand),
-    meleeDamageScale: num(combat.beltMeleeDamageScale, d.meleeDamageScale),
-    meleeSpeed: num(combat.beltMeleeSpeed, d.meleeSpeed),
-    tapInterval: num(combat.beltTapInterval, d.tapInterval),
-    finisherInterval: num(combat.beltFinisherInterval, d.finisherInterval),
-    finisherDamage: num(combat.beltFinisherDamage, d.finisherDamage),
-    twoHandPace: num(combat.beltTwoHandPace, d.twoHandPace),
-    bowTap: num(combat.beltBowTap, d.bowTap),
-    wandTap: num(combat.beltWandTap, d.wandTap),
-    secondaryDamage: num(combat.beltSecondaryDamage, d.secondaryDamage),
-    wandSplashTargets: num(combat.beltWandSplashTargets, d.wandSplashTargets),
-    hpRegenPer5: num(stats.regenPer5, d.hpRegenPer5),
+    basicSword: combat("beltBasicSword"),
+    basicBow: combat("beltBasicBow"),
+    basicWand: combat("beltBasicWand"),
+    meleeDamageScale: combat("beltMeleeDamageScale"),
+    meleeSpeed: combat("beltMeleeSpeed"),
+    tapInterval: combat("beltTapInterval"),
+    finisherInterval: combat("beltFinisherInterval"),
+    finisherDamage: combat("beltFinisherDamage"),
+    twoHandPace: combat("beltTwoHandPace"),
+    bowTap: combat("beltBowTap"),
+    wandTap: combat("beltWandTap"),
+    secondaryDamage: combat("beltSecondaryDamage"),
+    wandSplashTargets: combat("beltWandSplashTargets"),
+    ...meleeTargetShares(typeInfo),
+    player: readPlayerBase(value),
   };
 }
 
+function readPlayerBase(value: (component: keyof PlayerComponents, field: string) => number): PlayerBase {
+  const stats = (field: string) => value("PlayerStats", field);
+  const mana = (field: string) => value("PlayerMana", field);
+  return {
+    baseHealth: stats("baseHealth"),
+    healthPerLevel: stats("healthPerLevel"),
+    baseAttack: stats("baseAttack"),
+    attackPerLevel: stats("attackPerLevel"),
+    baseSpell: stats("baseSpell"),
+    spellPerLevel: stats("spellPerLevel"),
+    baseDefense: stats("baseDefense"),
+    defensePerLevel: stats("defensePerLevel"),
+    baseCrit: stats("baseCrit"),
+    critDamage: stats("critDamage"),
+    hpRegenPer5: stats("regenPer5"),
+    baseMana: mana("baseMax"),
+    manaPerLevel: mana("perLevel"),
+    mpRegenInCombat: mana("regenInCombatPer5"),
+    mpRegenOutOfCombat: mana("regenOutOfCombatPer5"),
+  };
+}
+
+/**
+ * PlayerCombat consts, which no scene carries: every melee basic hits MeleeMaxTargets enemies at full damage.
+ * Clients with SwordMaxTargets (0.1.56 on) let sword stances hit that many, the second and third taking a share.
+ */
+function meleeTargetShares(typeInfo: TypeInfo): Pick<CombatConstants, "swordTargetShares" | "unarmedTargetShares"> {
+  const constant = (name: string) => typeInfo.constant("PlayerCombat", name);
+  const required = (name: string) => clientNumber(constant(name), `PlayerCombat.${name}`);
+  const unarmed = Array.from({ length: required("MeleeMaxTargets") }, () => 1);
+  if (constant("SwordMaxTargets") === undefined) return { swordTargetShares: unarmed, unarmedTargetShares: unarmed };
+  const shares = [1, required("SwordSecondaryShare"), required("SwordThirdShare")];
+  const swordTargetShares = Array.from({ length: required("SwordMaxTargets") }, (_, i) => shares[Math.min(i, shares.length - 1)] ?? 1);
+  return { swordTargetShares, unarmedTargetShares: unarmed };
+}
+
 function findConstants(snapshot: Snapshot): CombatConstants {
+  return readConstants(playerComponents(snapshot), snapshot.typeInfo);
+}
+
+function playerComponents(snapshot: Snapshot): PlayerComponents {
   for (const scene of snapshot.scenes) {
     for (const placed of scene.placed) {
-      const combat = placed.components.PlayerCombat;
-      if (combat && typeof combat.beltAtkSword === "number") return readConstants(combat, placed.components.PlayerStats ?? {});
+      if (typeof placed.components.PlayerCombat?.beltAtkSword === "number") return placed.components;
     }
   }
-  return readConstants({});
+  return {};
+}
+
+/** A combat number the planner cannot do without: missing means the miner or the client changed, so stop loudly. */
+function clientNumber(value: unknown, name: string): number {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  throw new Error(`Skill planner: no ${name} in the scene or the client defaults (schema.json)`);
 }
 
 /** Gear stores the class as its id ("warrior"); classes are keyed by asset name ("CLS_warrior"). */
