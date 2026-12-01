@@ -1,0 +1,69 @@
+{
+  "data": {},
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.beltSecondaryDamage": [
+          1.0,
+          0.75
+        ],
+        "PlayerCombat.beltWandSplashTargets": [
+          2,
+          1
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/GameAudio.cs",
+      "status": "changed",
+      "added": 89,
+      "removed": 16
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyController.cs",
+      "status": "changed",
+      "added": 17,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerSkills.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/SessionLog.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/EnchantingWindow.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/GameHud.cs",
+      "status": "changed",
+      "added": 20,
+      "removed": 8
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudWindows.cs",
+      "status": "changed",
+      "added": 9,
+      "removed": 12
+    }
+  ]
+}
