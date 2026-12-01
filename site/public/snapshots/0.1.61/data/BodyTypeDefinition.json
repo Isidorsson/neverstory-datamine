@@ -1,0 +1,99 @@
+[
+  {
+    "m_Name": "BT_female",
+    "id": "female",
+    "displayName": "Female",
+    "bodyModel": "GameObject:V6_Body_Model",
+    "bodyRendererName": "ChibiBody",
+    "skinAlbedo": "Texture2D:T_V6_Skin_Baked",
+    "skinNormal": "Texture2D:T_V6_Skin_Normal",
+    "skinSurface": "Texture2D:T_V6_Skin_Surface",
+    "eyes": "MonoBehaviour:FF_V6_Eyes",
+    "mouth": "MonoBehaviour:FF_V6_Mouth",
+    "defaultHairColor": {
+      "r": 0.7058823704719543,
+      "g": 0.5882353186607361,
+      "b": 0.9019607901573181,
+      "a": 1.0
+    },
+    "defaultEyeColor": {
+      "r": 0.5176470875740051,
+      "g": 0.3607843220233917,
+      "b": 0.7843137383460999,
+      "a": 1.0
+    },
+    "startingEquipment": [
+      "MonoBehaviour:EQ_V6_HairLong"
+    ],
+    "baseLayers": [],
+    "hairStyles": [
+      "MonoBehaviour:EQ_V6_HairLong",
+      "MonoBehaviour:EQ_V6_HairBraids",
+      "MonoBehaviour:EQ_V6_HairSpiky",
+      "MonoBehaviour:EQ_V6_HairPonytail",
+      "MonoBehaviour:EQ_V6_HairShort",
+      "MonoBehaviour:EQ_V6_HairLongFringe"
+    ],
+    "beardStyles": [],
+    "eyeStyles": [
+      "MonoBehaviour:FF_V6_female_cool",
+      "MonoBehaviour:FF_V6_female_gentle",
+      "MonoBehaviour:FF_V6_female_bright",
+      "MonoBehaviour:FF_V6_female_composed",
+      "MonoBehaviour:FF_V6_Eyes"
+    ],
+    "retiredFaces": [],
+    "_asset": "resources.assets#3396"
+  },
+  {
+    "m_Name": "BT_male",
+    "id": "male",
+    "displayName": "Male",
+    "bodyModel": "GameObject:V6_Body_Model",
+    "bodyRendererName": "ChibiBody",
+    "skinAlbedo": "Texture2D:T_V6_Skin_Baked",
+    "skinNormal": "Texture2D:T_V6_Skin_Normal",
+    "skinSurface": "Texture2D:T_V6_Skin_Surface",
+    "eyes": "MonoBehaviour:FF_V6_Eyes",
+    "mouth": "MonoBehaviour:FF_V6_Mouth",
+    "defaultHairColor": {
+      "r": 0.2705880105495453,
+      "g": 0.3294120132923126,
+      "b": 0.5803920030593872,
+      "a": 1.0
+    },
+    "defaultEyeColor": {
+      "r": 0.17647099494934082,
+      "g": 0.2666670083999634,
+      "b": 0.6431369781494141,
+      "a": 1.0
+    },
+    "startingEquipment": [
+      "MonoBehaviour:EQ_V6_Hair"
+    ],
+    "baseLayers": [],
+    "hairStyles": [
+      "MonoBehaviour:EQ_V6_Hair",
+      "MonoBehaviour:EQ_V6_HairLong",
+      "MonoBehaviour:EQ_V6_HairSpiky",
+      "MonoBehaviour:EQ_V6_HairPonytail",
+      "MonoBehaviour:EQ_V6_HairShort",
+      "MonoBehaviour:EQ_V6_HairLongFringe"
+    ],
+    "beardStyles": [
+      "MonoBehaviour:EQ_V6_BeardShort",
+      "MonoBehaviour:EQ_V6_BeardLong"
+    ],
+    "eyeStyles": [
+      "MonoBehaviour:FF_V6_Eyes",
+      "MonoBehaviour:FF_V6_male_steadfast",
+      "MonoBehaviour:FF_V6_male_square",
+      "MonoBehaviour:FF_V6_male_daydream",
+      "MonoBehaviour:FF_V6_female_composed"
+    ],
+    "retiredFaces": [
+      "MonoBehaviour:FF_V6_male_kind"
+    ],
+    "_asset": "sharedassets0.assets#7479"
+  }
+]

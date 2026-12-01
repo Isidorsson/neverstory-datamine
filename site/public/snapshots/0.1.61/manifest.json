@@ -1,0 +1,77 @@
+{
+  "game": {
+    "client_version": "0.1.61",
+    "unity_version": "6000.6.2f1",
+    "build_guid": "5b5734c694834920b88762ae212f2136"
+  },
+  "steps": {
+    "code": {
+      "finished_at": "2026-12-01T18:06:26+00:00",
+      "assembly": "DesertRPG.Runtime.dll",
+      "files": 401
+    },
+    "schema": {
+      "finished_at": "2026-12-01T18:06:27+00:00",
+      "enums": 50,
+      "classes": 466
+    },
+    "data": {
+      "finished_at": "2026-12-01T18:06:28+00:00",
+      "types": {
+        "BodyTypeDefinition": 2,
+        "ClassDefinition": 4,
+        "ConsumableDefinition": 6,
+        "CornerVignette": 4,
+        "CornerVignetteFeature": 1,
+        "DialogueDefinition": 15,
+        "EnemyDefinition": 10,
+        "EquipmentDefinition": 87,
+        "FaceFeatureDefinition": 18,
+        "HudSkin": 1,
+        "ItemDefinition": 13,
+        "LootTable": 9,
+        "NpcDefinition": 16,
+        "OnlineCatalog": 1,
+        "PetDefinition": 9,
+        "QuestDefinition": 44,
+        "RegionMapDefinition": 1,
+        "RoomDefinition": 20,
+        "ShopDefinition": 3,
+        "SkillDefinition": 18,
+        "StatusEffectDefinition": 10,
+        "TiltShift": 4,
+        "TiltShiftFeature": 1,
+        "TimeOfDayProfile": 1,
+        "TitleDefinition": 1,
+        "UiSkin": 1,
+        "VolumetricLight": 5,
+        "VolumetricLightFeature": 1
+      },
+      "failed_types": {}
+    },
+    "scenes": {
+      "finished_at": "2026-12-01T18:06:31+00:00",
+      "scenes": 21
+    },
+    "assets": {
+      "finished_at": "2026-12-01T18:09:05+00:00",
+      "exported": {
+        "fonts": 6,
+        "meshes": 454,
+        "sprites": 239,
+        "text": 8,
+        "textures": 697
+      },
+      "errors": 0
+    },
+    "diff-from-0.1.60": {
+      "finished_at": "2026-12-01T18:09:09+00:00",
+      "types_changed": 8,
+      "added": 4,
+      "removed": 0,
+      "changed": 44,
+      "settings_changed": 21,
+      "code_files_changed": 40
+    }
+  }
+}
