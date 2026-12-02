@@ -96,11 +96,16 @@ function skillDamage(character: Character, skill: Skill, constants: CombatConsta
     build.belt && skill.damagePercent > 0
       ? Math.max(1, roundToInt((constants.weaponBase[stance] * skill.damagePercent) / 100))
       : skill.damage;
-  const basePerHit = raw * (build.rankPower ? rankPower(rank) : 1);
+  const rankScale = build.rankPower ? rankPower(rank) : 1;
+  const basePerHit = raw * rankScale;
   const power = powerFor(stats, skill.damageType, skill.effect === "Shot");
   const perHit = expectedHit(basePerHit, power, stats) * mitigation(target.defense, build.level, skill.damageType);
-  const targetsHit = Math.min(build.targets, targetCap(skill, build.belt ? BELT_SKILL_TARGETS : Number.POSITIVE_INFINITY));
-  const perCast = perHit * skill.hits * targetsHit;
+  const targetsHit = Math.min(build.targets, targetCap(skill, areaCapOf(build.belt)));
+  // PlayerCombat.SplashNear rounds the share of the unranked hit.
+  const splashBase = Math.max(1, roundToInt(raw * constants.secondaryDamage)) * rankScale;
+  const splashHit = expectedHit(splashBase, power, stats) * mitigation(target.defense, build.level, skill.damageType);
+  const splashed = Math.min(Math.max(0, build.targets - targetsHit), splashCount(skill, build.belt, constants));
+  const perCast = (perHit * targetsHit + splashHit * splashed) * skill.hits;
   const cooldown = cooldownAt(skill, rank, stats.cooldownReduction);
   return {
     basePerHit,
@@ -122,6 +127,21 @@ export function targetCap(skill: Skill, areaCap: number): number {
   if (skill.explosionRadius > 0) return skill.maxTargets > 0 ? skill.maxTargets : MAX_BURST_TARGETS;
   if (skill.pierce > 0) return Math.max(1, skill.maxTargets);
   return 1;
+}
+
+/** How many more enemies each hit splashes to. Only side-view rooms splash (PlayerCombat.ClawStrike). */
+function splashCount(skill: Skill, belt: boolean, constants: CombatConstants): number {
+  if (!belt || !skill.splashesLikeBolt) return 0;
+  return skill.splashTargets > 0 ? skill.splashTargets : constants.wandSplashTargets;
+}
+
+function areaCapOf(belt: boolean): number {
+  return belt ? BELT_SKILL_TARGETS : Number.POSITIVE_INFINITY;
+}
+
+/** Enemies one cast can damage: those it hits plus those it splashes to. */
+export function reachCap(skill: Skill, belt: boolean, constants: CombatConstants): number {
+  return targetCap(skill, areaCapOf(belt)) + splashCount(skill, belt, constants);
 }
 
 type CastRate = Pick<DamageRow, "perCooldown" | "perCast" | "manaCost" | "cooldown">;
@@ -204,8 +224,8 @@ type BasicAttack = {
   note: string;
 };
 
-// PlayerCombat.cs as of 0.1.62: Sweep (melee combo, finisher, sword-stance falloff), BeltSwingInterval (swing timing, two-handed pace),
-// FireArrow and BeltRangedReady (bow), CastBolt and WandSecondTarget (wand). Line numbers drift every patch, so look these up by name.
+// PlayerCombat.cs as of 0.1.65: Sweep (melee combo, finisher, sword-stance falloff), BeltSwingInterval (swing timing, two-handed pace),
+// FireArrow and BeltRangedReady (bow), CastBolt, WandSecondTarget and SplashNear (wand). Line numbers drift every patch, so look these up by name.
 
 export function basicAttack(stance: Stance, c: CombatConstants): BasicAttack {
   if (stance === "Bow") {

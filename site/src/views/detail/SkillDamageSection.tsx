@@ -2,9 +2,8 @@
 import { useState } from "react";
 import { MAX_TARGETS, serializeBuild, type GearMode } from "../../lib/skills/build";
 import { compareAttacks, damageByRank, placeOf, standings, valueAt, type AttackLine, type CompareSettings, type Metric } from "../../lib/skills/compare";
-import { isAttack, targetCap, targetFromRecord } from "../../lib/skills/damage";
+import { isAttack, reachCap, targetFromRecord } from "../../lib/skills/damage";
 import { loadSkillData, type Skill, type SkillData } from "../../lib/skills/data";
-import { BELT_SKILL_TARGETS } from "../../lib/skills/formulas";
 import { skillBuild, type EnemyCountRow } from "../../lib/skills/skillDamage";
 import type { Entity } from "../../lib/model";
 import { useApp } from "../../ui/context";
@@ -36,7 +35,7 @@ function SkillDamage({ data, skill }: { data: SkillData; skill: Skill }) {
     belt: true,
     target: null,
     rankPower: true,
-    enemies: Math.min(MAX_TARGETS, targetCap(skill, BELT_SKILL_TARGETS)),
+    enemies: Math.min(MAX_TARGETS, reachCap(skill, true, data.constants)),
   }));
   const [metric, setMetric] = useState<Metric>("perSecond");
   const set = (patch: Partial<Options>) => setOptions({ ...options, ...patch });

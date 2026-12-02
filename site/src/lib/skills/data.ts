@@ -29,6 +29,10 @@ export type Skill = {
   requiredLevel: number;
   weapons: number[];
   maxTargets: number;
+  /** Side-view rooms: each hit also lands on the nearest enemies around its victim, as the wand bolt does. */
+  splashesLikeBolt: boolean;
+  /** How many enemies each hit splashes to; 0 means the wand bolt's count. */
+  splashTargets: number;
   pierce: number;
   explosionRadius: number;
   reach: number;
@@ -159,6 +163,8 @@ function toSkill(entity: Entity): Skill {
     requiredLevel: num(r.requiredLevel, 1),
     weapons: numbers(r.requiredWeapons),
     maxTargets: num(r.maxTargets),
+    splashesLikeBolt: num(r.splashesLikeBolt) > 0,
+    splashTargets: num(r.splashTargets),
     pierce: num(r.pierce),
     explosionRadius: num(r.explosionRadius),
     reach: num(r.reach),

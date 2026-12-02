@@ -222,6 +222,14 @@ describe("support and tooltips", () => {
     expect(nextPointLines(slash, 1, data)[0]).toBe("+16% weapon damage");
     expect(nextPointLines(slash, 10, data)).toEqual([]);
   });
+  test("a splashing skill names the enemies beside its target, as SkillText does: 1 when no count is set", () => {
+    const data = fixture({ SkillDefinition: [skill("claw", { effect: 6, damagePercent: 60, splashesLikeBolt: 1, splashTargets: 2 })] });
+    const claw = data.skills.find((s) => s.id === "claw");
+    if (!claw) throw new Error("fixture");
+    expect(skillLines(claw, 1, data)).toContain("each hit also strikes 2 enemies beside it");
+    expect(skillLines({ ...claw, splashTargets: 0 }, 1, data)).toContain("each hit also strikes 1 enemy beside it");
+    expect(skillLines({ ...claw, splashesLikeBolt: false }, 1, data).join()).not.toContain("beside it");
+  });
   test("per-5-second passives are a share of max HP and MP", () => {
     const data = fixture({ SkillDefinition: [skill("tough", { effect: 7, passive: { hpPer5: 0.4, mpPer5: 0.3 } })] });
     const tough = data.skills.find((s) => s.id === "tough");

@@ -42,6 +42,7 @@ export function skillLines(skill: Skill, rank: number, data: SkillData): string[
     if (skill.effect === "Strike" && skill.reach > 0) lines.push(`${formatNumber(round2(skill.reach))} m reach`);
     if (skill.slowPercent > 0) lines.push(`slows ${formatNumber(round2(skill.slowPercent))}% for ${formatNumber(round2(skill.slowTime))} s`);
     if (skill.explosionRadius > 0) lines.push(`${formatNumber(round2(skill.explosionRadius))} m burst`);
+    if (skill.splashesLikeBolt) lines.push(`each hit also strikes ${Math.max(1, skill.splashTargets)} ${skill.splashTargets > 1 ? "enemies" : "enemy"} beside it`);
     if (skill.stunTime > 0) lines.push(`stuns for ${formatNumber(round2(skill.stunTime))} s`);
   }
   if (skill.effect === "Buff" || skill.statusEffectKey) {

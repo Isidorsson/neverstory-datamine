@@ -1,9 +1,8 @@
 // One attack skill's damage against 1 to MAX_TARGETS enemies, for the skill's own page: no build needed, just a level and rank.
 import { DEFAULT_BUILD, MAX_TARGETS, type Build, type GearMode } from "./build";
 import { availableWeapons, lineageOf, playableClasses, resolveCharacter, weaponAllows } from "./character";
-import { attackRow, targetCap, type DamageRow, type Target } from "./damage";
+import { attackRow, reachCap, type DamageRow, type Target } from "./damage";
 import type { GameClass, Skill, SkillData } from "./data";
-import { BELT_SKILL_TARGETS } from "./formulas";
 
 export type SkillDamageOptions = { level: number; rank: number; gear: GearMode; belt: boolean; target: string | null };
 
@@ -12,7 +11,7 @@ export type EnemyCountRow = { enemies: number; perCast: number; perSecond: numbe
 export type SkillDamageTable = {
   /** The skill against one enemy: per hit, hits, cooldown and mana. */
   single: DamageRow;
-  /** Most enemies one cast hits; Infinity when it hits everyone in reach. */
+  /** Most enemies one cast damages, splash included; Infinity when it hits everyone in reach. */
   cap: number;
   rows: EnemyCountRow[];
 };
@@ -45,7 +44,7 @@ export function damageByEnemies(data: SkillData, build: Build, skill: Skill, tar
     const row = rowAt(i + 1);
     return { enemies: i + 1, perCast: row.perCast, perSecond: row.perCooldown };
   });
-  return { single, cap: targetCap(skill, build.belt ? BELT_SKILL_TARGETS : Number.POSITIVE_INFINITY), rows };
+  return { single, cap: reachCap(skill, build.belt, data.constants), rows };
 }
 
 function classFor(data: SkillData, skill: Skill): GameClass | undefined {

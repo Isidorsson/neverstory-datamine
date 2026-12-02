@@ -49,6 +49,31 @@ describe("damage by enemies", () => {
     expect(freeTable.rows[0]?.perCast).toBeGreaterThan(0);
     expect(freeTable.rows[7]?.perCast).toBeCloseTo((freeTable.rows[0]?.perCast ?? 0) * 8);
   });
+  test("a skill that splashes like the wand bolt adds its rounded share per enemy, in side-view rooms only", () => {
+    const clawSkill = (fields: Record<string, unknown>) =>
+      skill("claw", { requiredClass: "MonoBehaviour:CLS_warrior", effect: 6, damage: 30, damagePercent: 60, hits: 2, cooldown: 5, requiredWeapons: [1], splashesLikeBolt: 1, ...fields });
+    const tableOf = (fields: Record<string, unknown>, belt: boolean) => {
+      const clawData = fixture({ SkillDefinition: [clawSkill(fields)] });
+      const claw = clawData.skills.find((s) => s.id === "claw");
+      const build = claw && skillBuild(clawData, claw, { ...options, rank: 3, belt });
+      if (!claw || !build) throw new Error("no build");
+      const table = damageByEnemies(clawData, build, claw, { defense: 0 });
+      const one = table.rows[0]?.perCast ?? 0;
+      return { cap: table.cap, ratios: table.rows.map((r) => r.perCast / one) };
+    };
+    // Sword 12 at 60% is a hit of 7; SplashNear deals RoundToInt(7 * 0.5) = 4 to each splashed enemy.
+    const side = tableOf({ splashTargets: 1 }, true);
+    expect(side.cap).toBe(2);
+    expect(side.ratios[1]).toBeCloseTo(11 / 7);
+    expect(side.ratios[7]).toBeCloseTo(11 / 7);
+    // 0 splash targets falls back to beltWandSplashTargets (2).
+    const fallback = tableOf({ splashTargets: 0 }, true);
+    expect(fallback.cap).toBe(3);
+    expect(fallback.ratios[7]).toBeCloseTo(15 / 7);
+    const free = tableOf({ splashTargets: 2 }, false);
+    expect(free.cap).toBe(1);
+    expect(free.ratios[7]).toBeCloseTo(1);
+  });
   test("the target's defense comes from its record", () => {
     expect(targetFromRecord({ defense: 20, level: 15, attackDamage: 102 })).toEqual({ defense: 20, level: 15, attackDamage: 102 });
     expect(targetFromRecord(undefined)).toEqual({ defense: 0, level: undefined, attackDamage: undefined });
