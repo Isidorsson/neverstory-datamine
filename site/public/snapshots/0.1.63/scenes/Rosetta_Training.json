@@ -1,0 +1,1724 @@
+{
+  "scene": "Rosetta_Training",
+  "file": "level4",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_Training.unity",
+  "object_count": 922,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "characterSunRim": 1.100000023841858,
+          "characterSunRimWidth": 0.30000001192092896,
+          "characterLampRim": 1.2000000476837158,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 50.0,
+          "cloudStrength": 0.4000000059604645,
+          "cloudCoverage": 0.550000011920929,
+          "cloudSoftness": 0.25,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/Exits/Exit_right",
+      "active": true,
+      "position": [
+        14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "right",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Distance/Depth trees (replaces painted fill)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "DepthTreesOf": {
+          "card": "GameObject:Painted background"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        23.443,
+        0.255,
+        -7.651
+      ],
+      "rotation": [
+        0.0,
+        0.8706,
+        0.0,
+        -0.4919
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -23.748,
+        0.164,
+        -7.526
+      ],
+      "rotation": [
+        0.0,
+        0.499,
+        0.0,
+        0.8666
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -2.286,
+        0.245,
+        -7.406
+      ],
+      "rotation": [
+        0.0,
+        0.8994,
+        0.0,
+        0.4372
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -12.942,
+        0.103,
+        -7.813
+      ],
+      "rotation": [
+        0.0,
+        0.7451,
+        0.0,
+        -0.6669
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        8.113,
+        0.287,
+        -7.589
+      ],
+      "rotation": [
+        0.0,
+        0.5304,
+        0.0,
+        -0.8478
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -28.242,
+        0.167,
+        -7.491
+      ],
+      "rotation": [
+        0.0,
+        0.89,
+        0.0,
+        -0.456
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -18.013,
+        0.252,
+        -7.786
+      ],
+      "rotation": [
+        0.0,
+        0.2561,
+        0.0,
+        0.9667
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        39.295,
+        0.279,
+        -7.677
+      ],
+      "rotation": [
+        0.0,
+        0.4061,
+        0.0,
+        -0.9138
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        18.033,
+        0.297,
+        -7.691
+      ],
+      "rotation": [
+        0.0,
+        0.6131,
+        0.0,
+        0.79
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        28.95,
+        0.246,
+        -7.673
+      ],
+      "rotation": [
+        0.0,
+        0.243,
+        0.0,
+        0.97
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -33.487,
+        0.187,
+        -7.814
+      ],
+      "rotation": [
+        0.0,
+        0.4653,
+        0.0,
+        0.8851
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        2.927,
+        0.144,
+        -7.574
+      ],
+      "rotation": [
+        0.0,
+        0.0845,
+        0.0,
+        0.9964
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        33.469,
+        0.279,
+        -7.513
+      ],
+      "rotation": [
+        0.0,
+        0.8622,
+        0.0,
+        0.5066
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        -7.934,
+        0.216,
+        -7.642
+      ],
+      "rotation": [
+        0.0,
+        0.401,
+        0.0,
+        -0.9161
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush",
+      "active": true,
+      "position": [
+        13.246,
+        0.284,
+        -7.66
+      ],
+      "rotation": [
+        0.0,
+        0.2758,
+        0.0,
+        0.9612
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        16.424,
+        0.05,
+        -7.245
+      ],
+      "rotation": [
+        0.0,
+        0.4188,
+        0.0,
+        0.9081
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        16.355,
+        0.05,
+        -7.17
+      ],
+      "rotation": [
+        0.0,
+        0.7183,
+        0.0,
+        0.6958
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        9.796,
+        0.05,
+        -7.384
+      ],
+      "rotation": [
+        0.0,
+        0.3134,
+        0.0,
+        0.9496
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        14.423,
+        0.05,
+        -7.232
+      ],
+      "rotation": [
+        0.0,
+        0.0026,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        12.066,
+        0.05,
+        -7.286
+      ],
+      "rotation": [
+        0.0,
+        0.6982,
+        0.0,
+        -0.7159
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -9.12,
+        0.05,
+        -7.12
+      ],
+      "rotation": [
+        0.0,
+        0.1417,
+        0.0,
+        0.9899
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -14.483,
+        0.05,
+        -7.415
+      ],
+      "rotation": [
+        0.0,
+        0.5927,
+        0.0,
+        0.8054
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        24.976,
+        0.05,
+        -7.209
+      ],
+      "rotation": [
+        0.0,
+        0.8033,
+        0.0,
+        -0.5956
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -6.451,
+        0.05,
+        -7.236
+      ],
+      "rotation": [
+        0.0,
+        0.7708,
+        0.0,
+        -0.6371
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -16.707,
+        0.05,
+        -7.133
+      ],
+      "rotation": [
+        0.0,
+        0.5232,
+        0.0,
+        -0.8522
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -14.108,
+        0.05,
+        -7.176
+      ],
+      "rotation": [
+        0.0,
+        0.4568,
+        0.0,
+        0.8896
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -22.057,
+        0.05,
+        -7.352
+      ],
+      "rotation": [
+        0.0,
+        0.8693,
+        0.0,
+        -0.4943
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        4.351,
+        0.05,
+        -7.217
+      ],
+      "rotation": [
+        0.0,
+        0.2156,
+        0.0,
+        0.9765
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        4.385,
+        0.05,
+        -7.404
+      ],
+      "rotation": [
+        0.0,
+        0.5924,
+        0.0,
+        -0.8056
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        27.508,
+        0.05,
+        -7.433
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        -0.0023
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        40.866,
+        0.05,
+        -7.412
+      ],
+      "rotation": [
+        0.0,
+        0.9869,
+        0.0,
+        -0.1615
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        31.941,
+        0.05,
+        -7.134
+      ],
+      "rotation": [
+        0.0,
+        0.0298,
+        0.0,
+        -0.9996
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -16.481,
+        0.05,
+        -7.067
+      ],
+      "rotation": [
+        0.0,
+        0.8833,
+        0.0,
+        -0.4687
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -0.977,
+        0.05,
+        -7.389
+      ],
+      "rotation": [
+        0.0,
+        0.9955,
+        0.0,
+        0.095
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -34.874,
+        0.05,
+        -7.416
+      ],
+      "rotation": [
+        0.0,
+        0.6237,
+        0.0,
+        -0.7817
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        -29.35,
+        0.05,
+        -7.328
+      ],
+      "rotation": [
+        0.0,
+        0.9952,
+        0.0,
+        0.0982
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Front bush (small)",
+      "active": true,
+      "position": [
+        34.75,
+        0.05,
+        -7.315
+      ],
+      "rotation": [
+        0.0,
+        0.0081,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        0.347,
+        -0.05,
+        -7.33
+      ],
+      "rotation": [
+        0.0,
+        0.8615,
+        0.0,
+        0.5078
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        15.173,
+        -0.05,
+        -7.634
+      ],
+      "rotation": [
+        0.0,
+        0.977,
+        0.0,
+        -0.2134
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        30.939,
+        -0.05,
+        -7.341
+      ],
+      "rotation": [
+        0.0,
+        0.972,
+        0.0,
+        0.2348
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        -31.315,
+        -0.05,
+        -7.639
+      ],
+      "rotation": [
+        0.0,
+        0.0753,
+        0.0,
+        -0.9972
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        41.349,
+        -0.05,
+        -7.245
+      ],
+      "rotation": [
+        0.0,
+        0.941,
+        0.0,
+        0.3385
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        -21.057,
+        -0.05,
+        -7.535
+      ],
+      "rotation": [
+        0.0,
+        0.5415,
+        0.0,
+        0.8407
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        5.155,
+        -0.05,
+        -7.264
+      ],
+      "rotation": [
+        0.0,
+        0.5918,
+        0.0,
+        0.8061
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        10.943,
+        -0.05,
+        -7.212
+      ],
+      "rotation": [
+        0.0,
+        0.6792,
+        0.0,
+        -0.734
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        20.398,
+        -0.05,
+        -7.209
+      ],
+      "rotation": [
+        0.0,
+        0.3563,
+        0.0,
+        0.9344
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        26.285,
+        -0.05,
+        -7.486
+      ],
+      "rotation": [
+        0.0,
+        0.7677,
+        0.0,
+        0.6408
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        35.833,
+        -0.05,
+        -7.217
+      ],
+      "rotation": [
+        0.0,
+        0.9939,
+        0.0,
+        0.1102
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        -15.111,
+        -0.05,
+        -7.528
+      ],
+      "rotation": [
+        0.0,
+        0.8454,
+        0.0,
+        -0.5342
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Front edge/Undergrowth",
+      "active": true,
+      "position": [
+        -4.993,
+        -0.05,
+        -7.589
+      ],
+      "rotation": [
+        0.0,
+        0.1863,
+        0.0,
+        0.9825
+      ],
+      "components": {
+        "ForegroundFade": {
+          "faded": 0.3499999940395355,
+          "speed": 4.0,
+          "margin": 0.3499999940395355,
+          "playerHeight": 1.7000000476837158
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Guild house/Bunting",
+      "active": true,
+      "position": [
+        1.852,
+        2.77,
+        8.648
+      ],
+      "rotation": [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "components": {
+        "BuntingWind": {
+          "lean": 20.0,
+          "swing": 10.0,
+          "twist": 13.0,
+          "speed": 1.5,
+          "travel": 0.18000000715255737,
+          "defaultWind": 0.6000000238418579
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Training dummy (hittable)",
+      "active": true,
+      "position": [
+        -16.9,
+        0.0,
+        6.75
+      ],
+      "rotation": [
+        0.0,
+        0.9945,
+        0.0,
+        0.1045
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 999999,
+          "centerHeight": 0.949999988079071,
+          "radius": 0.44999998807907104,
+          "displayName": "Training Dummy",
+          "level": 1
+        },
+        "HitFlash": {},
+        "TrainingDummy": {
+          "definition": "MonoBehaviour:EN_training_dummy",
+          "body": "Transform:Body",
+          "footRadius": 0.41999998688697815,
+          "stiffness": 95.0,
+          "damping": 3.4000000953674316,
+          "kick": 2.700000047683716,
+          "maxTilt": 16.0,
+          "referenceDamage": 20.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Training dummy (hittable)",
+      "active": true,
+      "position": [
+        -8.4,
+        0.0,
+        4.3
+      ],
+      "rotation": [
+        0.0,
+        0.9986,
+        0.0,
+        -0.0523
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 999999,
+          "centerHeight": 0.949999988079071,
+          "radius": 0.44999998807907104,
+          "displayName": "Training Dummy",
+          "level": 1
+        },
+        "HitFlash": {},
+        "TrainingDummy": {
+          "definition": "MonoBehaviour:EN_training_dummy",
+          "body": "Transform:Body",
+          "footRadius": 0.41999998688697815,
+          "stiffness": 95.0,
+          "damping": 3.4000000953674316,
+          "kick": 2.700000047683716,
+          "maxTilt": 16.0,
+          "referenceDamage": 20.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Training dummy (hittable)",
+      "active": true,
+      "position": [
+        8.39,
+        0.0,
+        7.53
+      ],
+      "rotation": [
+        0.0,
+        0.9962,
+        0.0,
+        -0.0872
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 999999,
+          "centerHeight": 0.949999988079071,
+          "radius": 0.44999998807907104,
+          "displayName": "Training Dummy",
+          "level": 1
+        },
+        "HitFlash": {},
+        "TrainingDummy": {
+          "definition": "MonoBehaviour:EN_training_dummy",
+          "body": "Transform:Body",
+          "footRadius": 0.41999998688697815,
+          "stiffness": 95.0,
+          "damping": 3.4000000953674316,
+          "kick": 2.700000047683716,
+          "maxTilt": 16.0,
+          "referenceDamage": 20.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/RoomArt/Training dummy (hittable)",
+      "active": true,
+      "position": [
+        7.01,
+        0.0,
+        7.588
+      ],
+      "rotation": [
+        0.0,
+        0.9976,
+        0.0,
+        0.0698
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 999999,
+          "centerHeight": 0.949999988079071,
+          "radius": 0.44999998807907104,
+          "displayName": "Training Dummy",
+          "level": 1
+        },
+        "HitFlash": {},
+        "TrainingDummy": {
+          "definition": "MonoBehaviour:EN_training_dummy",
+          "body": "Transform:Body",
+          "footRadius": 0.41999998688697815,
+          "stiffness": 95.0,
+          "damping": 3.4000000953674316,
+          "kick": 2.700000047683716,
+          "maxTilt": 16.0,
+          "referenceDamage": 20.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/Smooth bounds",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SmoothBounds": {
+          "walls": 1,
+          "ledges": 0,
+          "bakedAt": "2026-11-30 12:03",
+          "coversHillsides": []
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_training/Townsfolk/Trainer",
+      "active": true,
+      "position": [
+        4.0,
+        0.0,
+        4.6
+      ],
+      "rotation": [
+        0.0,
+        0.999,
+        0.0,
+        -0.0436
+      ],
+      "components": {
+        "NpcBlink": {
+          "lids": "SkinnedMeshRenderer",
+          "halfLids": "SkinnedMeshRenderer",
+          "closeTime": 0.07999999821186066,
+          "holdTime": 0.03500000014901161,
+          "openTime": 0.1599999964237213,
+          "medianInterval": 3.0,
+          "intervalSpread": 0.44999998807907104,
+          "doubleBlinkChance": 0.11999999731779099,
+          "intervalClamp": {
+            "x": 0.800000011920929,
+            "y": 9.0
+          }
+        },
+        "Npc": {
+          "definition": "MonoBehaviour:NPC_rosetta_trainer",
+          "model": null,
+          "nameplateHeight": 1.5499999523162842,
+          "faceWhenTalking": 1,
+          "nameFont": "MonoBehaviour:LiberationSans SDF",
+          "nameMaterial": "Material:LiberationSans SDF Outline"
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestGrassTuft_Lo": 378,
+    "Mesh:SM_ForestShrub": 133,
+    "Mesh:SM_ForestDaisy": 67,
+    "Mesh:SM_ForestTree": 63,
+    "Mesh:SM_Rosetta_GrassBush": 46,
+    "Mesh:SM_Rosetta_GrassFan": 24,
+    "Mesh:SM_ForestCard": 16,
+    "Mesh:SM_Rosetta_TrainingWall": 14,
+    "Mesh:SM_ForestTree_Shadow": 10,
+    "Mesh:SM_Rosetta_Rock2_Lo": 10,
+    "Mesh:SM_Rosetta_ArcheryTarget": 5,
+    "Mesh:SM_Rosetta_TrainingDummy": 4,
+    "Mesh:SM_Rosetta_PolearmRack": 4,
+    "Mesh:SM_Rosetta_Barrel": 4,
+    "Mesh:SM_Rosetta_Crate": 3,
+    "Mesh:SM_Rosetta_WallLantern": 2,
+    "Mesh:SM_Rosetta_SwordsBanner": 2,
+    "Mesh:SM_Rosetta_TrainingStairs": 1,
+    "Mesh:SM_Rosetta_GuildHouse": 1,
+    "Mesh:SM_ForestGround_Trim20": 1,
+    "Mesh:SM_Rosetta_FrontVerge": 1,
+    "Mesh:SM_ForestGrassFloor_Trim20": 1
+  }
+}

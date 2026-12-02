@@ -1,0 +1,294 @@
+{
+  "data": {
+    "EnemyDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "EN_tartarus": {
+          "reachBonus": [
+            0.05999999865889549,
+            0.36000001430511475
+          ]
+        }
+      }
+    },
+    "EquipmentDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "EQ_boots_v6_archer": {
+          "stats.defense": [
+            4,
+            3
+          ],
+          "stats.health": [
+            10,
+            9
+          ]
+        },
+        "EQ_boots_v6_archer10": {
+          "stats.health": [
+            6,
+            5
+          ]
+        },
+        "EQ_bottom_v6_archer10_trousers": {
+          "stats.defense": [
+            4,
+            3
+          ],
+          "stats.health": [
+            16,
+            14
+          ]
+        },
+        "EQ_bottom_v6_archer_breeches": {
+          "stats.defense": [
+            6,
+            5
+          ],
+          "stats.health": [
+            25,
+            21
+          ]
+        },
+        "EQ_gloves_v6_archer": {
+          "stats.health": [
+            10,
+            9
+          ]
+        },
+        "EQ_gloves_v6_archer10": {
+          "stats.health": [
+            6,
+            5
+          ]
+        },
+        "EQ_headgear_v6_archer10_cap": {
+          "stats.health": [
+            13,
+            11
+          ]
+        },
+        "EQ_headgear_v6_archer_hat": {
+          "stats.defense": [
+            4,
+            3
+          ],
+          "stats.health": [
+            20,
+            17
+          ]
+        },
+        "EQ_top_v6_archer10_jacket": {
+          "stats.defense": [
+            5,
+            4
+          ],
+          "stats.health": [
+            23,
+            20
+          ]
+        },
+        "EQ_top_v6_ranger_jerkin": {
+          "stats.defense": [
+            8,
+            7
+          ],
+          "stats.health": [
+            35,
+            30
+          ]
+        }
+      }
+    },
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_rapid_fire": {
+          "damagePercent": [
+            96,
+            84
+          ]
+        },
+        "SK_toughness": {
+          "passive.hpPer5": [
+            1.5,
+            1.0
+          ],
+          "passivePerRank.hpPer5": [
+            0.25,
+            0.10000000149011612
+          ]
+        },
+        "SK_war_cry": {
+          "tauntTime": [
+            5.0,
+            7.0
+          ]
+        }
+      }
+    },
+    "StatusEffectDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SE_war_cry": {
+          "duration": [
+            10.0,
+            15.0
+          ]
+        },
+        "SE_weakened": {
+          "attackPercent": [
+            -20.0,
+            -30.0
+          ],
+          "defensePercent": [
+            -20.0,
+            -30.0
+          ],
+          "duration": [
+            180.0,
+            300.0
+          ]
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "ChibiIdlePose.runUprightTilt": [
+          null,
+          3.5
+        ],
+        "PlayerCombat.beltSecondaryDamage": [
+          0.75,
+          1.0
+        ],
+        "PlayerCombat.beltWandReach": [
+          4.724999904632568,
+          6.824999809265137
+        ],
+        "PlayerCombat.blockDamageTaken": [
+          0.5,
+          1.0
+        ],
+        "PlayerCombat.rangedRange": [
+          19.0,
+          12.0
+        ],
+        "PlayerMotor.sprintSpeed": [
+          4.199999809265137,
+          4.099999904632568
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Tomb",
+      "object": "Room_rosetta_tomb/Enemies/Tartarus_1",
+      "fields": {
+        "TartarusBoss.coilLean": [
+          null,
+          10.0
+        ],
+        "TartarusBoss.coilRelease": [
+          null,
+          0.14000000059604645
+        ],
+        "TartarusBoss.coilTwist": [
+          null,
+          75.0
+        ],
+        "TartarusBoss.spinWindup": [
+          null,
+          0.699999988079071
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/ChibiIdlePose.cs",
+      "status": "changed",
+      "added": 7,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/ChibiLocomotionAnimator.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/PlayerMotor.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 8,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerSkills.cs",
+      "status": "changed",
+      "added": 75,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/TartarusBoss.cs",
+      "status": "changed",
+      "added": 110,
+      "removed": 30
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/CampfireFire.cs",
+      "status": "changed",
+      "added": 21,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetMessage.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetPlayer.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 57,
+      "removed": 7
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Quests/CarryCrate.cs",
+      "status": "changed",
+      "added": 15,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/DialogueWindow.cs",
+      "status": "changed",
+      "added": 12,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PartyFrames.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 3
+    }
+  ]
+}

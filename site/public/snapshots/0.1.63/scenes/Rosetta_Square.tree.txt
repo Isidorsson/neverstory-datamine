@@ -1,0 +1,864 @@
+Atmosphere (sea haze + breeze)  [AtmosphereController]
+PostProcess Volume  [Volume]
+Room_rosetta_square
+  Bounds
+    Blocker  [BoxCollider]
+    Blocker  [BoxCollider]
+  Exits
+    Exit_front  [RoomExit, WarpPortal]
+  RoomArt
+    Air dust  [AirMotes]
+    Backdrop
+      Depth trees (replaces painted fill)  [DepthTreesOf]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+      Distant forest fill (inactive)  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+      Far tree  [MeshFilter, MeshRenderer]
+    Bench (fountain, left)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+    Bench (fountain, right)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+    Bunting (over the lane)  [MeshFilter, MeshRenderer]
+    Falling leaves  [AirMotes]
+    Fountain
+      Fountain  [MeshFilter, MeshRenderer]
+      Fountain colliders
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Basin floor  [BoxCollider]
+        Knob  [CapsuleCollider]
+        Pedestal  [CapsuleCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Rim  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+        Upper bowl  [BoxCollider]
+      Spray  [FountainSpray]
+      Water (falls)  [MeshFilter, MeshRenderer]
+      Water (pools)  [MeshFilter, MeshRenderer]
+    Open-sky air (override)  [Volume]
+    Round the square
+      Bush (barrel)  [MeshFilter, MeshRenderer]
+      Bush (barrel)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (behind the end)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Bush (square's edge)  [MeshFilter, MeshRenderer]
+      Crate  [MeshFilter, MeshRenderer, BoxCollider]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Depth trees (replaces painted fill)  [DepthTreesOf]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+      Depth trees (replaces painted fill)  [DepthTreesOf]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth bush  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+        Depth tree  [MeshFilter, MeshRenderer]
+      Flower barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Flower barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Forest fill (behind the end) (inactive)  [MeshFilter, MeshRenderer]
+      Forest fill (behind the end) (inactive)  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      Grass  [MeshFilter, MeshRenderer]
+      House (far right)  [MeshFilter, MeshRenderer]
+      House (left end)  [MeshFilter, MeshRenderer]
+      House (right end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the end)  [MeshFilter, MeshRenderer]
+      Tree (behind the hall)  [MeshFilter, MeshRenderer]
+      Tree (behind the tavern)  [MeshFilter, MeshRenderer]
+      Tree (square's edge)  [MeshFilter, MeshRenderer]
+      Tree (square's edge)  [MeshFilter, MeshRenderer]
+    Street lamps
+      Blocker (lamp)  [CapsuleCollider]
+      Blocker (lamp)  [CapsuleCollider]
+      Blocker (lamp)  [CapsuleCollider]
+      Blocker (lamp)  [CapsuleCollider]
+      Lamp glow  [Light]
+      Lamp glow  [Light]
+      Lamp glow  [Light]
+      Lamp glow  [Light]
+      Street lamp  [MeshFilter, MeshRenderer]
+      Street lamp  [MeshFilter, MeshRenderer]
+      Street lamp  [MeshFilter, MeshRenderer]
+      Street lamp  [MeshFilter, MeshRenderer]
+    Tavern
+      Bar
+        Bar counter  [MeshFilter, MeshRenderer, BoxCollider]
+        Bar glow  [Light]
+        Barkeeper spot (NPC behind the counter)
+        Keg  [MeshFilter, MeshRenderer]
+        Keg  [MeshFilter, MeshRenderer]
+        Keg  [MeshFilter, MeshRenderer]
+        Keg  [MeshFilter, MeshRenderer]
+        Keg  [MeshFilter, MeshRenderer]
+        Keg  [MeshFilter, MeshRenderer]
+        Keg shelf  [MeshFilter, MeshRenderer]
+      Barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Barrel (stacked)  [MeshFilter, MeshRenderer, BoxCollider]
+      Beer sign  [MeshFilter, MeshRenderer]
+      Bush (barrel)  [MeshFilter, MeshRenderer]
+      Bush (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Daisy (barrel)  [MeshFilter, MeshRenderer]
+      Flower barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Flower barrel  [MeshFilter, MeshRenderer, BoxCollider]
+      Flower box  [MeshFilter, MeshRenderer, BoxCollider]
+      Lantern  [MeshFilter, MeshRenderer]
+      Lantern glow  [Light]
+      Tavern  [MeshFilter, MeshRenderer]
+    Tavern tables
+      Stool (table 1, 1)  [MeshFilter, MeshRenderer, BoxCollider]
+      Stool (table 1, 2)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+      Stool (table 1, 3)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+      Stool (table 2, 1)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+      Stool (table 2, 2)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+      Stool (table 2, 3)  [MeshFilter, MeshRenderer, BoxCollider, Seat]
+      Table  [MeshFilter, MeshRenderer, BoxCollider]
+      Table  [MeshFilter, MeshRenderer, BoxCollider]
+    The lane
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Bush (lane)  [MeshFilter, MeshRenderer]
+      Lane house  [MeshFilter, MeshRenderer]
+      Lane house  [MeshFilter, MeshRenderer]
+      Lane house  [MeshFilter, MeshRenderer]
+      Tree (lane)  [MeshFilter, MeshRenderer]
+      Tree (lane)  [MeshFilter, MeshRenderer]
+      Tree (lane)  [MeshFilter, MeshRenderer]
+      Tree (lane)  [MeshFilter, MeshRenderer]
+      Tree (lane)  [MeshFilter, MeshRenderer]
+    Town hall
+      Banner  [MeshFilter, MeshRenderer]
+      Banner  [MeshFilter, MeshRenderer]
+      Clock  [MeshFilter, MeshRenderer]
+      Flower box  [MeshFilter, MeshRenderer, BoxCollider]
+      Flower box  [MeshFilter, MeshRenderer, BoxCollider]
+      Town hall  [MeshFilter, MeshRenderer]
+    Walkable floor  [MeshFilter, MeshRenderer]
+    Walkable floor (collider)  [BoxCollider]
+  Smooth bounds  [SmoothBounds]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+    Blocker (smooth)  [BoxCollider]
+  Townsfolk
+    Admin  [NpcBlink, Npc, CapsuleCollider]
+      Model  [Animator]
+        Npc_Admin  [SkinnedMeshRenderer]
+        Npc_Admin_Lids  [SkinnedMeshRenderer]
+        Npc_Admin_LidsHalf  [SkinnedMeshRenderer]
+        Rig
+          Hips
+            Left_UpperLeg
+              Left_LowerLeg
+                Left_Foot
+                  Left_Toes
+                    Left_ToesEnd
+            Right_UpperLeg
+              Right_LowerLeg
+                Right_Foot
+                  Right_Toes
+                    Right_ToesEnd
+            Spine
+              Chest
+                UpperChest
+                  Left_Shoulder
+                    Left_UpperArm
+                      Left_LowerArm
+                        Left_Hand
+                          Left_IndexProximal
+                            Left_IndexIntermediate
+                              Left_IndexDistal
+                                Left_IndexDistalEnd
+                          Left_MiddleProximal
+                            Left_MiddleIntermediate
+                              Left_MiddleDistal
+                                Left_MiddleDistalEnd
+                          Left_PinkyProximal
+                            Left_PinkyIntermediate
+                              Left_PinkyDistal
+                                Left_PinkyDistalEnd
+                          Left_RingProximal
+                            Left_RingIntermediate
+                              Left_RingDistal
+                                Left_RingDistalEnd
+                          Left_ThumbProximal
+                            Left_ThumbIntermediate
+                              Left_ThumbDistal
+                                Left_ThumbDistalEnd
+                  Neck
+                    Head
+                      Left_Eye
+                      Right_Eye
+                    Neck_Twist_A
+                  Right_Shoulder
+                    Right_UpperArm
+                      Right_LowerArm
+                        Right_Hand
+                          Right_IndexProximal
+                            Right_IndexIntermediate
+                              Right_IndexDistal
+                                Right_IndexDistalEnd
+                          Right_MiddleProximal
+                            Right_MiddleIntermediate
+                              Right_MiddleDistal
+                                Right_MiddleDistalEnd
+                          Right_PinkyProximal
+                            Right_PinkyIntermediate
+                              Right_PinkyDistal
+                                Right_PinkyDistalEnd
+                          Right_RingProximal
+                            Right_RingIntermediate
+                              Right_RingDistal
+                                Right_RingDistalEnd
+                          Right_ThumbProximal
+                            Right_ThumbIntermediate
+                              Right_ThumbDistal
+                                Right_ThumbDistalEnd
+    Adventurer  [NpcBlink, Npc]
+      Model  [Animator]
+        Npc_Adventurer  [SkinnedMeshRenderer]
+        Npc_Adventurer_Lids  [SkinnedMeshRenderer]
+        Npc_Adventurer_LidsHalf  [SkinnedMeshRenderer]
+        Rig
+          Hips
+            Left_UpperLeg
+              Left_LowerLeg
+                Left_Foot
+                  Left_Toes
+                    Left_ToesEnd
+            Right_UpperLeg
+              Right_LowerLeg
+                Right_Foot
+                  Right_Toes
+                    Right_ToesEnd
+            Spine
+              Chest
+                UpperChest
+                  Left_Shoulder
+                    Left_UpperArm
+                      Left_LowerArm
+                        Left_Hand
+                          Left_IndexProximal
+                            Left_IndexIntermediate
+                              Left_IndexDistal
+                                Left_IndexDistalEnd
+                          Left_MiddleProximal
+                            Left_MiddleIntermediate
+                              Left_MiddleDistal
+                                Left_MiddleDistalEnd
+                          Left_PinkyProximal
+                            Left_PinkyIntermediate
+                              Left_PinkyDistal
+                                Left_PinkyDistalEnd
+                          Left_RingProximal
+                            Left_RingIntermediate
+                              Left_RingDistal
+                                Left_RingDistalEnd
+                          Left_ThumbProximal
+                            Left_ThumbIntermediate
+                              Left_ThumbDistal
+                                Left_ThumbDistalEnd
+                  Neck
+                    Head
+                      Left_Eye
+                      Right_Eye
+                    Neck_Twist_A
+                  Right_Shoulder
+                    Right_UpperArm
+                      Right_LowerArm
+                        Right_Hand
+                          Right_IndexProximal
+                            Right_IndexIntermediate
+                              Right_IndexDistal
+                                Right_IndexDistalEnd
+                          Right_MiddleProximal
+                            Right_MiddleIntermediate
+                              Right_MiddleDistal
+                                Right_MiddleDistalEnd
+                          Right_PinkyProximal
+                            Right_PinkyIntermediate
+                              Right_PinkyDistal
+                                Right_PinkyDistalEnd
+                          Right_RingProximal
+                            Right_RingIntermediate
+                              Right_RingDistal
+                                Right_RingDistalEnd
+                          Right_ThumbProximal
+                            Right_ThumbIntermediate
+                              Right_ThumbDistal
+                                Right_ThumbDistalEnd
+    Bartender  [NpcBlink, Npc, CapsuleCollider]
+      Model  [Animator]
+        Npc_Bartender  [SkinnedMeshRenderer]
+        Npc_Bartender_Lids  [SkinnedMeshRenderer]
+        Npc_Bartender_LidsHalf  [SkinnedMeshRenderer]
+        Rig
+          Hips
+            Left_UpperLeg
+              Left_LowerLeg
+                Left_Foot
+                  Left_Toes
+                    Left_ToesEnd
+            Right_UpperLeg
+              Right_LowerLeg
+                Right_Foot
+                  Right_Toes
+                    Right_ToesEnd
+            Spine
+              Chest
+                UpperChest
+                  Left_Shoulder
+                    Left_UpperArm
+                      Left_LowerArm
+                        Left_Hand
+                          Left_IndexProximal
+                            Left_IndexIntermediate
+                              Left_IndexDistal
+                                Left_IndexDistalEnd
+                          Left_MiddleProximal
+                            Left_MiddleIntermediate
+                              Left_MiddleDistal
+                                Left_MiddleDistalEnd
+                          Left_PinkyProximal
+                            Left_PinkyIntermediate
+                              Left_PinkyDistal
+                                Left_PinkyDistalEnd
+                          Left_RingProximal
+                            Left_RingIntermediate
+                              Left_RingDistal
+                                Left_RingDistalEnd
+                          Left_ThumbProximal
+                            Left_ThumbIntermediate
+                              Left_ThumbDistal
+                                Left_ThumbDistalEnd
+                  Neck
+                    Head
+                      Left_Eye
+                      Right_Eye
+                    Neck_Twist_A
+                  Right_Shoulder
+                    Right_UpperArm
+                      Right_LowerArm
+                        Right_Hand
+                          Right_IndexProximal
+                            Right_IndexIntermediate
+                              Right_IndexDistal
+                                Right_IndexDistalEnd
+                          Right_MiddleProximal
+                            Right_MiddleIntermediate
+                              Right_MiddleDistal
+                                Right_MiddleDistalEnd
+                          Right_PinkyProximal
+                            Right_PinkyIntermediate
+                              Right_PinkyDistal
+                                Right_PinkyDistalEnd
+                          Right_RingProximal
+                            Right_RingIntermediate
+                              Right_RingDistal
+                                Right_RingDistalEnd
+                          Right_ThumbProximal
+                            Right_ThumbIntermediate
+                              Right_ThumbDistal
+                                Right_ThumbDistalEnd
+    Mayor  [NpcBlink, Npc, CapsuleCollider]
+      Model  [Animator]
+        Npc_Mayor  [SkinnedMeshRenderer]
+        Npc_Mayor_Lids  [SkinnedMeshRenderer]
+        Npc_Mayor_LidsHalf  [SkinnedMeshRenderer]
+        Rig
+          Hips
+            Left_UpperLeg
+              Left_LowerLeg
+                Left_Foot
+                  Left_Toes
+                    Left_ToesEnd
+            Right_UpperLeg
+              Right_LowerLeg
+                Right_Foot
+                  Right_Toes
+                    Right_ToesEnd
+            Spine
+              Chest
+                UpperChest
+                  Left_Shoulder
+                    Left_UpperArm
+                      Left_LowerArm
+                        Left_Hand
+                          Left_IndexProximal
+                            Left_IndexIntermediate
+                              Left_IndexDistal
+                                Left_IndexDistalEnd
+                          Left_MiddleProximal
+                            Left_MiddleIntermediate
+                              Left_MiddleDistal
+                                Left_MiddleDistalEnd
+                          Left_PinkyProximal
+                            Left_PinkyIntermediate
+                              Left_PinkyDistal
+                                Left_PinkyDistalEnd
+                          Left_RingProximal
+                            Left_RingIntermediate
+                              Left_RingDistal
+                                Left_RingDistalEnd
+                          Left_ThumbProximal
+                            Left_ThumbIntermediate
+                              Left_ThumbDistal
+                                Left_ThumbDistalEnd
+                  Neck
+                    Head
+                      Left_Eye
+                      Right_Eye
+                    Neck_Twist_A
+                  Right_Shoulder
+                    Right_UpperArm
+                      Right_LowerArm
+                        Right_Hand
+                          Right_IndexProximal
+                            Right_IndexIntermediate
+                              Right_IndexDistal
+                                Right_IndexDistalEnd
+                          Right_MiddleProximal
+                            Right_MiddleIntermediate
+                              Right_MiddleDistal
+                                Right_MiddleDistalEnd
+                          Right_PinkyProximal
+                            Right_PinkyIntermediate
+                              Right_PinkyDistal
+                                Right_PinkyDistalEnd
+                          Right_RingProximal
+                            Right_RingIntermediate
+                              Right_RingDistal
+                                Right_RingDistalEnd
+                          Right_ThumbProximal
+                            Right_ThumbIntermediate
+                              Right_ThumbDistal
+                                Right_ThumbDistalEnd
+    SM_Drink_Beer  [MeshFilter, MeshRenderer]
+Sun (key)  [Light, UniversalAdditionalLightData]
