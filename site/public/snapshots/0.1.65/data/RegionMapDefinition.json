@@ -1,0 +1,1016 @@
+[
+  {
+    "m_Name": "RosettaIsland",
+    "id": "rosetta_island",
+    "displayName": "Rosetta Island",
+    "artwork": "Texture2D:rosetta-island",
+    "referenceSize": {
+      "x": 1717.0,
+      "y": 916.0
+    },
+    "rooms": [
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_beach",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.10425160080194473,
+          "y": 0.6113536953926086
+        },
+        "labelOffset": {
+          "x": -3.0,
+          "y": 50.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Camille",
+            "role": "Quests"
+          }
+        ],
+        "monsters": []
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_bright_forest",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.1799650490283966,
+          "y": 0.5600436925888062
+        },
+        "labelOffset": {
+          "x": 6.0,
+          "y": 53.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Marcus",
+            "role": "Quests"
+          }
+        ],
+        "monsters": []
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_training",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.2644146680831909,
+          "y": 0.5840611457824707
+        },
+        "labelOffset": {
+          "x": 5.0,
+          "y": 49.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 64.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 26.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Garrick",
+            "role": "Trainer · Quests"
+          }
+        ],
+        "monsters": []
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_village",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.34944671392440796,
+          "y": 0.5840611457824707
+        },
+        "labelOffset": {
+          "x": 6.0,
+          "y": 57.0
+        },
+        "labelSize": {
+          "x": 140.0,
+          "y": 80.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 34.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Bram",
+            "role": "Armourer · Shop · Quests"
+          },
+          {
+            "name": "Nessa",
+            "role": "Blacksmith · Enchanting · Quests"
+          },
+          {
+            "name": "Pell",
+            "role": "Banker · Bank"
+          },
+          {
+            "name": "Sable",
+            "role": "Alchemist · Shop · Quests"
+          }
+        ],
+        "monsters": []
+      },
+      {
+        "room": "MonoBehaviour:ROOM_coast_town",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.4379732012748718,
+          "y": 0.5906113386154175
+        },
+        "labelOffset": {
+          "x": 3.0,
+          "y": 49.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Rowan",
+            "role": "Town Guard · Quests"
+          }
+        ],
+        "monsters": [
+          {
+            "name": "Red Snail",
+            "minLevel": 1,
+            "maxLevel": 1,
+            "count": 6,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_goblin_forest_1",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.5165987014770508,
+          "y": 0.5524017214775085
+        },
+        "labelOffset": {
+          "x": -887.0,
+          "y": -506.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Goblin",
+            "minLevel": 5,
+            "maxLevel": 5,
+            "count": 5,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_goblin_forest_2",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.5835760235786438,
+          "y": 0.5589519739151001
+        },
+        "labelOffset": {
+          "x": -1002.0,
+          "y": -512.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Goblin",
+            "minLevel": 5,
+            "maxLevel": 5,
+            "count": 6,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_goblin_camp",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.6523005366325378,
+          "y": 0.5796943306922913
+        },
+        "labelOffset": {
+          "x": 7.0,
+          "y": 56.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 1,
+        "caveOffset": {
+          "x": -40.0,
+          "y": -30.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Goblin",
+            "minLevel": 5,
+            "maxLevel": 5,
+            "count": 6,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_ruins_1",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.7810133695602417,
+          "y": 0.586244523525238
+        },
+        "labelOffset": {
+          "x": -1341.0,
+          "y": -537.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Blue Ogre",
+            "minLevel": 15,
+            "maxLevel": 15,
+            "count": 4,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_ruins_2",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.8619685769081116,
+          "y": 0.5829694271087646
+        },
+        "labelOffset": {
+          "x": -1480.0,
+          "y": -534.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Blue Ogre",
+            "minLevel": 15,
+            "maxLevel": 15,
+            "count": 5,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_shallows",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.15317414700984955,
+          "y": 0.4268558919429779
+        },
+        "labelOffset": {
+          "x": 84.0,
+          "y": -7.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Sand-Shell Crab",
+            "minLevel": 3,
+            "maxLevel": 3,
+            "count": 6,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_islet",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.13395456969738007,
+          "y": 0.2620087265968323
+        },
+        "labelOffset": {
+          "x": 5.0,
+          "y": -68.0
+        },
+        "labelSize": {
+          "x": 200.0,
+          "y": 40.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Bristle Boar",
+            "minLevel": 8,
+            "maxLevel": 8,
+            "count": 5,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_square",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.3651718199253082,
+          "y": 0.4552401602268219
+        },
+        "labelOffset": {
+          "x": 85.0,
+          "y": -11.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Ada",
+            "role": "Neverstory Admin · Quests"
+          },
+          {
+            "name": "Aldric",
+            "role": "Mayor · Quests"
+          },
+          {
+            "name": "Dorran",
+            "role": "Quests"
+          },
+          {
+            "name": "Mira",
+            "role": "Barkeeper · Shop · Quests"
+          }
+        ],
+        "monsters": []
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_dark_mines_1",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.6266744136810303,
+          "y": 0.3515283763408661
+        },
+        "labelOffset": {
+          "x": -1076.0,
+          "y": -322.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Skeleton Miner",
+            "minLevel": 10,
+            "maxLevel": 10,
+            "count": 5,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_dark_mines_2",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.7169481515884399,
+          "y": 0.31659388542175293
+        },
+        "labelOffset": {
+          "x": -1231.0,
+          "y": -290.0
+        },
+        "labelSize": {
+          "x": 124.0,
+          "y": 72.0
+        },
+        "showLabel": 0,
+        "labelFontSize": 30.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Skeleton Miner",
+            "minLevel": 10,
+            "maxLevel": 10,
+            "count": 8,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_blackwater_quarry",
+        "alsoRooms": [
+          "MonoBehaviour:ROOM_rosetta_blackwater_grotto"
+        ],
+        "position": {
+          "x": 0.7722772359848022,
+          "y": 0.3122270703315735
+        },
+        "labelOffset": {
+          "x": 68.0,
+          "y": -66.0
+        },
+        "labelSize": {
+          "x": 150.0,
+          "y": 66.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 27.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Mysterious Man",
+            "role": ""
+          }
+        ],
+        "monsters": [
+          {
+            "name": "Cave Bat",
+            "minLevel": 12,
+            "maxLevel": 12,
+            "count": 7,
+            "boss": 0
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_tomb",
+        "alsoRooms": [],
+        "position": {
+          "x": 0.8934187293052673,
+          "y": 0.49344977736473083
+        },
+        "labelOffset": {
+          "x": -8.0,
+          "y": -105.0
+        },
+        "labelSize": {
+          "x": 140.0,
+          "y": 66.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 28.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -44.0
+        },
+        "people": [],
+        "monsters": [
+          {
+            "name": "Grimtusk",
+            "minLevel": 15,
+            "maxLevel": 15,
+            "count": 1,
+            "boss": 1
+          }
+        ]
+      },
+      {
+        "room": "MonoBehaviour:ROOM_rosetta_seacliff_meadow",
+        "alsoRooms": [
+          "MonoBehaviour:ROOM_rosetta_seacliff_hillfoot"
+        ],
+        "position": {
+          "x": 0.729178786277771,
+          "y": 0.7248908281326294
+        },
+        "labelOffset": {
+          "x": 100.0,
+          "y": -2.0
+        },
+        "labelSize": {
+          "x": 150.0,
+          "y": 66.0
+        },
+        "showLabel": 1,
+        "labelFontSize": 27.0,
+        "caveEntrance": 0,
+        "caveOffset": {
+          "x": -8.0,
+          "y": -24.0
+        },
+        "caveWidth": 60.0,
+        "dungeonOffset": {
+          "x": 0.0,
+          "y": -20.0
+        },
+        "people": [
+          {
+            "name": "Ollie",
+            "role": "Quests"
+          }
+        ],
+        "monsters": [
+          {
+            "name": "Nimbus Stag",
+            "minLevel": 14,
+            "maxLevel": 14,
+            "count": 7,
+            "boss": 0
+          }
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "from": "rosetta_beach",
+        "to": "rosetta_bright_forest",
+        "points": [
+          {
+            "x": 0.13511939346790314,
+            "y": 0.596069872379303
+          },
+          {
+            "x": 0.1619103103876114,
+            "y": 0.5698689818382263
+          }
+        ]
+      },
+      {
+        "from": "rosetta_bright_forest",
+        "to": "rosetta_training",
+        "points": [
+          {
+            "x": 0.20500873029232025,
+            "y": 0.5622270703315735
+          },
+          {
+            "x": 0.23704135417938232,
+            "y": 0.5786026120185852
+          }
+        ]
+      },
+      {
+        "from": "rosetta_training",
+        "to": "rosetta_village",
+        "points": [
+          {
+            "x": 0.2970297038555145,
+            "y": 0.5786026120185852
+          },
+          {
+            "x": 0.3209085762500763,
+            "y": 0.5884279608726501
+          }
+        ]
+      },
+      {
+        "from": "rosetta_village",
+        "to": "coast_town",
+        "points": [
+          {
+            "x": 0.38147932291030884,
+            "y": 0.5840611457824707
+          },
+          {
+            "x": 0.41234710812568665,
+            "y": 0.586244523525238
+          }
+        ]
+      },
+      {
+        "from": "coast_town",
+        "to": "rosetta_goblin_forest_1",
+        "points": [
+          {
+            "x": 0.46767619252204895,
+            "y": 0.5873362421989441
+          },
+          {
+            "x": 0.4938846826553345,
+            "y": 0.5600436925888062
+          }
+        ]
+      },
+      {
+        "from": "rosetta_goblin_forest_1",
+        "to": "rosetta_goblin_forest_2",
+        "points": [
+          {
+            "x": 0.5439720153808594,
+            "y": 0.5556768774986267
+          },
+          {
+            "x": 0.563774049282074,
+            "y": 0.5611353516578674
+          }
+        ]
+      },
+      {
+        "from": "rosetta_goblin_forest_2",
+        "to": "rosetta_goblin_camp",
+        "points": [
+          {
+            "x": 0.6115317344665527,
+            "y": 0.5764192342758179
+          },
+          {
+            "x": 0.6301689147949219,
+            "y": 0.5775108933448792
+          }
+        ]
+      },
+      {
+        "from": "rosetta_goblin_camp",
+        "to": "rosetta_ruins_1",
+        "points": [
+          {
+            "x": 0.6878275871276855,
+            "y": 0.5829694271087646
+          },
+          {
+            "x": 0.7390797734260559,
+            "y": 0.5764192342758179
+          }
+        ]
+      },
+      {
+        "from": "rosetta_ruins_1",
+        "to": "rosetta_ruins_2",
+        "points": [
+          {
+            "x": 0.8165404796600342,
+            "y": 0.5851528644561768
+          },
+          {
+            "x": 0.8392544984817505,
+            "y": 0.586244523525238
+          }
+        ]
+      },
+      {
+        "from": "rosetta_bright_forest",
+        "to": "rosetta_shallows",
+        "points": [
+          {
+            "x": 0.17472335696220398,
+            "y": 0.4978165924549103
+          },
+          {
+            "x": 0.16307513415813446,
+            "y": 0.4606986939907074
+          }
+        ]
+      },
+      {
+        "from": "rosetta_shallows",
+        "to": "rosetta_islet",
+        "points": [
+          {
+            "x": 0.1426907330751419,
+            "y": 0.374454140663147
+          },
+          {
+            "x": 0.15841583907604218,
+            "y": 0.31877729296684265
+          }
+        ]
+      },
+      {
+        "from": "rosetta_village",
+        "to": "rosetta_square",
+        "points": [
+          {
+            "x": 0.3517763614654541,
+            "y": 0.5338428020477295
+          },
+          {
+            "x": 0.35760048031806946,
+            "y": 0.4967249035835266
+          }
+        ]
+      },
+      {
+        "from": "rosetta_goblin_camp",
+        "to": "rosetta_dark_mines_1",
+        "points": [
+          {
+            "x": 0.6400699019432068,
+            "y": 0.5327510833740234
+          },
+          {
+            "x": 0.6447291970252991,
+            "y": 0.47052401304244995
+          },
+          {
+            "x": 0.6464763879776001,
+            "y": 0.41703057289123535
+          },
+          {
+            "x": 0.6348282098770142,
+            "y": 0.3788209557533264
+          }
+        ]
+      },
+      {
+        "from": "rosetta_dark_mines_1",
+        "to": "rosetta_dark_mines_2",
+        "points": [
+          {
+            "x": 0.6511356830596924,
+            "y": 0.3427947461605072
+          },
+          {
+            "x": 0.6808386445045471,
+            "y": 0.3264192044734955
+          },
+          {
+            "x": 0.6988934278488159,
+            "y": 0.31659388542175293
+          }
+        ]
+      },
+      {
+        "from": "rosetta_dark_mines_2",
+        "to": "rosetta_blackwater_quarry",
+        "points": [
+          {
+            "x": 0.7419918179512024,
+            "y": 0.32205238938331604
+          },
+          {
+            "x": 0.757716953754425,
+            "y": 0.31550219655036926
+          }
+        ]
+      },
+      {
+        "from": "rosetta_ruins_2",
+        "to": "rosetta_tomb",
+        "points": [
+          {
+            "x": 0.8794409036636353,
+            "y": 0.5556768774986267
+          },
+          {
+            "x": 0.887012243270874,
+            "y": 0.5262008905410767
+          }
+        ]
+      },
+      {
+        "from": "rosetta_goblin_camp",
+        "to": "rosetta_seacliff_hillfoot",
+        "points": [
+          {
+            "x": 0.6744321584701538,
+            "y": 0.5993449687957764
+          },
+          {
+            "x": 0.6919044852256775,
+            "y": 0.6386463046073914
+          },
+          {
+            "x": 0.707047164440155,
+            "y": 0.6790392994880676
+          },
+          {
+            "x": 0.7210250496864319,
+            "y": 0.7074235677719116
+          }
+        ]
+      }
+    ],
+    "areas": [
+      {
+        "name": "Goblin Forest",
+        "position": {
+          "x": 0.5492137670516968,
+          "y": 0.4585152864456177
+        },
+        "angle": 0.0,
+        "width": 186.0
+      },
+      {
+        "name": "Dark Mines",
+        "position": {
+          "x": 0.6872451901435852,
+          "y": 0.2216157168149948
+        },
+        "angle": 0.0,
+        "width": 170.0
+      },
+      {
+        "name": "Forgotten Ruins",
+        "position": {
+          "x": 0.81828773021698,
+          "y": 0.6310043931007385
+        },
+        "angle": 0.0,
+        "width": 210.0
+      }
+    ],
+    "_asset": "resources.assets#3493"
+  }
+]

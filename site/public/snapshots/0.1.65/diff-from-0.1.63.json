@@ -1,0 +1,648 @@
+{
+  "data": {
+    "NpcDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "NPC_camille": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_coast_florist": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            3.0,
+            2.0
+          ]
+        },
+        "NPC_rosetta_admin": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_adventurer": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_alchemist": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_armourer": {
+          "counterDepth": [
+            null,
+            1.600000023841858
+          ],
+          "talkRange": [
+            4.0,
+            2.0
+          ]
+        },
+        "NPC_rosetta_bartender": {
+          "counterDepth": [
+            null,
+            1.2000000476837158
+          ],
+          "talkRange": [
+            3.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_blacksmith": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_bounty_board": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            3.0,
+            2.0
+          ]
+        },
+        "NPC_rosetta_guard": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_marcus": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_mayor": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_mysterious": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_ollie": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_rosetta_trainer": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            2.5999999046325684,
+            2.0
+          ]
+        },
+        "NPC_stylist": {
+          "counterDepth": [
+            null,
+            0.0
+          ],
+          "talkRange": [
+            3.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_arcane_claw": {
+          "damagePercent": [
+            75,
+            60
+          ],
+          "description": [
+            "Two quick arcane claw rakes on the enemy in front of you. If the first one kills it, the second rakes another enemy nearby.",
+            "Two quick arcane rakes on the enemy in front of you, each also catching the two enemies beside it. If the first one kills it, the second hits another enemy nearby."
+          ],
+          "manaCost": [
+            13,
+            14
+          ],
+          "splashTargets": [
+            null,
+            2
+          ],
+          "splashesLikeBolt": [
+            null,
+            1
+          ]
+        },
+        "SK_blink": {
+          "manaCost": [
+            13,
+            14
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_campfire": {
+          "description": [
+            "Between fights, light a campfire (not in combat or with monsters close by). Resting by it recovers faster, and the longer you sit the warmer you get: walk away Warmed, earning extra EXP.",
+            "Light a fire between fights, away from monsters. Rest by it to recover faster and earn extra EXP."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_eagle_eye": {
+          "description": [
+            "Passive: a keen eye. Your shots find weak spots more often and strike them harder.",
+            "A keen eye: your shots land critical hits more often, and harder."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_explosive_arrow": {
+          "damagePercent": [
+            147,
+            164
+          ],
+          "description": [
+            "An arrow tipped with a bomb: it bursts on impact, blasting up to 5 enemies around the spot back and stunning them for a moment.",
+            "An arrow that explodes on impact, knocking back and stunning the enemies around it."
+          ],
+          "manaCost": [
+            15,
+            17
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_frost_nova": {
+          "description": [
+            "Gather the cold into a great shard of ice and hurl it: it shatters on impact, hurting up to 5 enemies around it and slowing them by 50% for 3 seconds.",
+            "Hurl a great shard of ice that shatters on impact, chilling and slowing the enemies around it."
+          ],
+          "manaCost": [
+            19,
+            22
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_hawk_focus": {
+          "description": [
+            "Steady your aim: +8% attack and +6% critical chance for 10 minutes (more with each rank).",
+            "Steady your aim: more attack and critical chance for a long while."
+          ],
+          "manaCost": [
+            20,
+            23
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_heavy_slash": {
+          "description": [
+            "Your weapon bursts into flame, and a crushing overhead cut sends a crescent of fire ahead of you that hits up to 3 enemies, reaching further than a normal swing.",
+            "A flaming overhead cut that sends a crescent of fire ahead of you, reaching further than a normal swing."
+          ],
+          "manaCost": [
+            11,
+            13
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_iron_guard": {
+          "description": [
+            "Brace yourself like iron: more defence and less damage taken for 10 minutes.",
+            "Brace yourself like iron: more defence and less damage taken for a long while."
+          ],
+          "manaCost": [
+            21,
+            24
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_mana_flow": {
+          "description": [
+            "Passive: the arcane runs deep in you. More max MP, and mana keeps flowing back even mid-fight.",
+            "The arcane runs deep in you: more max MP, and mana keeps flowing back even mid-fight."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_mana_shield": {
+          "description": [
+            "A shimmering ward: 30% of the damage you take is drained from your mana instead of your health, for 10 minutes (more with each rank).",
+            "A shimmering ward: part of the damage you take drains your mana instead of your health."
+          ],
+          "manaCost": [
+            24,
+            28
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_pinning_arrow": {
+          "description": [
+            "Roll out of danger, taking no damage while you roll. Afterwards you dodge attacks more often for a few seconds.",
+            "Roll out of danger, untouchable while you roll, then dodge attacks more often for a moment."
+          ],
+          "manaCost": [
+            10,
+            11
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_rapid_fire": {
+          "description": [
+            "Raise your bow and loose three arrows in quick succession, redrawing fast with the bow kept up.",
+            "Loose three arrows in quick succession at the enemy in front of you."
+          ],
+          "manaCost": [
+            11,
+            13
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_rest": {
+          "description": [
+            "Sit down and catch your breath, slowly restoring health and mana until you get up. Not within 5 seconds of being hit.",
+            "Sit down to slowly recover health and mana until you get up. Not within 5 seconds of being hit."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_sidestep": {
+          "description": [
+            "Leap back out of harm's way, away from where you're facing. Attacks can't touch you mid-leap.",
+            "Leap backwards out of harm's way. Attacks can't touch you mid-leap."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_toughness": {
+          "description": [
+            "Passive: a warrior's hide. More max HP, and your wounds close even in the thick of a fight.",
+            "A warrior's hide: more max HP, and your wounds close even mid-fight."
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_war_cry": {
+          "description": [
+            "Let out a mighty roar: every enemy around you turns to fight you, and the fury hardens you, raising your defence for a while. Draw them off your allies.",
+            "A mighty roar: the enemies around you turn on you, and your defence rises. Use it to pull them off your allies."
+          ],
+          "manaCost": [
+            13,
+            14
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        },
+        "SK_whirling_blade": {
+          "description": [
+            "Spin three times with your weapon in a rush of wind, striking up to 5 enemies around you on each turn, a little further out than a normal swing.",
+            "Spin three times in a rush of wind, hitting the enemies all around you on every turn."
+          ],
+          "manaCost": [
+            17,
+            19
+          ],
+          "splashTargets": [
+            null,
+            0
+          ],
+          "splashesLikeBolt": [
+            null,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.meleeTurnLead": [
+          null,
+          0.20000000298023224
+        ],
+        "PlayerMana.regenInCombatPer5": [
+          0.014999999664723873,
+          0.0
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/PlayerMotor.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/AlertMark.cs",
+      "status": "changed",
+      "added": 16,
+      "removed": 6
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/CaveBatBody.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyController.cs",
+      "status": "changed",
+      "added": 5,
+      "removed": 5
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 137,
+      "removed": 6
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerMana.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/SkillDefinition.cs",
+      "status": "changed",
+      "added": 7,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Equipment/EnchantGlow.cs",
+      "status": "changed",
+      "added": 6,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/Keybinds.cs",
+      "status": "changed",
+      "added": 84,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/WorldDrop.cs",
+      "status": "changed",
+      "added": 36,
+      "removed": 8
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Npcs/BountyBoard.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Npcs/Interactable.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Npcs/Npc.cs",
+      "status": "changed",
+      "added": 8,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Npcs/NpcDefinition.cs",
+      "status": "changed",
+      "added": 5,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Npcs/PlayerInteractor.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 8
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/SessionLog.cs",
+      "status": "changed",
+      "added": 0,
+      "removed": 9
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ClassChoiceWindow.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/GameHud.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudEffectsBar.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/IconSlotView.cs",
+      "status": "changed",
+      "added": 19,
+      "removed": 22
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SkillText.cs",
+      "status": "changed",
+      "added": 186,
+      "removed": 61
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SkillsWindow.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 13
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SleepZzz.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SpeechBubbles.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/UiState.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    }
+  ]
+}

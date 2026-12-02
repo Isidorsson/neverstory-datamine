@@ -1,0 +1,884 @@
+{
+  "scene": "Rosetta_Ruins2",
+  "file": "level13",
+  "unity_path": "Assets/Scenes/Rosetta/Rosetta_Ruins2.unity",
+  "object_count": 909,
+  "placed": [
+    {
+      "path": "Atmosphere (sea haze + breeze)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AtmosphereController": {
+          "hazeColor": {
+            "r": 0.7799999713897705,
+            "g": 0.8799999952316284,
+            "b": 0.8999999761581421,
+            "a": 1.0
+          },
+          "hazeSkyColor": {
+            "r": 0.7490196228027344,
+            "g": 0.886274516582489,
+            "b": 0.9490196108818054,
+            "a": 1.0
+          },
+          "sunInscatterColor": {
+            "r": 1.0,
+            "g": 0.9300000071525574,
+            "b": 0.7799999713897705,
+            "a": 1.0
+          },
+          "hazeStart": 17.0,
+          "hazeDensity": 0.013000000268220901,
+          "hazeBaseHeight": 0.0,
+          "hazeHeightFalloff": 0.03500000014901161,
+          "hazeMax": 0.3799999952316284,
+          "sunInscatterPower": 6.0,
+          "shadowTint": {
+            "r": 0.3059999942779541,
+            "g": 0.41600000858306885,
+            "b": 0.6039999723434448,
+            "a": 1.0
+          },
+          "shadowTintStrength": 0.44999998807907104,
+          "windDirection": {
+            "x": 1.0,
+            "y": 0.0,
+            "z": 0.25
+          },
+          "windStrength": 0.800000011920929,
+          "characterSunRim": 1.100000023841858,
+          "characterSunRimWidth": 0.30000001192092896,
+          "characterLampRim": 1.2000000476837158,
+          "cloudTexture": "Texture2D:T_SkyNoise",
+          "cloudSize": 50.0,
+          "cloudStrength": 0.4000000059604645,
+          "cloudCoverage": 0.550000011920929,
+          "cloudSoftness": 0.25,
+          "cloudSpeed": 1.600000023841858,
+          "heatShimmer": 0.0,
+          "shimmerStart": 55.0,
+          "shimmerFull": 160.0,
+          "shimmerSpeed": 1.0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Enemies/BlueOgre_1",
+      "active": true,
+      "position": [
+        -11.0,
+        0.0,
+        0.6
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_blue_ogre",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_BlueOgre_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_SkeletonMiner_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:Death01",
+          "walkSpeed": 0.9569545388221741,
+          "runSpeed": 2.8843181133270264,
+          "attackImpact": 0.4300000071525574,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.0,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 0.0,
+          "gazeDownMoving": 0.0,
+          "faceForwardMoving": 1.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 0,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "EnemyImpactFx": {
+          "reach": 1.4500000476837158,
+          "dust": 1.399999976158142,
+          "shake": 0.05000000074505806,
+          "delay": 0.05000000074505806
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.3288094997406006
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Enemies/BlueOgre_2",
+      "active": true,
+      "position": [
+        -5.8,
+        0.0,
+        -2.4
+      ],
+      "rotation": [
+        0.0,
+        0.866,
+        0.0,
+        0.5
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_blue_ogre",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_BlueOgre_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_SkeletonMiner_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:Death01",
+          "walkSpeed": 0.9569545388221741,
+          "runSpeed": 2.8843181133270264,
+          "attackImpact": 0.4300000071525574,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.0,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 0.0,
+          "gazeDownMoving": 0.0,
+          "faceForwardMoving": 1.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 0,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "EnemyImpactFx": {
+          "reach": 1.4500000476837158,
+          "dust": 1.399999976158142,
+          "shake": 0.05000000074505806,
+          "delay": 0.05000000074505806
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.3288094997406006
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Enemies/BlueOgre_3",
+      "active": true,
+      "position": [
+        -0.4,
+        0.0,
+        -0.4
+      ],
+      "rotation": [
+        0.0,
+        0.9848,
+        0.0,
+        -0.1736
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_blue_ogre",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_BlueOgre_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_SkeletonMiner_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:Death01",
+          "walkSpeed": 0.9569545388221741,
+          "runSpeed": 2.8843181133270264,
+          "attackImpact": 0.4300000071525574,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.0,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 0.0,
+          "gazeDownMoving": 0.0,
+          "faceForwardMoving": 1.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 0,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "EnemyImpactFx": {
+          "reach": 1.4500000476837158,
+          "dust": 1.399999976158142,
+          "shake": 0.05000000074505806,
+          "delay": 0.05000000074505806
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.3288094997406006
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Enemies/BlueOgre_4",
+      "active": true,
+      "position": [
+        5.2,
+        0.0,
+        1.6
+      ],
+      "rotation": [
+        0.0,
+        0.766,
+        0.0,
+        -0.6428
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_blue_ogre",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_BlueOgre_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_SkeletonMiner_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:Death01",
+          "walkSpeed": 0.9569545388221741,
+          "runSpeed": 2.8843181133270264,
+          "attackImpact": 0.4300000071525574,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.0,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 0.0,
+          "gazeDownMoving": 0.0,
+          "faceForwardMoving": 1.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 0,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "EnemyImpactFx": {
+          "reach": 1.4500000476837158,
+          "dust": 1.399999976158142,
+          "shake": 0.05000000074505806,
+          "delay": 0.05000000074505806
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.3288094997406006
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Enemies/BlueOgre_5",
+      "active": true,
+      "position": [
+        10.6,
+        0.0,
+        -1.8
+      ],
+      "rotation": [
+        0.0,
+        0.7071,
+        0.0,
+        -0.7071
+      ],
+      "components": {
+        "Health": {
+          "team": 1,
+          "maxHealth": 100,
+          "centerHeight": 0.6000000238418579,
+          "radius": 0.4000000059604645,
+          "displayName": "",
+          "level": 1
+        },
+        "HitFlash": {},
+        "EnemyController": {
+          "definition": "MonoBehaviour:EN_blue_ogre",
+          "levelOverride": 0
+        },
+        "EnemyAnimator": {
+          "idle": "AnimationClip:A_Enemy_BlueOgre_idle",
+          "walk": "AnimationClip:A_Enemy_Goblin_walk",
+          "run": "AnimationClip:A_Enemy_Goblin_run",
+          "attack": "AnimationClip:A_Enemy_SkeletonMiner_attack",
+          "hit": "AnimationClip:Hit_Chest",
+          "death": "AnimationClip:Death01",
+          "walkSpeed": 0.9569545388221741,
+          "runSpeed": 2.8843181133270264,
+          "attackImpact": 0.4300000071525574,
+          "attackFollowThrough": 0.8500000238418579,
+          "upright": 0.0,
+          "uprightWalk": 0.8500000238418579,
+          "uprightExtras": -1.0,
+          "keepGaze": 0.0,
+          "gazeDownMoving": 0.0,
+          "faceForwardMoving": 1.0,
+          "naturalWalk": 1,
+          "maxWalkRate": 3.0,
+          "extras": []
+        },
+        "EnemyGrip": {
+          "gripHand": "Right_Hand",
+          "freeHand": "Left_Hand",
+          "gripCurl": 0.0,
+          "freeCurl": 0.0,
+          "thumbSwing": 70.0,
+          "thumbBend": 65.0,
+          "gripSlide": 0.3499999940395355,
+          "seatWeapon": 0,
+          "aimStab": 0,
+          "aimLimit": 110.0,
+          "aimStrike": 0,
+          "keepClear": 0,
+          "armOut": 10.0,
+          "bodyHalfWidth": 0.4000000059604645,
+          "bodyHalfDepth": 0.30000001192092896,
+          "clearance": 0.05999999865889549,
+          "maxTilt": 70.0
+        },
+        "EnemyImpactFx": {
+          "reach": 1.4500000476837158,
+          "dust": 1.399999976158142,
+          "shake": 0.05000000074505806,
+          "delay": 0.05000000074505806
+        },
+        "BurnAway": {
+          "root": "Transform:Model",
+          "emberRate": 70.0,
+          "wind": 0.800000011920929,
+          "samplePoints": 2500,
+          "emberTint": {
+            "r": 0.0,
+            "g": 0.0,
+            "b": 0.0,
+            "a": 0.0
+          }
+        },
+        "HeadTop": {
+          "bone": "Transform:Head",
+          "above": 0.3288094997406006
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Exits/Exit_back",
+      "active": true,
+      "position": [
+        -1.47,
+        0.0,
+        5.3
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "back",
+          "edgeInset": 0.0
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 1.0,
+            "g": 0.5,
+            "b": 0.5,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.8199999928474426,
+            "g": 0.47600021958351135,
+            "b": 0.27000004053115845,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 3.299999952316284,
+            "g": 1.1020010709762573,
+            "b": 0.9500000476837158,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 1.0,
+            "g": 0.6200000047683716,
+            "b": 0.6383999586105347,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Exits/Exit_left",
+      "active": true,
+      "position": [
+        -14.8,
+        0.0,
+        -0.35
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "RoomExit": {
+          "exitId": "left",
+          "edgeInset": 0.8999999761581421
+        },
+        "WarpPortal": {
+          "radius": 0.41999998688697815,
+          "height": 1.5,
+          "floorRadius": 0.800000011920929,
+          "body": {
+            "r": 0.5,
+            "g": 0.6600000262260437,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "edge": {
+            "r": 0.30000001192092896,
+            "g": 0.27000001072883606,
+            "b": 0.8199999928474426,
+            "a": 1.0
+          },
+          "glow": {
+            "r": 0.949999988079071,
+            "g": 1.5499999523162842,
+            "b": 3.299999952316284,
+            "a": 1.0
+          },
+          "lightColor": {
+            "r": 0.6200000047683716,
+            "g": 0.7599999904632568,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "lightIntensity": 2.200000047683716,
+          "wakeRadius": 3.200000047683716,
+          "idleStrength": 0.10000000149011612,
+          "wakeTime": 0.44999998807907104,
+          "sleepTime": 0.699999988079071
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/ForestArt/Air dust",
+      "active": true,
+      "position": [
+        0.0,
+        2.2,
+        1.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitDust",
+          "size": {
+            "x": 34.0,
+            "y": 4.199999809265137,
+            "z": 14.0
+          },
+          "count": 280,
+          "sizeRange": {
+            "x": 0.012000000104308128,
+            "y": 0.03799999877810478
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 18.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.05000000074505806,
+            "y": 0.019999999552965164,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.11999999731779099,
+            "y": 0.30000001192092896
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 1,
+            "y": 1
+          },
+          "shimmer": 1
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/ForestArt/Depth trees (replaces painted fill)",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "DepthTreesOf": {
+          "card": "GameObject:Distant forest fill"
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/ForestArt/Drifting mist",
+      "active": true,
+      "position": [
+        0.0,
+        4.6,
+        8.2
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitMist",
+          "size": {
+            "x": 46.0,
+            "y": 2.5999999046325684,
+            "z": 3.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 7.0,
+            "y": 12.0
+          },
+          "lifetime": {
+            "x": 30.0,
+            "y": 45.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.2199999988079071,
+            "y": 0.0,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.05000000074505806,
+            "y": 0.05000000074505806
+          },
+          "gravity": 0.0,
+          "tumble": 0.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/ForestArt/Falling leaves",
+      "active": true,
+      "position": [
+        0.0,
+        3.6,
+        0.5
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "AirMotes": {
+          "material": "Material:M_FX_SunlitLeaf",
+          "size": {
+            "x": 34.0,
+            "y": 2.4000000953674316,
+            "z": 9.0
+          },
+          "count": 14,
+          "sizeRange": {
+            "x": 0.10999999940395355,
+            "y": 0.17000000178813934
+          },
+          "lifetime": {
+            "x": 10.0,
+            "y": 15.0
+          },
+          "color": {
+            "r": 1.0,
+            "g": 1.0,
+            "b": 1.0,
+            "a": 1.0
+          },
+          "drift": {
+            "x": 0.18000000715255737,
+            "y": -0.23999999463558197,
+            "z": 0.0
+          },
+          "wander": {
+            "x": 0.3499999940395355,
+            "y": 0.44999998807907104
+          },
+          "gravity": 0.0,
+          "tumble": 150.0,
+          "sheet": {
+            "x": 2,
+            "y": 2
+          },
+          "shimmer": 0
+        }
+      }
+    },
+    {
+      "path": "Room_rosetta_ruins_2/Smooth bounds",
+      "active": true,
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "components": {
+        "SmoothBounds": {
+          "walls": 0,
+          "ledges": 0,
+          "bakedAt": "2026-11-30 12:03",
+          "coversHillsides": []
+        }
+      }
+    }
+  ],
+  "props": {
+    "Mesh:SM_ForestShrub": 143,
+    "Mesh:SM_ForestTree": 109,
+    "Mesh:SM_Rosetta_GrassBush": 68,
+    "Mesh:SM_ForestGrassTuft_Lo": 60,
+    "Mesh:SM_Rosetta_GrassFan": 39,
+    "Mesh:SM_ForestDaisy": 27,
+    "Mesh:SM_ForestCard": 23,
+    "Mesh:SM_ForestTree_Shadow": 10,
+    "Mesh:SM_EnemyWeapon_OgreClub": 5,
+    "Mesh:SM_Rosetta_Rock2_Lo": 3,
+    "Mesh:SM_Rosetta_RuinBlock": 2,
+    "Mesh:SM_Rosetta_RuinPlinth": 2,
+    "Mesh:SM_Rosetta_RuinStatue": 2,
+    "Mesh:SM_Rosetta_RuinIvy": 2,
+    "Mesh:SM_Rosetta_RuinPillar": 2,
+    "Mesh:SM_Rosetta_RockMoss": 1,
+    "Mesh:SM_Rosetta_RuinSlab": 1,
+    "Mesh:SM_ForestGround": 1,
+    "Mesh:SM_Rosetta_Rock1": 1,
+    "Mesh:SM_Rosetta_RuinArches": 1,
+    "Mesh:SM_Rosetta_RuinTemple": 1,
+    "Mesh:SM_Rosetta_RuinWall": 1,
+    "Mesh:SM_Rosetta_RuinDrum": 1,
+    "Mesh:SM_ForestGrassFloor": 1
+  }
+}
