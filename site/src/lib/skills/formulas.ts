@@ -77,7 +77,7 @@ export function rankPower(rank: number): number {
   return 1 + RANK_POWER_STEP * Math.max(0, rank - 1);
 }
 
-/** SkillDefinition.Cooldown, then gear cooldown reduction (PlayerSkills.cs:328). */
+/** SkillDefinition.Cooldown, then gear cooldown reduction (PlayerSkills.Use). */
 export function cooldownAt(
   skill: { cooldown: number; cooldownPerRank: number; minCooldownFraction: number },
   rank: number,
