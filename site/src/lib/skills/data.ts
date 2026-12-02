@@ -1,6 +1,7 @@
 // Typed views of the records the skill planner needs: skills, classes, buffs, gear and the player's combat numbers.
 // Records are untyped JSON, so every field is read through a defaulting accessor here and trusted after.
 import type { Entity, Snapshot } from "../model";
+import { xpCurve } from "../progression";
 import { parseRef } from "../refs";
 import type { TypeInfo } from "../typeinfo";
 import { EMPTY_STATS, type DamageType, type PlayerBase, type StatBlock } from "./formulas";
@@ -107,6 +108,8 @@ export type SkillData = {
   effects: Map<string, StatusEffect>;
   gear: Gear[];
   constants: CombatConstants;
+  /** The highest level a player can reach (Experience.maxLevel). */
+  maxLevel: number;
   weaponName: (type: number) => string;
   slotName: (slot: number) => string;
 };
@@ -128,6 +131,7 @@ export function loadSkillData(snapshot: Snapshot): SkillData {
     effects: new Map(of("StatusEffectDefinition").map((e) => [e.key, toEffect(e)])),
     gear: of("EquipmentDefinition").map(toGear),
     constants: findConstants(snapshot),
+    maxLevel: clientNumber(xpCurve(snapshot)?.maxLevel, "Experience.maxLevel"),
     weaponName: (type) => snapshot.typeInfo.enumLabel("WeaponType", type),
     slotName: (slot) => snapshot.typeInfo.enumLabel("EquipmentSlot", slot),
   };

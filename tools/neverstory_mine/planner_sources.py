@@ -1,6 +1,6 @@
-"""Which client files the site's skill planner copies its math from, and whether a patch changed them.
+"""Which client files the site copies its math from (skill planner, XP, enemy scaling, enchanting), and whether a patch changed them.
 
-The planner's TypeScript names its sources (`Projectile.cs`, `CombatMath.Offensive`, `PlayerStats`), so those
+That TypeScript names its sources (`Projectile.cs`, `CombatMath.Offensive`, `PlayerStats`), so those
 mentions are the list: a name counts when a decompiled .cs file of that name exists.
 """
 
@@ -11,9 +11,9 @@ from pathlib import Path
 NAME_PATTERN = re.compile(r"\b([A-Z][A-Za-z0-9]*)(?=\.cs\b|\.[A-Za-z])|\b([A-Z][a-z0-9]+(?:[A-Z][a-z0-9]*)+)\b")
 
 
-def referenced_names(planner_dir: Path) -> set[str]:
+def referenced_names(*dirs: Path) -> set[str]:
     names = set()
-    for path in planner_dir.glob("*.ts"):
+    for path in (path for folder in dirs for path in folder.glob("*.ts")):
         if path.name.endswith(".test.ts"):
             continue
         for match in NAME_PATTERN.finditer(path.read_text(encoding="utf-8")):

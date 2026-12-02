@@ -5,7 +5,7 @@ import { collectRefs } from "../lib/refs";
 import type { AssetEntry } from "../lib/schemas";
 import { useApp } from "../ui/context";
 import { usePersistentState } from "../ui/hooks";
-import { Badge, Button, buttonClass, cx, EmptyState, SearchInput, Section } from "../ui/primitives";
+import { BackLink, Badge, Button, buttonClass, cx, EmptyState, SearchInput, Section } from "../ui/primitives";
 import { EntityLink } from "./detail/links";
 
 const IMAGE_FOLDERS = new Set<AssetFolder>(["sprites", "textures"]);
@@ -29,10 +29,12 @@ export function GalleryView({ folder, file }: { folder: string; file: string | u
   const sourceNote = snapshot.assets.sourceVersion !== snapshot.version ? ` · from ${snapshot.assets.sourceVersion}` : "";
   return (
     <div className="flex h-full min-h-0">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
+      <div className={cx("flex min-w-0 flex-1 flex-col", selected && "max-md:hidden")}>
+        <div className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-2.5">
           <h1 className="text-lg font-semibold text-white capitalize">{folder}</h1>
-          <SearchInput value={search} onChange={setSearch} placeholder={`Search ${entries.length} ${folder}`} />
+          <div className="flex min-w-40 flex-1">
+            <SearchInput value={search} onChange={setSearch} placeholder={`Search ${entries.length} ${folder}`} />
+          </div>
           <span className="text-xs whitespace-nowrap text-muted">{shown.length} shown{sourceNote}</span>
           {isImage && (
             <label className="flex items-center gap-2 text-xs text-muted">
@@ -67,7 +69,8 @@ export function GalleryView({ folder, file }: { folder: string; file: string | u
           )}
         </div>
       </div>
-      <aside className="w-[min(30rem,38vw)] shrink-0 overflow-y-auto border-l border-line bg-panel/40">
+      <aside className={cx("w-full overflow-y-auto border-line bg-panel/40 md:block md:w-[min(30rem,38vw)] md:shrink-0 md:border-l", !selected && "hidden")}>
+        <BackLink href={href({ view: "gallery", folder })}><span className="capitalize">{folder}</span></BackLink>
         {selected ? <AssetDetail key={selected.file} folder={folder} entry={selected} /> : <EmptyState title="Pick a file">Images open here at full size with the entities that use them.</EmptyState>}
       </aside>
     </div>

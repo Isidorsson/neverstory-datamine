@@ -31,6 +31,7 @@ export const PLAYER_CLASSES: TypeSchema["classes"] = {
       baseDefense: 2, defensePerLevel: 1, baseCrit: 0.08, critDamage: 1.5, regenPer5: 0.03,
     }),
   },
+  Experience: { base: "MonoBehaviour", fields: defaults({ baseXp: 100, maxLevel: 30 }) },
   PlayerMana: { base: "MonoBehaviour", fields: defaults({ baseMax: 60, perLevel: 5, regenInCombatPer5: 0.015, regenOutOfCombatPer5: 0.03 }) },
 };
 

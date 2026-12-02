@@ -26,6 +26,12 @@ class PlannerSourcesTest(unittest.TestCase):
         self.assertTrue({"Projectile", "CombatMath", "PlayerStats", "PlayerMana"} <= names)
         self.assertNotIn("TestOnlyThing", names)
 
+    def test_names_are_collected_from_every_folder(self):
+        write(self.root / "skills", "formulas.ts", "// Projectile.cs")
+        write(self.root / "clientMath", "experience.ts", "// Experience.cs")
+        names = referenced_names(self.root / "skills", self.root / "clientMath")
+        self.assertTrue({"Projectile", "Experience"} <= names)
+
     def test_reports_changed_added_and_removed_referenced_files_only(self):
         old, new = self.root / "old", self.root / "new"
         write(old, "Combat/PlayerCombat.cs", "int a = 1;")

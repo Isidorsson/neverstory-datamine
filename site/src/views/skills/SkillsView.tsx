@@ -11,7 +11,7 @@ import { BuildPanel } from "./BuildPanel";
 export function SkillsView({ query }: { query: string }) {
   const app = useApp();
   const data = loadSkillData(app.snapshot);
-  const parsed = parseBuild(query);
+  const parsed = parseBuild(query, data.maxLevel);
   const build: Build = parsed.classKey ? parsed : { ...parsed, classKey: playableClasses(data)[0]?.entity.key ?? "" };
   const character = resolveCharacter(data, build);
   if (!character || data.skills.length === 0) {
@@ -22,9 +22,9 @@ export function SkillsView({ query }: { query: string }) {
   const target = targetFromRecord(build.target ? app.snapshot.byKey.get(build.target)?.record : undefined);
 
   return (
-    <div className="flex h-full min-h-0">
+    <div className="flex h-full min-h-0 flex-col max-md:overflow-y-auto md:flex-row">
       <BuildPanel data={data} character={character} skills={skills} onChange={update} />
-      <div className="min-w-0 flex-1 overflow-y-auto px-5 py-4">
+      <div className="min-w-0 px-4 py-4 md:flex-1 md:overflow-y-auto md:px-5">
         <header className="mb-3 flex flex-wrap items-baseline gap-x-3">
           <h1 className="text-lg font-semibold text-white">Skill planner</h1>
           <p className="text-sm text-muted">Pick what you want more of, and the planner lays out which skill to put each point in. Click a point to see why.</p>

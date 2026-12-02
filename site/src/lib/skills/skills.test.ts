@@ -43,14 +43,15 @@ describe("build URL", () => {
   test("defaults serialize to nothing", () => expect(serializeBuild(DEFAULT_BUILD)).toBe(""));
   test("round-trips", () => {
     const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false, fight: 120 };
-    expect(parseBuild(serializeBuild(build))).toEqual(build);
+    expect(parseBuild(serializeBuild(build), 30)).toEqual(build);
   });
   test("unlearned skills stay out of the URL", () => {
     expect(serializeBuild({ ...DEFAULT_BUILD, ranks: { a: 0, b: 2 } })).toBe("r=b%3A2");
   });
+  test("the default level stays under a lower cap", () => expect(parseBuild("", 10).level).toBe(10));
   test("clamps junk", () => {
-    const build = parseBuild("l=999&n=-4&r=a:x,b:2");
-    expect(build.level).toBe(60);
+    const build = parseBuild("l=999&n=-4&r=a:x,b:2", 15);
+    expect(build.level).toBe(15);
     expect(build.targets).toBe(1);
     expect(build.ranks).toEqual({ b: 2 });
   });

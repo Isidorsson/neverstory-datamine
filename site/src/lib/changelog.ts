@@ -1,6 +1,6 @@
 // The changelog: each version's data changes against the one before, grouped so they read as notes.
 import { diffData, type FieldChange } from "./diff";
-import { toEntity } from "./model";
+import { toEntities } from "./model";
 import type { Rec, VersionEntry } from "./schemas";
 
 /** A field that changed on at least this many entries of one type, all in the same way, reads as one line. */
@@ -138,8 +138,5 @@ function changedCount(t: TypeChanges): number {
 }
 
 function labelsOf(data: Map<string, Rec[]>): [string, string][] {
-  return [...data.entries()].flatMap(([type, records]) => records.map((r): [string, string] => {
-    const entity = toEntity(type, r);
-    return [entity.key, entity.label];
-  }));
+  return [...data.entries()].flatMap(([type, records]) => toEntities(type, records).map((entity): [string, string] => [entity.key, entity.label]));
 }

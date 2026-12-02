@@ -3,7 +3,7 @@ import type { AssetFolder } from "./model";
 import { ITEM_TYPES } from "./prices";
 import type { Route } from "./router";
 
-export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills" | "damage";
+export type ViewId = "overview" | "scenes" | "worldmap" | "gallery" | "changelog" | "skills" | "damage" | "leveling" | "enchanting" | "quests";
 
 export type NavItem =
   | { kind: "type"; type: string; title: string }
@@ -33,6 +33,8 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       view("skills", "Skill planner"),
       view("damage", "Skill damage"),
+      view("leveling", "Leveling"),
+      view("enchanting", "Enchanting"),
       type("EnemyDefinition", "Enemies"),
       type("SkillDefinition", "Skills"),
       type("StatusEffectDefinition", "Effects"),
@@ -50,7 +52,7 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     title: "Story",
-    items: [type("QuestDefinition", "Quests"), type("DialogueDefinition", "Dialogue"), type("TitleDefinition", "Titles")],
+    items: [type("QuestDefinition", "Quests"), view("quests", "Quest chains"), type("DialogueDefinition", "Dialogue"), type("TitleDefinition", "Titles")],
   },
   {
     title: "Art & files",
@@ -114,10 +116,10 @@ export const DEFAULT_COLUMNS: Record<string, string[]> = {
     "dodgePercent", "healthPerSecond", "expPercent",
   ],
   ClassDefinition: ["@icon", "@label", "parent", "requiredLevel", "mentor", "advancementQuest", "weapons#"],
-  RoomDefinition: ["@label", "id", "scenePath", "safe", "indoor", "partyDungeon", "exits#", "spawns#"],
+  RoomDefinition: ["@label", "id", "scenePath", "safe", "indoor", "partyDungeon", "exits#"],
   NpcDefinition: ["@icon", "@label", "title", "homeRoom", "services", "shop", "dialogue", "inRealm"],
   QuestDefinition: [
-    "@label", "category", "location", "requiredLevel", "contentLevel", "giver", "repeatable", "objectives#", "rewards#",
+    "@label", "category", "location", "requiredLevel", "contentLevel", "giver", "repeatable", "prerequisites#", "objectives#", "rewards#",
   ],
   DialogueDefinition: ["@label", "id", "nodes#"],
   TitleDefinition: ["@icon", "@label", "region", "board"],

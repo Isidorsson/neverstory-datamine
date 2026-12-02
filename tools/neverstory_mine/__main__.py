@@ -24,7 +24,9 @@ from .schema import extract_schema
 from .unity_env import load_environment
 
 DATAMINE_ROOT = Path(__file__).resolve().parents[2]
-PLANNER_DIR = DATAMINE_ROOT / "site" / "src" / "lib" / "skills"
+SITE_LIB = DATAMINE_ROOT / "site" / "src" / "lib"
+# Site code that copies client formulas.
+CLIENT_MATH_DIRS = [SITE_LIB / "skills", SITE_LIB / "clientMath"]
 STEPS = ("code", "schema", "data", "scenes", "assets")
 
 
@@ -71,12 +73,13 @@ def run_diff(snapshots: Path, version: str, base: str | None) -> None:
 
 
 def warn_planner_sources(old_code: Path, new_code: Path) -> None:
-    """The planner's formulas are copied from these client files, so a change means checking them by hand."""
-    if not (old_code.is_dir() and new_code.is_dir() and PLANNER_DIR.is_dir()):
+    """The site's formulas are copied from these client files, so a change means checking them by hand."""
+    if not (old_code.is_dir() and new_code.is_dir()):
         return
-    changed = changed_planner_sources(old_code, new_code, referenced_names(PLANNER_DIR))
+    changed = changed_planner_sources(old_code, new_code, referenced_names(*CLIENT_MATH_DIRS))
     if changed:
-        print(f"  WARNING: the skill planner copies math from {len(changed)} changed client file(s); check {PLANNER_DIR.relative_to(DATAMINE_ROOT).as_posix()}:")
+        places = " and ".join(d.relative_to(DATAMINE_ROOT).as_posix() for d in CLIENT_MATH_DIRS)
+        print(f"  WARNING: the site copies math from {len(changed)} changed client file(s); check {places}:")
         for path in changed:
             print(f"    {path}")
 

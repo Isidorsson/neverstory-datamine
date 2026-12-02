@@ -147,6 +147,11 @@ export function Section({ title, count, children, actions }: { title: string; co
   );
 }
 
+/** On narrow screens a detail page covers the list it came from; this leads back. */
+export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} className="block border-b border-line px-5 py-2.5 text-sm text-sky-300 hover:underline md:hidden">← {children}</a>;
+}
+
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex h-full flex-col items-center justify-center gap-1.5 p-8 text-center">

@@ -1,6 +1,7 @@
 // The in-memory model of one snapshot: entities by type, a name index, backlinks and scene placements.
 import { snapshotUrl } from "./paths";
 import { collectRefs, parseRef } from "./refs";
+import { withDistinctLabels } from "./rooms";
 import type { AssetEntry, Rec, Scene, VersionEntry } from "./schemas";
 import { TypeInfo } from "./typeinfo";
 
@@ -49,7 +50,7 @@ export function buildSnapshot(parts: SnapshotParts): Snapshot {
   const types = new Map<string, Entity[]>();
   const byKey = new Map<string, Entity>();
   for (const [type, records] of parts.data) {
-    const entities = records.map((record) => toEntity(type, record));
+    const entities = toEntities(type, records);
     types.set(type, entities);
     for (const entity of entities) if (!byKey.has(entity.key)) byKey.set(entity.key, entity);
   }
@@ -64,6 +65,12 @@ export function buildSnapshot(parts: SnapshotParts): Snapshot {
     typeInfo: parts.typeInfo,
     assets: parts.assets,
   };
+}
+
+/** Every entity of one type, with labels that tell apart the rooms that share a name. */
+export function toEntities(type: string, records: Rec[]): Entity[] {
+  const entities = records.map((record) => toEntity(type, record));
+  return type === "RoomDefinition" ? withDistinctLabels(entities) : entities;
 }
 
 export function toEntity(type: string, record: Rec): Entity {
@@ -105,13 +112,15 @@ function buildPlacements(scenes: Scene[], byKey: Map<string, Entity>): Map<strin
 
 export function makeAssetCatalog(sourceVersion: string | null, folders: Map<AssetFolder, AssetEntry[]>): AssetCatalog {
   const byName = new Map<string, Map<string, string>>();
+  const homes = new Map<string, string>();
   for (const [folder, entries] of folders) {
+    for (const entry of entries) if (entry.home) homes.set(`${folder}/${entry.file}`, entry.home);
     const names = new Map<string, string>();
     for (const entry of entries) if (!names.has(entry.name)) names.set(entry.name, entry.file);
     byName.set(folder, names);
   }
   const fileUrl = (folder: AssetFolder, file: string) =>
-    snapshotUrl(`${sourceVersion}/assets/${folder}/${encodeURIComponent(file)}`);
+    snapshotUrl((homes.get(`${folder}/${file}`) ?? `${sourceVersion}/assets/${folder}/${file}`).split("/").map(encodeURIComponent).join("/"));
   const url = (kind: string, name: string) => {
     if (!sourceVersion) return null;
     for (const folder of IMAGE_LOOKUP_ORDER[kind] ?? []) {

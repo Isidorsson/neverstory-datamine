@@ -159,7 +159,7 @@ function BulkLine({ change, plural, labels }: { change: BulkChange; plural: stri
         <Bullet />
         <span>{summary} <span className="text-xs text-faint group-open:hidden">(show)</span></span>
       </summary>
-      <ul className="mt-1 ml-3 grid grid-cols-2 gap-x-6 gap-y-0.5 border-l border-line pl-3">
+      <ul className="mt-1 ml-3 grid gap-x-6 sm:grid-cols-2 gap-y-0.5 border-l border-line pl-3">
         {change.items.map((i) => (
           <li key={i.key} className="flex justify-between gap-2">
             <Name entryKey={i.key} labels={labels} />

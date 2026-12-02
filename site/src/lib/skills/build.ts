@@ -24,7 +24,6 @@ export type Build = {
   fight: number;
 };
 
-export const MAX_LEVEL = 60;
 export const MAX_TARGETS = 8;
 export const FIGHT_LENGTHS = [30, 60, 120, 300] as const;
 
@@ -42,11 +41,12 @@ export const DEFAULT_BUILD: Build = {
   fight: 60,
 };
 
-export function parseBuild(query: string): Build {
+/** maxLevel: the level cap of the client the build is for. */
+export function parseBuild(query: string, maxLevel: number): Build {
   const p = new URLSearchParams(query);
   return {
     classKey: p.get("c") ?? DEFAULT_BUILD.classKey,
-    level: intIn(p.get("l"), 1, MAX_LEVEL, DEFAULT_BUILD.level),
+    level: intIn(p.get("l"), 1, maxLevel, Math.min(maxLevel, DEFAULT_BUILD.level)),
     weapon: intIn(p.get("w"), -1, 99, DEFAULT_BUILD.weapon),
     ranks: parseRanks(p.get("r")),
     gear: p.get("g") === "none" ? "none" : "best",

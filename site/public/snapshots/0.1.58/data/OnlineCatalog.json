@@ -182,8 +182,6 @@
     ],
     "playerPrefab": "GameObject:PF_ChibiPlayer",
     "goldDropModel": "GameObject:SM_Loot_GoldCoins",
-    "endpoint": "https://82.70.63.5:2567",
-    "certificateSha256": "276d628bb85d018447b45e85b639216cd47df6d79c12e4d8296836a58cae8cfd",
     "titles": [
       "MonoBehaviour:TTL_rosetta_warden"
     ],

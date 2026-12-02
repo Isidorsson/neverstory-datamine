@@ -19,6 +19,12 @@ describe("versionChanges", () => {
     expect(changes.labels.get("EN_3")).toBe("Enemy 3");
   });
 
+  test("rooms that share a name keep distinct labels", () => {
+    const rooms = ["quarry", "grotto"].map((part) => ({ m_Name: `ROOM_${part}`, id: `black_${part}`, displayName: "Blackwater" }));
+    const { labels } = versionChanges(new Map([["RoomDefinition", rooms]]), new Map([["RoomDefinition", rooms]]));
+    expect([labels.get("ROOM_quarry"), labels.get("ROOM_grotto")]).toEqual(["Blackwater (quarry)", "Blackwater (grotto)"]);
+  });
+
   test("added and removed entries are listed by key", () => {
     const changes = versionChanges(new Map([["ItemDefinition", [{ m_Name: "IT_old" }]]]), new Map([["ItemDefinition", [{ m_Name: "IT_new", displayName: "New" }]]]));
     expect(changes.types[0]).toMatchObject({ added: ["IT_new"], removed: ["IT_old"] });

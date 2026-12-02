@@ -5,7 +5,7 @@ import { defaultColumnIds, discoverColumns } from "../lib/columns";
 import { cellText, runQuery, toCsv, type ColumnFilter, type Sort } from "../lib/query";
 import { useApp } from "../ui/context";
 import { isStringArray, useHotkeys, usePersistentState } from "../ui/hooks";
-import { EmptyState } from "../ui/primitives";
+import { BackLink, cx, EmptyState } from "../ui/primitives";
 import { CompareDialog } from "./CompareDialog";
 import { EntityDetail } from "./detail/EntityDetail";
 import { DataTable } from "./table/DataTable";
@@ -78,11 +78,11 @@ export function TypeView({ type, selectedKey }: { type: string; selectedKey: str
   if (entities.length === 0) return <EmptyState title={`No ${typeTitle(type)} in ${app.version}`} />;
   return (
     <div className="flex h-full min-h-0">
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-baseline gap-3 px-4 pt-3">
+      <div className={cx("flex min-w-0 flex-1 flex-col", selected && "max-md:hidden")}>
+        <header className="flex flex-wrap items-baseline gap-x-3 px-4 pt-3">
           <h1 className="text-lg font-semibold text-white">{typeTitle(type)}</h1>
           <span className="font-mono text-xs text-muted">{type}</span>
-          {!selected && <span className="ml-auto text-xs text-muted">Click a name, or use ↑ ↓ (or j k), to see its details</span>}
+          {!selected && <span className="ml-auto hidden text-xs text-muted lg:inline">Click a name, or use ↑ ↓ (or j k), to see its details</span>}
         </header>
         <Toolbar
           search={search}
@@ -122,7 +122,8 @@ export function TypeView({ type, selectedKey }: { type: string; selectedKey: str
         </div>
       </div>
       {selected && (
-        <aside className="w-[min(34rem,40vw)] shrink-0 overflow-y-auto border-l border-line bg-panel/40">
+        <aside className="w-full overflow-y-auto border-line bg-panel/40 md:w-[min(34rem,45vw)] md:shrink-0 md:border-l">
+          <BackLink href={app.href({ view: "type", type })}>{typeTitle(type)}</BackLink>
           <EntityDetail key={selected.key} entity={selected} />
         </aside>
       )}

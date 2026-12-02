@@ -9,7 +9,7 @@ import { formatGain, formatValue, GOAL_COLOR, GoalDot } from "./goals";
 import { SkillIcon } from "./SkillIcon";
 
 const CELL = 24;
-const LABEL_WIDTH = "15rem";
+const LABEL_WIDTH = "min(15rem, 45vw)";
 const BAR_HEIGHT = 34;
 const LINE_HEIGHT = 38;
 /** Learning a skill can dwarf every later point; the bar scale tops out at this many times the runner-up. */

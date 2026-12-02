@@ -4,7 +4,7 @@ import { sceneTreeUrl } from "../../lib/api";
 import { collectRefs } from "../../lib/refs";
 import type { Placed, Scene } from "../../lib/schemas";
 import { useApp } from "../../ui/context";
-import { Badge, buttonClass, cx, EmptyState, SearchInput, Section } from "../../ui/primitives";
+import { BackLink, Badge, buttonClass, cx, EmptyState, SearchInput, Section } from "../../ui/primitives";
 import { FieldList } from "../../ui/values";
 import { EntityLink } from "../detail/links";
 import { categorize, CATEGORY_STYLE, SceneMap, type Category } from "./SceneMap";
@@ -18,7 +18,7 @@ export function ScenesView({ sceneName }: { sceneName: string | undefined }) {
   const listed = scenes.filter((s) => s.scene.toLowerCase().includes(filter.toLowerCase()));
   return (
     <div className="flex h-full min-h-0">
-      <nav className="flex w-64 shrink-0 flex-col border-r border-line">
+      <nav className={cx("w-full shrink-0 flex-col border-line md:flex md:w-64 md:border-r", scene ? "hidden" : "flex")}>
         <div className="p-3">
           <SearchInput value={filter} onChange={setFilter} placeholder="Filter scenes" />
         </div>
@@ -33,7 +33,8 @@ export function ScenesView({ sceneName }: { sceneName: string | undefined }) {
           ))}
         </ul>
       </nav>
-      <div className="min-w-0 flex-1 overflow-y-auto">
+      <div className={cx("min-w-0 flex-1 overflow-y-auto", !scene && "max-md:hidden")}>
+        {scene && <BackLink href={href({ view: "scenes" })}>Scenes</BackLink>}
         {scene ? <SceneDetail key={scene.scene} scene={scene} /> : <EmptyState title="Pick a scene">The number next to each scene is how many enemies are placed in it.</EmptyState>}
       </div>
     </div>
@@ -111,19 +112,21 @@ function SceneDetail({ scene }: { scene: Scene }) {
         </Section>
       )}
       <Section title="Placed objects" count={rows.length} actions={<div className="w-56"><SearchInput value={search} onChange={setSearch} placeholder="Filter" /></div>}>
-        <table className="w-full text-sm">
-          <tbody>
-            {rows.map((p, index) => (
-              <tr key={`${p.path}#${index}`} onClick={() => setSelectedPath(p.path)} className={cx("cursor-pointer border-t border-line/50", p.path === selectedPath ? "bg-accent/10" : "hover:bg-raised/50")}>
-                <td className="py-1 pr-2"><span className="inline-block size-2 rounded-full" style={{ background: CATEGORY_STYLE[categorize(p)].color }} /></td>
-                <td className="py-1 pr-3 font-medium text-zinc-100">{labelOf(p)}{!p.active && <Badge tone="bad">inactive</Badge>}</td>
-                <td className="max-w-64 truncate py-1 pr-3 font-mono text-[11px] text-muted" title={p.path}>{p.path}</td>
-                <td className="py-1 pr-3 text-xs text-muted">{Object.keys(p.components).join(", ")}</td>
-                <td className="py-1 text-right font-mono text-[11px] text-muted">{p.position.map((v) => v.toFixed(1)).join(", ")}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <tbody>
+              {rows.map((p, index) => (
+                <tr key={`${p.path}#${index}`} onClick={() => setSelectedPath(p.path)} className={cx("cursor-pointer border-t border-line/50", p.path === selectedPath ? "bg-accent/10" : "hover:bg-raised/50")}>
+                  <td className="py-1 pr-2"><span className="inline-block size-2 rounded-full" style={{ background: CATEGORY_STYLE[categorize(p)].color }} /></td>
+                  <td className="py-1 pr-3 font-medium text-zinc-100">{labelOf(p)}{!p.active && <Badge tone="bad">inactive</Badge>}</td>
+                  <td className="max-w-64 truncate py-1 pr-3 font-mono text-[11px] text-muted" title={p.path}>{p.path}</td>
+                  <td className="py-1 pr-3 text-xs text-muted">{Object.keys(p.components).join(", ")}</td>
+                  <td className="py-1 text-right font-mono text-[11px] text-muted">{p.position.map((v) => v.toFixed(1)).join(", ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Section>
       <Section title="Props" count={Object.keys(scene.props).length}>
         <div className="flex flex-wrap gap-1.5">

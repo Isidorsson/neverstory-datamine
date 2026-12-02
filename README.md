@@ -31,6 +31,7 @@ datamine/
     tests/                  unit tests
   site/                     the website (Vite + React + Tailwind, run with Bun)
     src/lib/                data model, columns, search/filter query language, diff, routing
+    src/lib/clientMath/     XP, side-view enemy stats and enchanting, as the client computes them
     src/views/              tables + detail panel, scenes, world map, gallery, patch notes
     scripts/export-pages.ts copies the public subset of snapshots/ into site/public/snapshots
   .github/workflows/        builds and deploys the site to GitHub Pages on push to main
@@ -57,7 +58,7 @@ datamine/
 
 The game updates itself on launch. After a patch, run `mine.ps1` again: the new version gets a new snapshot folder and is diffed against the last one automatically. To diff code, use `git diff --no-index snapshots/<old>/code snapshots/<new>/code`.
 
-Game data and the player's numbers reach the site on their own: the planner reads `PlayerCombat`, `PlayerStats` and `PlayerMana` from the scene, else the code defaults and `const` values that `schema.json` records. The rest of its formulas are copied from client code, so the diff step warns when a client file the planner names (in `site/src/lib/skills/*.ts`) changed; check those by hand.
+Game data and the player's numbers reach the site on their own: the planner reads `PlayerCombat`, `PlayerStats` and `PlayerMana` from the scene, else the code defaults and `const` values that `schema.json` records. The formulas for skills, XP, enemy stats and enchanting are copied from client code, so the diff step warns when a client file named in `site/src/lib/skills/*.ts` or `site/src/lib/clientMath/*.ts` changed; check those by hand.
 
 Tests: `cd tools; ..\.venv\Scripts\python -m unittest discover -s tests -t .`
 
@@ -81,6 +82,16 @@ The **Skill planner** (`#/skills`) is a talent window plus rankings:
 - **Buffs, passives and sustain:** shows each skill's values at your rank, what it adds to damage, and buff uptime.
 - **Formulas:** the math mirrors the client code (`lib/skills/formulas.ts`, with file references). Online, the server has the final say.
 - **Sharing:** the URL holds the whole build.
+
+Other pages:
+
+- **Leveling** (`#/leveling`): XP and base stats per level up to the game's cap, and which enemies to fight. The same cap limits the planner.
+- **Enchanting** (`#/enchanting`): the guide's odds and average attempts. Each piece of gear lists its stats from +0 to +10.
+- **Quest chains** (`#/quests`): which quest opens which. A quest's own page lists what it requires and unlocks.
+- **World map** (`#/map`): zoomable, with each room's level range.
+- **Rooms and enemies:** a room lists its enemies, NPCs, quests and exits. An enemy shows its side-view health and damage, XP per kill and where it is found.
+
+`bun run export` publishes each identical image once: a later version's `_index.json` points at the version that has the file, so never delete an older version's folder on its own. It also leaves the server endpoint and certificate hash out of the published `OnlineCatalog.json` and diffs.
 
 To publish a new game version: run `mine.ps1`, then `bun run export` in `site/`, commit and push. The workflow rebuilds the site.
 

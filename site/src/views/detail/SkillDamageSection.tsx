@@ -1,6 +1,6 @@
 // An attack skill's page: its damage at the rank and crowd you pick, where it places among the other attack skills, and every rank against 1 to 8 enemies.
 import { useState } from "react";
-import { MAX_LEVEL, MAX_TARGETS, serializeBuild, type GearMode } from "../../lib/skills/build";
+import { MAX_TARGETS, serializeBuild, type GearMode } from "../../lib/skills/build";
 import { compareAttacks, damageByRank, placeOf, standings, valueAt, type AttackLine, type CompareSettings, type Metric } from "../../lib/skills/compare";
 import { isAttack, targetCap, targetFromRecord } from "../../lib/skills/damage";
 import { loadSkillData, type Skill, type SkillData } from "../../lib/skills/data";
@@ -53,7 +53,7 @@ function SkillDamage({ data, skill }: { data: SkillData; skill: Skill }) {
 
   return (
     <Section title="Damage" actions={<a href={plannerLink} className="text-xs text-sky-300 hover:underline">Open in planner</a>}>
-      <Controls skill={skill} options={options} onChange={set} />
+      <Controls skill={skill} maxLevel={data.maxLevel} options={options} onChange={set} />
       <Headline line={line} lines={lines} enemies={options.enemies} metric={metric} />
       <EnemyBars line={line} scale={valueAt(line, MAX_TARGETS, "perSecond") || 1} color={color} enemies={options.enemies} onPick={(enemies) => set({ enemies })} />
 
@@ -169,12 +169,12 @@ function Comparisons({ line, lines, next, enemies, metric, rankPower }: Comparis
   );
 }
 
-function Controls({ skill, options, onChange }: { skill: Skill; options: Options; onChange: (patch: Partial<Options>) => void }) {
+function Controls({ skill, maxLevel, options, onChange }: { skill: Skill; maxLevel: number; options: Options; onChange: (patch: Partial<Options>) => void }) {
   return (
     <div className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-muted">
       <label className="flex items-center justify-between gap-2">
         Level
-        <input type="number" min={1} max={MAX_LEVEL} value={options.level} onChange={(e) => onChange({ level: clampInt(e.target.value, 1, MAX_LEVEL) })} className={cx(INPUT, "w-16 text-right")} />
+        <input type="number" min={1} max={maxLevel} value={options.level} onChange={(e) => onChange({ level: clampInt(e.target.value, 1, maxLevel) })} className={cx(INPUT, "w-16 text-right")} />
       </label>
       <label className="flex items-center justify-between gap-2">
         Rank

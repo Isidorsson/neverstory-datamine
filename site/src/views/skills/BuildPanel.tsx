@@ -1,9 +1,10 @@
 // Left column of the planner: who you are (class, level, weapon), your ranks, and the rarer settings folded away.
 import { useState } from "react";
 import { formatNumber, formatPercent } from "../../lib/format";
-import { DEFAULT_BUILD, FIGHT_LENGTHS, MAX_LEVEL, MAX_TARGETS, type Build } from "../../lib/skills/build";
+import { DEFAULT_BUILD, FIGHT_LENGTHS, MAX_TARGETS, type Build } from "../../lib/skills/build";
 import { playableClasses, weaponChoices, weaponHasItems, type Character } from "../../lib/skills/character";
 import type { Skill, SkillData } from "../../lib/skills/data";
+import { clampInt } from "../../lib/skills/display";
 import { useApp } from "../../ui/context";
 import { AssetImage, Button, buttonLook, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
@@ -16,12 +17,12 @@ export function BuildPanel({ data, character, skills, onChange }: Props) {
   const { build } = character;
   const set = (patch: Partial<Build>) => onChange({ ...build, ...patch });
   return (
-    <aside className="flex w-72 shrink-0 flex-col gap-4 overflow-y-auto border-r border-line bg-panel/30 p-4 text-sm">
+    <aside className="flex shrink-0 flex-col gap-4 border-line max-md:border-b md:w-72 md:overflow-y-auto md:border-r bg-panel/30 p-4 text-sm">
       <ClassPicker data={data} character={character} onPick={(classKey) => set({ classKey, weapon: -1 })} />
-      <Field label="Level" hint={`1 to ${MAX_LEVEL}`}>
+      <Field label="Level" hint={`1 to ${data.maxLevel}`}>
         <div className="flex items-center gap-2">
-          <input type="range" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: Number(e.target.value) })} className="flex-1 accent-accent" aria-label="Level" />
-          <input type="number" min={1} max={MAX_LEVEL} value={build.level} onChange={(e) => set({ level: clampLevel(Number(e.target.value)) })} className="h-7 w-14 rounded-md border border-line bg-surface px-2 text-right font-mono" aria-label="Level value" />
+          <input type="range" min={1} max={data.maxLevel} value={build.level} onChange={(e) => set({ level: Number(e.target.value) })} className="flex-1 accent-accent" aria-label="Level" />
+          <input type="number" min={1} max={data.maxLevel} value={build.level} onChange={(e) => set({ level: clampInt(e.target.value, 1, data.maxLevel) })} className="h-7 w-14 rounded-md border border-line bg-surface px-2 text-right font-mono" aria-label="Level value" />
         </div>
       </Field>
       {weaponChoices(character.gameClass).length > 1 && (
@@ -82,7 +83,7 @@ export function BuildPanel({ data, character, skills, onChange }: Props) {
           <Stats character={character} />
         </div>
       </details>
-      <Actions build={build} onChange={onChange} />
+      <Actions build={build} maxLevel={data.maxLevel} onChange={onChange} />
     </aside>
   );
 }
@@ -173,7 +174,7 @@ function Stats({ character }: { character: Character }) {
   );
 }
 
-function Actions({ build, onChange }: { build: Build; onChange: (build: Build) => void }) {
+function Actions({ build, maxLevel, onChange }: { build: Build; maxLevel: number; onChange: (build: Build) => void }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
@@ -187,7 +188,7 @@ function Actions({ build, onChange }: { build: Build; onChange: (build: Build) =
   return (
     <div className="mt-auto flex flex-wrap gap-1.5 border-t border-line pt-3">
       <Button onClick={() => void copy()} title="The URL holds the whole build">{copied ? "Copied" : "Copy build link"}</Button>
-      <Button onClick={() => onChange({ ...DEFAULT_BUILD, classKey: build.classKey })}>Reset</Button>
+      <Button onClick={() => onChange({ ...DEFAULT_BUILD, level: Math.min(maxLevel, DEFAULT_BUILD.level), classKey: build.classKey })}>Reset</Button>
     </div>
   );
 }
@@ -213,6 +214,5 @@ export function Toggle({ checked, onChange, label }: { checked: boolean; onChang
   );
 }
 
-const clampLevel = (value: number) => Math.min(MAX_LEVEL, Math.max(1, Math.round(value) || 1));
 const num = (value: unknown) => (typeof value === "number" ? value : 0);
 const round = (value: number) => Math.round(value * 100) / 100;

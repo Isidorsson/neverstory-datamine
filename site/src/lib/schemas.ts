@@ -74,5 +74,13 @@ export const versionDiffSchema = z.object({
 export type VersionDiff = z.infer<typeof versionDiffSchema>;
 export type CodeFileChange = VersionDiff["code"][number];
 
-export const assetIndexSchema =z.array(z.object({ file: z.string(), name: z.string(), asset: z.string() }));
+export const assetIndexSchema = z.array(
+  z.object({
+    file: z.string(),
+    name: z.string(),
+    asset: z.string(),
+    /** Where under snapshots/ the file is, when not in its own folder (the public export stores identical images once). */
+    home: z.string().optional(),
+  }),
+);
 export type AssetEntry = z.infer<typeof assetIndexSchema>[number];

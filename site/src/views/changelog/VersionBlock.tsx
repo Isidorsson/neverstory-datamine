@@ -18,16 +18,16 @@ export function VersionBlock({ entry, base, latest, search }: Props) {
   const at = capturedAt(entry);
   return (
     <article className="border-b border-line py-8 last:border-b-0">
-      <div className="flex gap-8">
-        <div className="w-40 shrink-0">
-          <div className="sticky top-6 space-y-1.5">
+      <div className="flex flex-col gap-4 md:flex-row md:gap-8">
+        <div className="shrink-0 md:w-40">
+          <div className="top-6 space-y-1.5 md:sticky">
             <h2 className="text-xl font-bold text-white">{entry.version}</h2>
             {latest && <Badge tone="accent">Latest</Badge>}
             {at && <div className="text-[13px] text-subtle" title="When the data was pulled from the game">{DATE.format(new Date(at))}</div>}
             {entry.manifest.game?.unity_version && <div className="text-[11px] text-faint">Unity {entry.manifest.game.unity_version}</div>}
           </div>
         </div>
-        <div className="min-w-0 flex-1 border-l border-line pl-8">
+        <div className="min-w-0 flex-1 border-line md:border-l md:pl-8">
           {base ? (
             <Suspense fallback={<p className="text-sm text-subtle">Comparing with {base}…</p>}>
               <VersionNotes version={entry.version} base={base} search={search} />

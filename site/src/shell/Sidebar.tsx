@@ -4,11 +4,44 @@ import type { Route } from "../lib/router";
 import { useApp } from "../ui/context";
 import { cx } from "../ui/primitives";
 
+const NAV = "flex-col overflow-y-auto py-3";
+
+/** Always there on wide screens; narrow ones have the MenuDrawer instead. */
 export function Sidebar({ route }: { route: Route }) {
+  return (
+    <nav className={cx(NAV, "hidden w-52 shrink-0 border-r border-line bg-panel/30 lg:flex")}>
+      <NavList route={route} />
+    </nav>
+  );
+}
+
+/** The same navigation as a modal drawer, closed by a pick, a tap outside, its button or Esc. */
+export function MenuDrawer({ route, onClose }: { route: Route; onClose: () => void }) {
+  return (
+    <dialog
+      ref={(el) => {
+        if (el && !el.open) el.showModal();
+      }}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
+      aria-label="Menu"
+      className="m-0 h-dvh max-h-none w-60 max-w-[80vw] border-r border-line bg-panel p-0 text-zinc-200 shadow-2xl backdrop:bg-black/60"
+    >
+      <nav onClick={(e) => e.target instanceof Element && e.target.closest("a") && onClose()} className={cx(NAV, "flex h-full")}>
+        <form method="dialog" className="mb-2 px-4">
+          <button type="submit" className="text-sm text-sky-300 hover:underline">Close menu</button>
+        </form>
+        <NavList route={route} />
+      </nav>
+    </dialog>
+  );
+}
+
+function NavList({ route }: { route: Route }) {
   const { snapshot, href } = useApp();
   const others = [...snapshot.types.keys()].filter((t) => !LISTED_TYPES.has(t)).sort();
   return (
-    <nav className="flex w-52 shrink-0 flex-col overflow-y-auto border-r border-line bg-panel/30 py-3">
+    <>
       {NAV_GROUPS.map((group) => (
         <div key={group.title} className="mb-3">
           <div className="px-4 pb-1 text-[10px] font-semibold tracking-widest text-subtle uppercase">{group.title}</div>
@@ -29,7 +62,7 @@ export function Sidebar({ route }: { route: Route }) {
           ))}
         </details>
       )}
-    </nav>
+    </>
   );
 }
 

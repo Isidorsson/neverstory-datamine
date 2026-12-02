@@ -2,6 +2,7 @@
 import { typeTitle } from "../../lib/catalog";
 import { humanize } from "../../lib/format";
 import type { Entity } from "../../lib/model";
+import { roomOfScene } from "../../lib/rooms";
 import { useApp } from "../../ui/context";
 import { AssetImage, Badge, cx, rarityClass, Section } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
@@ -48,6 +49,10 @@ export function Placements({ entity }: { entity: Entity }) {
   const placements = snapshot.placements.get(entity.key) ?? [];
   if (placements.length === 0) return null;
   const byScene = new Map<string, typeof placements>();
+  const roomLabel = (name: string) => {
+    const scene = snapshot.scenes.find((s) => s.scene === name);
+    return scene && roomOfScene(snapshot, scene)?.label;
+  };
   for (const p of placements) byScene.set(p.scene, [...(byScene.get(p.scene) ?? []), p]);
   return (
     <Section title="Placed in scenes" count={placements.length}>
@@ -55,6 +60,7 @@ export function Placements({ entity }: { entity: Entity }) {
         {[...byScene.entries()].map(([scene, list]) => (
           <li key={scene} className="flex items-center gap-2 text-sm">
             <a href={href({ view: "scenes", scene })} className="text-sky-300 hover:underline">{scene.replace(/_/g, " ")}</a>
+            {roomLabel(scene) && <span className="text-muted">{roomLabel(scene)}</span>}
             <Badge>{list.length}×</Badge>
             {list.some((p) => !p.active) && <Badge tone="bad" title="Some are disabled in the scene">inactive</Badge>}
             <span className="ml-auto truncate font-mono text-[10px] text-subtle">{list[0]?.component}</span>

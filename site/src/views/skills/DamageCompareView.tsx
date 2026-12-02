@@ -1,6 +1,5 @@
 // Skill damage: every attack skill ranked against a crowd you pick, each at its own rank.
 import { useState } from "react";
-import { MAX_LEVEL } from "../../lib/skills/build";
 import { compareAttacks, standings, valueAt, type AttackLine, type CompareSettings, type Metric } from "../../lib/skills/compare";
 import { targetFromRecord } from "../../lib/skills/damage";
 import { loadSkillData } from "../../lib/skills/data";
@@ -10,7 +9,7 @@ import { Button, cx, EmptyState } from "../../ui/primitives";
 import { Toggle } from "./BuildPanel";
 import { CapPips, EnemyPicker, INPUT, TargetSelect } from "./damageParts";
 
-const DEFAULT_SETTINGS: CompareSettings = { level: 30, gear: "best", belt: true, target: null, rankPower: true };
+const DEFAULT_SETTINGS: Omit<CompareSettings, "level"> = { gear: "best", belt: true, target: null, rankPower: true };
 const DEFAULT_ENEMIES = 5;
 const METRICS: [Metric, string][] = [["perSecond", "Per second"], ["perCast", "Per cast"]];
 const COLUMNS = "grid-cols-[13rem_6rem_minmax(0,1fr)_5rem_9rem]";
@@ -18,7 +17,7 @@ const COLUMNS = "grid-cols-[13rem_6rem_minmax(0,1fr)_5rem_9rem]";
 export function DamageCompareView() {
   const { snapshot } = useApp();
   const data = loadSkillData(snapshot);
-  const [settings, setSettings] = useState(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<CompareSettings>({ ...DEFAULT_SETTINGS, level: data.maxLevel });
   const [ranks, setRanks] = useState<Record<string, number>>({});
   const [enemies, setEnemies] = useState(DEFAULT_ENEMIES);
   const [metric, setMetric] = useState<Metric>("perSecond");
@@ -52,7 +51,7 @@ export function DamageCompareView() {
           <h1 className="text-lg font-semibold text-white">Skill damage</h1>
           <p className="text-sm text-muted">Every attack skill against the crowd you pick. Set each skill's rank on its row.</p>
         </header>
-        <SettingsBar settings={settings} onChange={released(setSettings)} />
+        <SettingsBar settings={settings} maxLevel={data.maxLevel} onChange={released(setSettings)} />
         <ViewControls
           lines={lines}
           colors={colors}
@@ -64,25 +63,27 @@ export function DamageCompareView() {
           onClass={released(setShownClass)}
           onAllRanks={released(setAll)}
         />
-        <div className="rounded-lg border border-line bg-panel/50 px-4 py-2" onMouseLeave={() => setHeldOrder(null)}>
-          <div className={cx("grid gap-3 border-b border-line py-1.5 text-[11px] text-muted", COLUMNS)}>
-            <span>Skill</span>
-            <span className="text-center">Rank</span>
-            <span>{metric === "perSecond" ? "Damage per second" : "Damage per cast"} against {enemies} {enemies === 1 ? "enemy" : "enemies"}</span>
-            <span className="text-right">{metric === "perSecond" ? "per second" : "per cast"}</span>
-            <span>Targets hit</span>
+        <div className="overflow-x-auto rounded-lg border border-line bg-panel/50 px-4 py-2" onMouseLeave={() => setHeldOrder(null)}>
+          <div className="min-w-2xl">
+            <div className={cx("grid gap-3 border-b border-line py-1.5 text-[11px] text-muted", COLUMNS)}>
+              <span>Skill</span>
+              <span className="text-center">Rank</span>
+              <span>{metric === "perSecond" ? "Damage per second" : "Damage per cast"} against {enemies} {enemies === 1 ? "enemy" : "enemies"}</span>
+              <span className="text-right">{metric === "perSecond" ? "per second" : "per cast"}</span>
+              <span>Targets hit</span>
+            </div>
+            {shown.map((line) => (
+              <AttackRow
+                key={line.skill.id}
+                line={line}
+                full={atMax.get(line.skill.id) ?? line}
+                place={ranked.indexOf(line) + 1}
+                view={{ enemies, metric, scale }}
+                color={colorOf(colors, line.className)}
+                onRank={(rank) => setRank(line, rank)}
+              />
+            ))}
           </div>
-          {shown.map((line) => (
-            <AttackRow
-              key={line.skill.id}
-              line={line}
-              full={atMax.get(line.skill.id) ?? line}
-              place={ranked.indexOf(line) + 1}
-              view={{ enemies, metric, scale }}
-              color={colorOf(colors, line.className)}
-              onRank={(rank) => setRank(line, rank)}
-            />
-          ))}
         </div>
         <p className="text-[11px] text-muted">
           Expected damage after power, crit and the target's defense. Per second means per second of cooldown, cast every time it is ready; mana and cast time are not counted.
@@ -93,13 +94,13 @@ export function DamageCompareView() {
   );
 }
 
-function SettingsBar({ settings, onChange }: { settings: CompareSettings; onChange: (settings: CompareSettings) => void }) {
+function SettingsBar({ settings, maxLevel, onChange }: { settings: CompareSettings; maxLevel: number; onChange: (settings: CompareSettings) => void }) {
   const set = (patch: Partial<CompareSettings>) => onChange({ ...settings, ...patch });
   return (
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3 rounded-lg border border-line bg-panel/50 px-4 py-3 text-xs text-muted">
       <label className="flex items-center gap-2">
         Level
-        <input type="number" min={1} max={MAX_LEVEL} value={settings.level} onChange={(e) => set({ level: clampInt(e.target.value, 1, MAX_LEVEL) })} className={cx(INPUT, "w-16 text-right")} />
+        <input type="number" min={1} max={maxLevel} value={settings.level} onChange={(e) => set({ level: clampInt(e.target.value, 1, maxLevel) })} className={cx(INPUT, "w-16 text-right")} />
       </label>
       <div className="flex items-center gap-2">
         Gear
@@ -131,19 +132,19 @@ type ViewControlsProps = {
 function ViewControls({ lines, colors, enemies, metric, shownClass, onEnemies, onMetric, onClass, onAllRanks }: ViewControlsProps) {
   const topRank = Math.max(...lines.map((l) => l.skill.maxRank));
   return (
-    <div className="grid grid-cols-[1fr_auto] items-center gap-3 text-xs text-muted">
-      <div className="flex items-center gap-2">
+    <div className="grid items-center gap-3 md:grid-cols-[1fr_auto] text-xs text-muted">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="w-24">Enemies in reach</span>
         <EnemyPicker value={enemies} onChange={onEnemies} />
       </div>
-      <div className="flex justify-end gap-1" role="group" aria-label="Measure">
+      <div className="flex flex-wrap gap-1 md:justify-end" role="group" aria-label="Measure">
         {METRICS.map(([key, label]) => (
           <Button key={key} active={metric === key} onClick={() => onMetric(key)}>{label}</Button>
         ))}
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span className="w-24">Set every rank</span>
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           {Array.from({ length: topRank }, (_, i) => (
             <Button key={i} onClick={() => onAllRanks(i + 1)} active={lines.every((l) => l.rank === Math.min(i + 1, l.skill.maxRank))} className="w-7 px-0">
               {i + 1}
@@ -151,7 +152,7 @@ function ViewControls({ lines, colors, enemies, metric, shownClass, onEnemies, o
           ))}
         </div>
       </div>
-      <div className="flex justify-end gap-1" role="group" aria-label="Class">
+      <div className="flex flex-wrap gap-1 md:justify-end" role="group" aria-label="Class">
         <Button active={shownClass === null} onClick={() => onClass(null)}>All</Button>
         {[...colors].map(([name, color]) => (
           <Button key={name} active={shownClass === name} onClick={() => onClass(name)}>
