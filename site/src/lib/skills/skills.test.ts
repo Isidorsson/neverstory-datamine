@@ -6,7 +6,8 @@ import { readConstants } from "./data";
 import { TypeInfo } from "../typeinfo";
 import { fixture, PLAYER_CLASSES, plannerTypeInfo, skill } from "./fixture";
 import { cooldownAt, expectedHit, mitigation, playerStats, rankPower, roundToInt, EMPTY_STATS, NO_BONUSES } from "./formulas";
-import { planPoints } from "./planner";
+import { NO_ATTRIBUTES } from "./attributes";
+import { planLevels } from "./planner";
 import { nextPointLines, skillKind, skillLines } from "./support";
 
 describe("formulas", () => {
@@ -40,15 +41,22 @@ describe("formulas", () => {
 });
 
 describe("build URL", () => {
-  test("defaults serialize to nothing", () => expect(serializeBuild(DEFAULT_BUILD)).toBe(""));
+  test("defaults serialize to nothing", () => expect(serializeBuild({ ...DEFAULT_BUILD, level: 15 }, 15)).toBe(""));
   test("round-trips", () => {
-    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false, fight: 120 };
-    expect(parseBuild(serializeBuild(build), 30)).toEqual(build);
+    const build: Build = { ...DEFAULT_BUILD, classKey: "CLS_mage", level: 20, weapon: 5, ranks: { frost_bolt: 4 }, attributes: { str: 1, dex: 0, int: 12, vit: 5 }, gear: "none", target: "EN_goblin", targets: 3, rankPower: false, belt: false, fight: 120 };
+    expect(parseBuild(serializeBuild(build, 30), 30)).toEqual(build);
   });
-  test("unlearned skills stay out of the URL", () => {
-    expect(serializeBuild({ ...DEFAULT_BUILD, ranks: { a: 0, b: 2 } })).toBe("r=b%3A2");
+  test("unlearned skills and unspent attributes stay out of the URL", () => {
+    expect(serializeBuild({ ...DEFAULT_BUILD, level: 15, ranks: { a: 0, b: 2 } }, 15)).toBe("r=b%3A2");
   });
-  test("the default level stays under a lower cap", () => expect(parseBuild("", 10).level).toBe(10));
+  test("the default level is the client's cap", () => {
+    expect(parseBuild("", 10).level).toBe(10);
+    expect(parseBuild("", 15).level).toBe(15);
+  });
+  test("attributes parse as four counts, junk as none", () => {
+    expect(parseBuild("a=3.0.2.9", 15).attributes).toEqual({ str: 3, dex: 0, int: 2, vit: 9 });
+    expect(parseBuild("a=x.-1", 15).attributes).toEqual(NO_ATTRIBUTES);
+  });
   test("clamps junk", () => {
     const build = parseBuild("l=999&n=-4&r=a:x,b:2", 15);
     expect(build.level).toBe(15);
@@ -70,7 +78,7 @@ describe("character", () => {
     const character = resolveCharacter(data, warrior);
     expect(character?.weapon).toBe(1);
     expect(character && bestGear(data, character.lineage, 10, 1).map((g) => g.entity.key).sort()).toEqual(["EQ_hat", "EQ_sword"]);
-    expect(character?.gearStats.attackPower).toBe(5);
+    expect(character?.flatStats.attackPower).toBe(5);
   });
   test("missing ranks mean not learned; passives feed crit; active buffs scale with rank", () => {
     const data = fixture();
@@ -263,17 +271,17 @@ describe("support and tooltips", () => {
 });
 
 describe("planner", () => {
-  test("planPoints spends on damage, best gain first, and reports points no skill can use", () => {
+  test("planLevels spends on damage, best gain first, and reports points no skill can use", () => {
     const data = fixture();
-    const plan = planPoints(data, warrior, { CLS_novice: 10, CLS_warrior: 30 }, { defense: 0 });
-    expect(plan.steps[0]?.skill.id).toBe("slash");
-    expect(plan.steps.every((s) => s.gain > 0)).toBe(true);
-    expect(plan.ranks.cleave).toBe(0);
-    expect(plan.ranks.slash).toBe(10);
-    expect(plan.ranks.eye).toBe(10);
+    const [plan] = planLevels(data, warrior, { defense: 0 }, "damage", { ranks: {}, attributes: NO_ATTRIBUTES }, [{ level: 10, grant: { skills: { CLS_novice: 10, CLS_warrior: 30 }, attributes: 0 } }]);
+    expect(plan?.steps[0]).toMatchObject({ kind: "skill", skill: { id: "slash" } });
+    expect(plan?.steps.every((s) => s.gain > 0)).toBe(true);
+    expect(plan?.after.ranks.cleave ?? 0).toBe(0);
+    expect(plan?.after.ranks.slash).toBe(10);
+    expect(plan?.after.ranks.eye).toBe(10);
     // The attack buff counts for its uptime whether or not it is ticked active.
-    expect(plan.ranks.cry).toBe(10);
-    expect(plan.leftover).toBe(10);
+    expect(plan?.after.ranks.cry).toBe(10);
+    expect(plan?.left.skills).toEqual({ CLS_novice: 0, CLS_warrior: 10 });
   });
 });
 

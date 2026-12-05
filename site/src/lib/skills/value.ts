@@ -38,15 +38,15 @@ export type Vitals = {
 };
 
 export function vitals(data: SkillData, character: Character): Vitals {
-  const { build, passives, gearStats } = character;
+  const { build, passives, flatStats } = character;
   const levels = build.level - 1;
   const effects = character.activeEffects.map((a) => a.effect);
   const sum = (field: keyof StatusEffect) => effects.reduce((total, e) => total + (typeof e[field] === "number" ? e[field] : 0), 0);
   const passive = (field: string) => passives[field] ?? 0;
   const base = data.constants.player;
 
-  const maxHp = (base.baseHealth + base.healthPerLevel * levels + gearStats.health) * (1 + passive("hpPercent") / 100);
-  const maxMp = (base.baseMana + base.manaPerLevel * levels + gearStats.maxMana) * (1 + passive("mpPercent") / 100);
+  const maxHp = (base.baseHealth + base.healthPerLevel * levels + flatStats.health) * (1 + passive("hpPercent") / 100);
+  const maxMp = (base.baseMana + base.manaPerLevel * levels + flatStats.maxMana) * (1 + passive("mpPercent") / 100);
   const hpPassive = (maxHp * passive("hpPer5")) / 100;
   const mpPassive = (maxMp * passive("mpPer5")) / 100;
   const mpRegen = 1 + passive("mpRegenPercent") / 100;
@@ -58,7 +58,7 @@ export function vitals(data: SkillData, character: Character): Vitals {
   return {
     maxHp,
     maxMp,
-    defense: (base.baseDefense + base.defensePerLevel * levels + gearStats.defense) * (1 + sum("defensePercent") / 100),
+    defense: (base.baseDefense + base.defensePerLevel * levels + flatStats.defense) * (1 + sum("defensePercent") / 100),
     damageTaken: Math.max(MIN_DAMAGE_TAKEN, 1 + sum("damageTakenPercent") / 100),
     manaShield: clamp(sum("manaShield") / 100, 0, MAX_MANA_SHIELD),
     hpPerSecondInCombat: hpPassive / REGEN_INTERVAL + buffHealing,

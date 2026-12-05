@@ -75,12 +75,11 @@ bun run typecheck
 
 Every data type gets a sortable, filterable table with a detail panel: cross-links between records ("dropped by", "sold at", "reward from"), drop odds, where things are placed in scenes, and a JSON copy button. Search understands words, `"phrases"` and conditions such as `level>=10`, `slot:mainhand` or `critchance>5%`. Column menus sort, filter and hide columns, and your column and sort choices are remembered per type. Rows can be compared side by side or exported to CSV. `Ctrl+K` searches everything. `↑ ↓` / `j k` move through a table, and `/` focuses its search. The version picker switches snapshots. The changelog lists each version's data changes, scene settings that changed (such as the player's combat numbers) and which code files were worked on, and Compare diffs the data of any two.
 
-The **Skill planner** (`#/skills`) is a talent window plus rankings:
+The **Skill planner** (`#/skills`) lays out where each level's points go for the goal you pick (damage, survival, mana or recovery):
 
-- **Build:** pick a class, level, weapon, gear (none, or the best wearable per slot), a target enemy and how many enemies stand in reach. Then rank each skill with + / −.
-- **Damage ranking:** sorts attacks, basic attacks included, by damage per second of cooldown, per cast, per hit, per mana, or the gain from your next point. It can compare your build or every class side by side.
-- **Buffs, passives and sustain:** shows each skill's values at your rank, what it adds to damage, and buff uptime.
-- **Formulas:** the math mirrors the client code (`lib/skills/formulas.ts`, with file references). Online, the server has the final say.
+- **Build:** pick a class, level, weapon, gear (none, or the best wearable per slot), a target enemy and how many enemies stand in reach. Set skill ranks and attribute points (Strength, Dexterity, Intelligence, Vitality) with + / −.
+- **Build order:** walks the levels one at a time. Each level gives a skill point to the class tier you are in at that level and 3 attribute points, a skill takes points only once the level unlocks it, and each point is scored with that level's stats and gear. From scratch plans levels 2 to your level; from your build spends what is unspent now, then plans every level up to the cap. Click a level to see why its points went where they did.
+- **Formulas:** the math mirrors the client code (`lib/skills/formulas.ts`, with file references). The level cap comes from the client. Skill and attribute points come from the server, so the per-level rule is an assumption (`lib/skills/points.ts`). Online, the server has the final say.
 - **Sharing:** the URL holds the whole build.
 
 Other pages:

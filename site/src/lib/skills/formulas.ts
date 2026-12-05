@@ -92,17 +92,18 @@ export function perRank(base: number, step: number, rank: number): number {
   return base + step * Math.max(0, rank - 1);
 }
 
-export function playerStats(level: number, gear: StatBlock, bonuses: Bonuses, base: PlayerBase): PlayerStats {
+/** flat: stats from gear and attribute points. */
+export function playerStats(level: number, flat: StatBlock, bonuses: Bonuses, base: PlayerBase): PlayerStats {
   const levels = level - 1;
   const buff = 1 + bonuses.attackPercent / 100;
   return {
-    attackPower: (base.baseAttack + base.attackPerLevel * levels + gear.attackPower) * buff,
-    meleePower: gear.meleePower * buff,
-    rangedPower: gear.rangedPower * buff,
-    spellPower: (base.baseSpell + base.spellPerLevel * levels + gear.spellPower) * buff,
-    critChance: base.baseCrit + gear.critChance + bonuses.passiveCrit / 100 + bonuses.critPercent / 100,
-    critDamage: base.critDamage + gear.critDamage + bonuses.passiveCritDamage / 100,
-    cooldownReduction: gear.cooldown,
+    attackPower: (base.baseAttack + base.attackPerLevel * levels + flat.attackPower) * buff,
+    meleePower: flat.meleePower * buff,
+    rangedPower: flat.rangedPower * buff,
+    spellPower: (base.baseSpell + base.spellPerLevel * levels + flat.spellPower) * buff,
+    critChance: base.baseCrit + flat.critChance + bonuses.passiveCrit / 100 + bonuses.critPercent / 100,
+    critDamage: base.critDamage + flat.critDamage + bonuses.passiveCritDamage / 100,
+    cooldownReduction: flat.cooldown,
   };
 }
 

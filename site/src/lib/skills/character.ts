@@ -1,4 +1,5 @@
 // Resolves a Build against the data: class lineage, weapon, equipped gear, skill ranks and the resulting stats.
+import { attributeStats } from "./attributes";
 import type { Build } from "./build";
 import { EMPTY_STATS, perRank, playerStats, rankPower, type Bonuses, type PlayerStats, type StatBlock } from "./formulas";
 import { stanceOf, type GameClass, type Gear, type Skill, type SkillData, type Stance, type StatusEffect } from "./data";
@@ -11,7 +12,8 @@ export type Character = {
   weapon: number;
   stance: Stance;
   gear: Gear[];
-  gearStats: StatBlock;
+  /** Flat stats from gear and attribute points. */
+  flatStats: StatBlock;
   activeEffects: { skill: Skill; effect: StatusEffect }[];
   /** Summed passive bonuses of learned skills, by PassiveBonus field (hpPercent, mpPer5, ...). */
   passives: Record<string, number>;
@@ -85,9 +87,9 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
   const choices = availableWeapons(data, gameClass);
   const weapon = choices.includes(build.weapon) ? build.weapon : (choices[0] ?? 0);
   const gear = build.gear === "best" ? bestGear(data, lineage, build.level, weapon) : [];
-  const gearStats = sumStats(gear.map((g) => g.stats));
+  const flatStats = sumStats([...gear.map((g) => g.stats), attributeStats(build.attributes)]);
   const stance = gear.some((g) => g.weaponType === SHIELD) && stanceOf(weapon) === "Sword" ? "SwordShield" : stanceOf(weapon);
-  const base = { build, gameClass, lineage, weapon, stance, gear, gearStats };
+  const base = { build, gameClass, lineage, weapon, stance, gear, flatStats };
   const skills = skillsFor(data, lineage).filter((s) => build.level >= s.requiredLevel && rankOf(build, s) > 0);
   const activeEffects = skills.flatMap((skill) => {
     const effect = skill.statusEffectKey ? data.effects.get(skill.statusEffectKey) : undefined;
@@ -97,7 +99,7 @@ export function resolveCharacter(data: SkillData, build: Build): Character | nul
   });
   const passives = passiveTotals(build, skills);
   const bonuses = bonusesFrom(passives, activeEffects.map((a) => a.effect));
-  return { ...base, activeEffects, passives, bonuses, stats: playerStats(build.level, gearStats, bonuses, data.constants.player) };
+  return { ...base, activeEffects, passives, bonuses, stats: playerStats(build.level, flatStats, bonuses, data.constants.player) };
 }
 
 /** Tooltip scaling of a buff at a rank: combat stats grow with rank power, utility values and duration do not. */

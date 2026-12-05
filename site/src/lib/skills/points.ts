@@ -1,11 +1,14 @@
-// Skill points: one per level from level 2, kept for the class tier you were in when you earned it.
-// The server hands these out (OnlineSession.SkillPointsFor(tier)) and the client has no rule for it,
-// so this follows the game's one point per level, with each tier spending only its own points.
+// Skill and attribute points: what each level gives, and to which class tier.
+// The realm hands these out (OnlineSession.SkillPointsFor(tier), NetMessage.statPoints) and the client has no rule for
+// skill points. The planner assumes one skill point per level from level 2, kept for the tier you are in at that level,
+// and the 3 attribute points per level the client's attribute window names ("you gain 3 each level").
 import { rankOf, type Character } from "./character";
-import type { Skill } from "./data";
+import type { GameClass, Skill } from "./data";
 
-/** Level 1 gives no point; every level after it gives one. */
+/** Level 1 gives no points; every level after it does. */
 export const FIRST_POINT_LEVEL = 2;
+export const SKILL_POINTS_PER_LEVEL = 1;
+export const ATTRIBUTE_POINTS_PER_LEVEL = 3;
 
 /** Points per class tier, keyed by the class's key. */
 export type Budget = Record<string, number>;
@@ -15,17 +18,30 @@ export function skillTier(character: Character, skill: Skill): string {
   return skill.classKey ?? character.lineage[0]?.entity.key ?? "";
 }
 
-/** Points earned in each tier by the build's level: a level's point goes to the tier you are in at that level. */
+/** The tier you are in at a level: the deepest class of the line whose required level you have reached. */
+export function tierAt(lineage: GameClass[], level: number): GameClass | undefined {
+  return lineage.findLast((tier) => tier.requiredLevel <= level) ?? lineage[0];
+}
+
+export type TierRange = { tier: GameClass; from: number; to: number; points: number };
+
+/** The levels whose skill points go to each tier, up to the given level. */
+export function tierRanges(lineage: GameClass[], level: number): TierRange[] {
+  return lineage.map((tier, i) => {
+    const next = lineage[i + 1];
+    const from = Math.max(FIRST_POINT_LEVEL, tier.requiredLevel);
+    const to = next ? Math.min(level, next.requiredLevel - 1) : level;
+    return { tier, from, to, points: Math.max(0, to - from + 1) * SKILL_POINTS_PER_LEVEL };
+  });
+}
+
+/** Skill points earned in each tier by the build's level. */
 export function earnedPoints(character: Character): Budget {
-  const { lineage, build } = character;
-  return Object.fromEntries(
-    lineage.map((tier, i) => {
-      const next = lineage[i + 1];
-      const from = Math.max(FIRST_POINT_LEVEL, tier.requiredLevel);
-      const to = next ? Math.min(build.level, next.requiredLevel - 1) : build.level;
-      return [tier.entity.key, Math.max(0, to - from + 1)];
-    }),
-  );
+  return Object.fromEntries(tierRanges(character.lineage, character.build.level).map((r) => [r.tier.entity.key, r.points]));
+}
+
+export function attributePointsAt(level: number): number {
+  return Math.max(0, level - FIRST_POINT_LEVEL + 1) * ATTRIBUTE_POINTS_PER_LEVEL;
 }
 
 /** Points the ranks put into each tier. */

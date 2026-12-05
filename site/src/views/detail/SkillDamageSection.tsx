@@ -48,7 +48,7 @@ function SkillDamage({ data, skill }: { data: SkillData; skill: Skill }) {
   if (!line || !build) return null;
   const grid = damageByRank(data, skill, settings, target);
   const color = colorOf(classColors(lines), line.className);
-  const plannerLink = href({ view: "skills", build: serializeBuild({ ...build, rankPower: options.rankPower, targets: options.enemies }) });
+  const plannerLink = href({ view: "skills", build: serializeBuild({ ...build, rankPower: options.rankPower, targets: options.enemies }, data.maxLevel) });
 
   return (
     <Section title="Damage" actions={<a href={plannerLink} className="text-xs text-sky-300 hover:underline">Open in planner</a>}>

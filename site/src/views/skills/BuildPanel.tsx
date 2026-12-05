@@ -9,6 +9,7 @@ import { useApp } from "../../ui/context";
 import { AssetImage, Button, buttonLook, cx } from "../../ui/primitives";
 import { imageUrl } from "../../ui/values";
 import { EntityLink } from "../detail/links";
+import { AttributeList } from "./AttributeList";
 import { RankList } from "./RankList";
 
 type Props = { data: SkillData; character: Character; skills: Skill[]; onChange: (build: Build) => void };
@@ -46,6 +47,9 @@ export function BuildPanel({ data, character, skills, onChange }: Props) {
       )}
       <Field label="Your ranks">
         <RankList character={character} skills={skills} onChange={onChange} />
+      </Field>
+      <Field label="Your attributes">
+        <AttributeList build={build} onChange={onChange} />
       </Field>
       <details className="border-t border-line pt-3">
         <summary className="cursor-pointer text-xs text-muted hover:text-zinc-200">Gear, target and calculation</summary>
@@ -188,7 +192,7 @@ function Actions({ build, maxLevel, onChange }: { build: Build; maxLevel: number
   return (
     <div className="mt-auto flex flex-wrap gap-1.5 border-t border-line pt-3">
       <Button onClick={() => void copy()} title="The URL holds the whole build">{copied ? "Copied" : "Copy build link"}</Button>
-      <Button onClick={() => onChange({ ...DEFAULT_BUILD, level: Math.min(maxLevel, DEFAULT_BUILD.level), classKey: build.classKey })}>Reset</Button>
+      <Button onClick={() => onChange({ ...DEFAULT_BUILD, level: maxLevel, classKey: build.classKey })}>Reset</Button>
     </div>
   );
 }

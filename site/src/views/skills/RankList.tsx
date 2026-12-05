@@ -58,16 +58,17 @@ function TierHeader({ name, spent, earned, level }: { name: string; spent: numbe
   );
 }
 
-type StepperProps = { name: string; rank: number; maxRank: number; onChange: (rank: number) => void };
+/** shown: the text between the buttons; "rank/max" by default. */
+type StepperProps = { name: string; rank: number; maxRank: number; shown?: string; onChange: (rank: number) => void };
 
 /** − / + with the rank between; Shift-click jumps to 0 or max. */
-function RankStepper({ name, rank, maxRank, onChange }: StepperProps) {
+export function RankStepper({ name, rank, maxRank, shown, onChange }: StepperProps) {
   const step = (delta: number) => (event: React.MouseEvent) => onChange(event.shiftKey ? (delta > 0 ? maxRank : 0) : rank + delta);
   const button = cx(buttonLook(), "btn-sm grid size-5 place-items-center p-0 text-[11px]");
   return (
     <span className="inline-flex items-center gap-1 font-mono text-xs">
       <button type="button" className={button} disabled={rank <= 0} onClick={step(-1)} aria-label={`Lower ${name}`} title="Shift-click: 0">−</button>
-      <span className="w-9 text-center">{rank}/{maxRank}</span>
+      <span className="w-9 text-center">{shown ?? `${rank}/${maxRank}`}</span>
       <button type="button" className={button} disabled={rank >= maxRank} onClick={step(1)} aria-label={`Raise ${name}`} title="Shift-click: max">+</button>
     </span>
   );

@@ -2,7 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { DEFAULT_BUILD, type Build } from "./build";
 import { availableWeapons, resolveCharacter, weaponHasItems } from "./character";
 import { fixture, skill } from "./fixture";
-import { nextPoints, planPoints } from "./planner";
+import { NO_ATTRIBUTES } from "./attributes";
+import { planLevels, type PlanStep, type SkillStep } from "./planner";
 import { buildDamage, effectiveHp, goalScore, improvement, recoveryTime, upgrades, vitals } from "./value";
 
 const W = "MonoBehaviour:CLS_warrior";
@@ -113,30 +114,42 @@ describe("upgrades", () => {
     expect(rows.every((r) => r.next === null && r.perPointToMax === null)).toBe(true);
   });
   test("the planner follows the goal", () => {
-    const plan = planPoints(data, build({}), { CLS_warrior: 5 }, { defense: 0 }, "recovery");
-    expect(plan.steps[0]?.skill.id).toBe("rest");
-    const mana = planPoints(data, build({}), { CLS_warrior: 3 }, { defense: 0 }, "mana");
-    expect(mana.ranks.flow).toBe(3);
+    const plan = spend(build({}), { CLS_warrior: 5 }, "recovery");
+    expect(skillSteps(plan.steps)[0]?.skill.id).toBe("rest");
+    const mana = spend(build({}), { CLS_warrior: 3 }, "mana");
+    expect(mana.after.ranks.flow).toBe(3);
   });
-  test("next points start from the current ranks and skip maxed skills", () => {
-    const plan = nextPoints(data, build({ flow: 9 }), { CLS_warrior: 3 }, { defense: 0 }, "mana");
+  test("next points start from the given ranks and skip maxed skills", () => {
+    const plan = spend(build({ flow: 9 }), { CLS_warrior: 3 }, "mana");
     expect(plan.steps[0]).toMatchObject({ skill: { id: "flow" }, rank: 10, goal: "mana" });
-    expect(plan.steps.slice(1).every((s) => s.skill.id !== "flow")).toBe(true);
+    expect(skillSteps(plan.steps.slice(1)).every((s) => s.skill.id !== "flow")).toBe(true);
   });
   test("once the goal has no use for a point, it goes to the skill that helps another goal most", () => {
-    const plan = nextPoints(data, build({ flow: 9 }), { CLS_warrior: 3 }, { defense: 0 }, "mana");
-    const fills = plan.steps.slice(1);
+    const fills = skillSteps(spend(build({ flow: 9 }), { CLS_warrior: 3 }, "mana").steps).slice(1);
     expect(fills).toHaveLength(2);
     expect(fills.every((s) => s.goal !== "mana" && s.gain > 0)).toBe(true);
-    expect(plan.leftover).toBe(0);
   });
   test("a tier's points only go to that tier's skills", () => {
-    const plan = planPoints(data, build({}), { CLS_novice: 5, CLS_warrior: 0 }, { defense: 0 }, "damage");
-    expect(plan.steps.every((s) => s.skill.id === "eye")).toBe(true);
-    expect(plan.ranks.eye).toBe(5);
-    expect(plan.left).toEqual({ CLS_novice: 0, CLS_warrior: 0 });
+    const plan = spend(build({}), { CLS_novice: 5, CLS_warrior: 0 }, "damage");
+    expect(skillSteps(plan.steps).every((s) => s.skill.id === "eye")).toBe(true);
+    expect(plan.after.ranks.eye).toBe(5);
+    expect(plan.left.skills).toEqual({ CLS_novice: 0, CLS_warrior: 0 });
+  });
+  test("attribute points for mana, which no attribute raises, go to another goal without costing mana", () => {
+    const plan = planLevels(data, build({}), { defense: 0 }, "mana", { ranks: build({}).ranks, attributes: NO_ATTRIBUTES }, [{ level: 10, grant: { skills: {}, attributes: 3 } }])[0];
+    expect(plan?.steps).toHaveLength(3);
+    expect(plan?.steps.every((s) => s.kind === "attribute" && s.goal !== "mana" && s.gain > 0)).toBe(true);
   });
 });
+
+/** One level-10 column with the given skill points and no attribute points. */
+function spend(b: Build, skills: Record<string, number>, goal: "damage" | "survival" | "mana" | "recovery") {
+  const plan = planLevels(data, b, { defense: 0 }, goal, { ranks: b.ranks, attributes: NO_ATTRIBUTES }, [{ level: 10, grant: { skills, attributes: 0 } }])[0];
+  if (!plan) throw new Error("no plan");
+  return plan;
+}
+
+const skillSteps = (steps: PlanStep[]) => steps.filter((s): s is SkillStep => s.kind === "skill");
 
 describe("weapons", () => {
   const warriorClass = data.classes.find((c) => c.entity.key === "CLS_warrior");
