@@ -1,0 +1,82 @@
+{
+  "data": {
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_arcane_claw": {
+          "damagePercent": [
+            60,
+            57
+          ]
+        },
+        "SK_frost_nova": {
+          "damagePercent": [
+            218,
+            208
+          ]
+        },
+        "SK_heavy_slash": {
+          "damagePercent": [
+            208,
+            225
+          ]
+        },
+        "SK_whirling_blade": {
+          "damagePercent": [
+            79,
+            88
+          ]
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "PlayerCombat.beltBasicSword": [
+          13,
+          15
+        ],
+        "PlayerCombat.beltBasicWand": [
+          16,
+          15
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.CameraSystem/BeltCamera.cs",
+      "status": "changed",
+      "added": 32,
+      "removed": 6
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/ChibiIdlePose.cs",
+      "status": "changed",
+      "added": 33,
+      "removed": 16
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Rooms/RoomExit.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 1
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "m_Name": "VolumetricLight",
+    "m_Active": 1,
+    "shader": "Shader",
+    "passEvent": 550,
+    "_asset": "globalgamemanagers.assets#2469"
+  }
+]
