@@ -1,5 +1,5 @@
 // A gear page's enchanting table: its stats at +0 to +10.
-import { ENCHANT_ODDS, enchantableStats, enchantGain, enchantRate, MAX_ENCHANT } from "../../lib/clientMath/enchanting";
+import { enchantableStats, enchantGain, enchantOdds, enchantRate, MAX_ENCHANT } from "../../lib/clientMath/enchanting";
 import { formatNumber, formatPercent, humanize } from "../../lib/format";
 import { useApp } from "../../ui/context";
 import { Section } from "../../ui/primitives";
@@ -13,6 +13,7 @@ export function EnchantSection({ entity }: SectionProps) {
   const raised = enchantableStats(stats !== null && typeof stats === "object" ? { ...stats } : {});
   if (!raised.length) return null;
   const rate = enchantRate(snapshot.typeInfo.enumLabel("EquipmentSlot", num(entity.record.slot)));
+  const odds = enchantOdds(snapshot.version);
   return (
     <Section title="Enchanting" actions={<a href={href({ view: "enchanting" })} className="text-xs text-sky-300 hover:underline">How it works</a>}>
       <table className="w-full text-sm">
@@ -28,7 +29,7 @@ export function EnchantSection({ entity }: SectionProps) {
             <tr key={level} className="border-t border-line/50">
               <td className="py-0.5 text-left text-muted">+{level}</td>
               {raised.map(([stat, base]) => <td key={stat} className="py-0.5 text-zinc-100">{formatNumber(base + enchantGain(base, level, rate))}</td>)}
-              <td className="py-0.5 text-xs text-muted">{level > 0 ? formatPercent(ENCHANT_ODDS[level - 1] ?? 0) : ""}</td>
+              <td className="py-0.5 text-xs text-muted">{level > 0 ? formatPercent(odds[level - 1] ?? 0) : ""}</td>
             </tr>
           ))}
         </tbody>

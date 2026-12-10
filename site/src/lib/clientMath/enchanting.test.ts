@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { averageAttempts, ENCHANT_ODDS, enchantableStats, enchantGain, enchantRate, MAX_ENCHANT } from "./enchanting";
+import { averageAttempts, enchantableStats, enchantGain, enchantOdds, enchantRate, MAX_ENCHANT } from "./enchanting";
 
 describe("enchanting", () => {
   test("weapons and shields gain 12% per level, other gear 6%", () => {
@@ -18,9 +18,15 @@ describe("enchanting", () => {
     expect(enchantableStats({ critChance: 0.1 })).toEqual([]);
   });
   test("one set of odds per level, and attempts add up from +0", () => {
-    expect(ENCHANT_ODDS.length).toBe(MAX_ENCHANT);
-    expect(averageAttempts(0)).toBe(0);
-    expect(averageAttempts(2)).toBeCloseTo(1 / 0.95 + 1 / 0.85);
-    expect(averageAttempts(10)).toBeCloseTo(42.67, 2);
+    const odds = enchantOdds("0.1.67");
+    expect(odds.length).toBe(MAX_ENCHANT);
+    expect(averageAttempts(0, odds)).toBe(0);
+    expect(averageAttempts(2, odds)).toBeCloseTo(1 / 0.9 + 1 / 0.75);
+    expect(averageAttempts(10, odds)).toBeCloseTo(53.61, 2);
+  });
+  test("snapshots before 0.1.67 keep the old guide's odds", () => {
+    expect(enchantOdds("0.1.66")[0]).toBe(0.95);
+    expect(averageAttempts(10, enchantOdds("0.1.49"))).toBeCloseTo(42.67, 2);
+    expect(enchantOdds("0.1.70")).toEqual(enchantOdds("0.1.67"));
   });
 });

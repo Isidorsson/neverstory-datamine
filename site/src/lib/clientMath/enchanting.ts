@@ -1,10 +1,17 @@
 // Enchanting, copied from the client: stat gains from ItemInstance.cs (Enhanced), odds from the guide text in
 // EnchantingWindow.cs. The odds and gold cost of a real attempt come from the server.
+import { compareVersions } from "../versions";
 
 export const MAX_ENCHANT = 10;
 
-/** Chance to reach each level from the one before, +1 first, as the in-game guide states it. */
-export const ENCHANT_ODDS: readonly number[] = [0.95, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.15, 0.05];
+/** Chance to reach each level from the one before, +1 first, as the in-game guide states it. Lowered in 0.1.67. */
+const ODDS_FROM_0_1_67: readonly number[] = [0.9, 0.75, 0.6, 0.5, 0.4, 0.3, 0.2, 0.15, 0.1, 0.05];
+const ODDS_BEFORE_0_1_67: readonly number[] = [0.95, 0.85, 0.75, 0.65, 0.55, 0.45, 0.35, 0.25, 0.15, 0.05];
+
+/** The guide's odds in a snapshot's version. */
+export function enchantOdds(version: string): readonly number[] {
+  return compareVersions(version, "0.1.67") >= 0 ? ODDS_FROM_0_1_67 : ODDS_BEFORE_0_1_67;
+}
 
 /** The stats an enchant raises. Rolled bonus lines and every other stat stay as they are. */
 export const ENCHANTED_STATS = ["health", "attackPower", "meleePower", "rangedPower", "spellPower", "defense"] as const;
@@ -37,6 +44,6 @@ export function enchantableStats(stats: Record<string, unknown>): [EnchantedStat
 }
 
 /** Average attempts from +0 to a level: a failure keeps the item and its level, so each step takes 1 / odds tries. */
-export function averageAttempts(level: number): number {
-  return ENCHANT_ODDS.slice(0, level).reduce((sum, odds) => sum + 1 / odds, 0);
+export function averageAttempts(level: number, odds: readonly number[]): number {
+  return odds.slice(0, level).reduce((sum, chance) => sum + 1 / chance, 0);
 }

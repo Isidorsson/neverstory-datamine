@@ -1,6 +1,7 @@
 // How enchanting works: odds per level, how many attempts that takes on average, and what each level adds.
-import { averageAttempts, ENCHANT_ODDS, enchantRate } from "../lib/clientMath/enchanting";
+import { averageAttempts, enchantOdds, enchantRate } from "../lib/clientMath/enchanting";
 import { formatNumber, formatPercent } from "../lib/format";
+import { useApp } from "../ui/context";
 
 const FACTS = [
   "A failed attempt spends the gold. The item and its level are kept, and the odds stay the same.",
@@ -11,6 +12,7 @@ const FACTS = [
 ];
 
 export function EnchantingView() {
+  const odds = enchantOdds(useApp().snapshot.version);
   return (
     <div className="h-full overflow-y-auto px-5 py-4">
       <div className="mx-auto max-w-2xl space-y-4">
@@ -29,12 +31,12 @@ export function EnchantingView() {
             </tr>
           </thead>
           <tbody className="text-right font-mono">
-            {ENCHANT_ODDS.map((odds, i) => (
+            {odds.map((chance, i) => (
               <tr key={i} className="border-t border-line/50">
                 <td className="px-3 py-1 text-left text-zinc-100">+{i + 1}</td>
-                <td className="px-3 py-1">{formatPercent(odds)}</td>
-                <td className="px-3 py-1">{oneDecimal(1 / odds)}</td>
-                <td className="px-3 py-1 text-zinc-100">{oneDecimal(averageAttempts(i + 1))}</td>
+                <td className="px-3 py-1">{formatPercent(chance)}</td>
+                <td className="px-3 py-1">{oneDecimal(1 / chance)}</td>
+                <td className="px-3 py-1 text-zinc-100">{oneDecimal(averageAttempts(i + 1, odds))}</td>
               </tr>
             ))}
           </tbody>
