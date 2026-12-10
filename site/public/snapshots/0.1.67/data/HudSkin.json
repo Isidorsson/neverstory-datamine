@@ -1,0 +1,81 @@
+[
+  {
+    "m_Name": "HudSkin",
+    "panel": "Sprite:hud_panel",
+    "questPanel": "Sprite:refined_quest_panel",
+    "panelDark": "Sprite:hud_panel_dark",
+    "barFrame": "Sprite:refined_track_hp",
+    "barFillHp": "Sprite:refined_hp",
+    "barFillMp": "Sprite:refined_mp",
+    "barFillXp": "Sprite:refined_xp",
+    "barFillEnemy": "Sprite:bar_fill_enemy",
+    "targetFrame": "Sprite:refined_target_frame",
+    "barTrackMp": "Sprite:refined_track_mp",
+    "barTrackXp": "Sprite:refined_track_xp",
+    "abilityMedallion": "Sprite:refined_ability_medallion",
+    "slotRound": "Sprite:refined_ability_medallion",
+    "circle": "Sprite:circle",
+    "keycap": "Sprite:keycap",
+    "dotRed": "Sprite:dot_red",
+    "countBadge": "Sprite:count_badge",
+    "levelDiamond": "Sprite:refined_level_diamond",
+    "frostWing": "Sprite:frost_wing",
+    "minimapRing": "Sprite:minimap_ring",
+    "nBadge": "Sprite:n_badge",
+    "mapPlayer": "Sprite:map_player",
+    "mapEnemy": "Sprite:map_enemy",
+    "minimapMaterial": "Material:MinimapDisplay",
+    "icoCharacter": "Sprite:ico_character",
+    "icoBag": "Sprite:ico_bag",
+    "icoSkills": "Sprite:ico_skills",
+    "icoQuests": "Sprite:ico_quests",
+    "icoMap": "Sprite:ico_map",
+    "icoSettings": "Sprite:ico_settings",
+    "icoPin": "Sprite:ico_pin",
+    "icoLock": "Sprite:ico_lock",
+    "icoHeart": "Sprite:ico_heart",
+    "icoDrop": "Sprite:ico_drop",
+    "icoParty": "Sprite:ico_party",
+    "icoCollections": "Sprite:ico_collections",
+    "icoSun": "Sprite:ico_sun",
+    "icoChat": "Sprite:ico_chat",
+    "icoSlash": "Sprite:ico_slash",
+    "icoBurst": "Sprite:ico_burst",
+    "icoWhirl": "Sprite:ico_whirl",
+    "icoSword": "Sprite:ico_sword",
+    "titleFont": "MonoBehaviour:LiberationSans SDF",
+    "bodyFont": "MonoBehaviour:LiberationSans SDF",
+    "titleOutlined": "Material:LiberationSans SDF Outline",
+    "ink": {
+      "r": 0.29019609093666077,
+      "g": 0.20392157137393951,
+      "b": 0.14901961386203766,
+      "a": 1.0
+    },
+    "title": {
+      "r": 0.7215686440467834,
+      "g": 0.501960813999176,
+      "b": 0.18039216101169586,
+      "a": 1.0
+    },
+    "light": {
+      "r": 1.0,
+      "g": 0.9725490212440491,
+      "b": 0.9254902005195618,
+      "a": 1.0
+    },
+    "outline": {
+      "r": 0.22745098173618317,
+      "g": 0.14901961386203766,
+      "b": 0.0941176488995552,
+      "a": 1.0
+    },
+    "quest": {
+      "r": 0.22745098173618317,
+      "g": 0.6117647290229797,
+      "b": 0.9098039269447327,
+      "a": 1.0
+    },
+    "_asset": "sharedassets0.assets#8073"
+  }
+]

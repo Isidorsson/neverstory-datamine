@@ -1,0 +1,126 @@
+[
+  {
+    "m_Name": "CLS_archer",
+    "id": "archer",
+    "displayName": "Archer",
+    "description": "Strikes from afar with the bow. Precise and quick.",
+    "icon": "Sprite:class_archer",
+    "parent": "MonoBehaviour:CLS_novice",
+    "requiredLevel": 10,
+    "mentor": "MonoBehaviour:NPC_rosetta_trainer",
+    "advancementQuest": "MonoBehaviour:QST_rosetta_path_of_the_adventurer",
+    "weapons": [
+      3
+    ],
+    "bonus": {
+      "health": 0,
+      "attackPower": 0,
+      "meleePower": 0,
+      "rangedPower": 0,
+      "spellPower": 0,
+      "defense": 0,
+      "critChance": 0.0,
+      "critDamage": 0.0,
+      "maxMana": 0,
+      "hpRegen": 0,
+      "mpRegen": 0,
+      "cooldown": 0.0,
+      "luck": 0.0
+    },
+    "mana": 0,
+    "_asset": "sharedassets0.assets#7908"
+  },
+  {
+    "m_Name": "CLS_mage",
+    "id": "mage",
+    "displayName": "Mage",
+    "description": "Channels arcane power through wand and staff.",
+    "icon": "Sprite:class_mage",
+    "parent": "MonoBehaviour:CLS_novice",
+    "requiredLevel": 10,
+    "mentor": "MonoBehaviour:NPC_rosetta_trainer",
+    "advancementQuest": "MonoBehaviour:QST_rosetta_path_of_the_adventurer",
+    "weapons": [
+      5,
+      2
+    ],
+    "bonus": {
+      "health": 0,
+      "attackPower": 0,
+      "meleePower": 0,
+      "rangedPower": 0,
+      "spellPower": 0,
+      "defense": 0,
+      "critChance": 0.0,
+      "critDamage": 0.0,
+      "maxMana": 0,
+      "hpRegen": 0,
+      "mpRegen": 0,
+      "cooldown": 0.0,
+      "luck": 0.0
+    },
+    "mana": 0,
+    "_asset": "sharedassets0.assets#7909"
+  },
+  {
+    "m_Name": "CLS_novice",
+    "id": "novice",
+    "displayName": "Adventurer",
+    "description": "Everyone starts as an Adventurer. At level 10, choose your path with Garrick at the Training Grounds.",
+    "icon": "Sprite:class_novice",
+    "parent": null,
+    "requiredLevel": 1,
+    "mentor": null,
+    "advancementQuest": null,
+    "weapons": [],
+    "bonus": {
+      "health": 0,
+      "attackPower": 0,
+      "meleePower": 0,
+      "rangedPower": 0,
+      "spellPower": 0,
+      "defense": 0,
+      "critChance": 0.0,
+      "critDamage": 0.0,
+      "maxMana": 0,
+      "hpRegen": 0,
+      "mpRegen": 0,
+      "cooldown": 0.0,
+      "luck": 0.0
+    },
+    "mana": 0,
+    "_asset": "sharedassets0.assets#7910"
+  },
+  {
+    "m_Name": "CLS_warrior",
+    "id": "warrior",
+    "displayName": "Warrior",
+    "description": "Front-line fighter with sword and shield. Sturdy and relentless.",
+    "icon": "Sprite:class_warrior",
+    "parent": "MonoBehaviour:CLS_novice",
+    "requiredLevel": 10,
+    "mentor": "MonoBehaviour:NPC_rosetta_trainer",
+    "advancementQuest": "MonoBehaviour:QST_rosetta_path_of_the_adventurer",
+    "weapons": [
+      1,
+      6
+    ],
+    "bonus": {
+      "health": 0,
+      "attackPower": 0,
+      "meleePower": 0,
+      "rangedPower": 0,
+      "spellPower": 0,
+      "defense": 0,
+      "critChance": 0.0,
+      "critDamage": 0.0,
+      "maxMana": 0,
+      "hpRegen": 0,
+      "mpRegen": 0,
+      "cooldown": 0.0,
+      "luck": 0.0
+    },
+    "mana": 0,
+    "_asset": "sharedassets0.assets#7911"
+  }
+]

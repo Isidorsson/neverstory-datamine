@@ -1,0 +1,3142 @@
+{
+  "data": {
+    "ClassDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "CLS_archer": {
+          "icon": [
+            "Sprite:ICO_skill_rapid_fire",
+            "Sprite:class_archer"
+          ]
+        },
+        "CLS_mage": {
+          "icon": [
+            "Sprite:ICO_skill_frost_nova",
+            "Sprite:class_mage"
+          ]
+        },
+        "CLS_novice": {
+          "icon": [
+            null,
+            "Sprite:class_novice"
+          ]
+        },
+        "CLS_warrior": {
+          "icon": [
+            "Sprite:ICO_skill_heavy_slash",
+            "Sprite:class_warrior"
+          ]
+        }
+      }
+    },
+    "ConsumableDefinition": {
+      "added": [
+        "IT_everwhite_rum",
+        "IT_island_coffee"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "EnemyDefinition": {
+      "added": [
+        "EN_golden_snail",
+        "EN_loadbearer"
+      ],
+      "removed": [],
+      "changed": {
+        "EN_blue_ogre": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_bristle_boar": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_cave_bat": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_cloud_stag": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_goblin": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_red_snail": {
+          "elite": [
+            null,
+            "GameObject:PF_Enemy_GoldenSnail"
+          ],
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_sand_shell_crab": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_skeleton_miner": {
+          "elite": [
+            null,
+            "GameObject:PF_Enemy_Loadbearer"
+          ],
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_tartarus": {
+          "voice": [
+            null,
+            ""
+          ]
+        },
+        "EN_training_dummy": {
+          "voice": [
+            null,
+            ""
+          ]
+        }
+      }
+    },
+    "EquipmentDefinition": {
+      "added": [
+        "EQ_cosmetic_golden_shell_pack",
+        "EQ_offhand_level10_shield"
+      ],
+      "removed": [],
+      "changed": {
+        "EQ_offhand_kaykit_shield": {
+          "description": [
+            "Hold {key:Block} to block: frontal hits -80%. Attack while blocking to bash.",
+            "Blocks 10% of frontal hits, 50% while you hold {key:Block}. Attack while blocking to bash."
+          ]
+        },
+        "EQ_offhand_level15_grimtusk_shield": {
+          "description": [
+            "Bone and iron, with one of Grimtusk's own tusks across the face. Only he carries one. Hold {key:Block} to block: frontal hits -80%. Attack while blocking to bash.",
+            "Bone and iron, with one of Grimtusk's own tusks across the face. Only he carries one. Blocks 10% of frontal hits, 50% while you hold {key:Block}. Attack while blocking to bash."
+          ]
+        },
+        "EQ_offhand_level5_round_shield": {
+          "description": [
+            "Oak planks in a bent rim with a round boss. Hold {key:Block} to block: frontal hits -80%. Attack while blocking to bash.",
+            "Oak planks in a bent rim with a round boss. Blocks 10% of frontal hits, 50% while you hold {key:Block}. Attack while blocking to bash."
+          ]
+        }
+      }
+    },
+    "LootTable": {
+      "added": [
+        "LT_golden_snail",
+        "LT_loadbearer"
+      ],
+      "removed": [],
+      "changed": {
+        "LT_cave_bat": {
+          "entries": [
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_bat_wing",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_bat_wings",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_cave_bat",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cape_v6_tattered",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_bat_wing",
+                "chance": 0.44999998807907104,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_bat_wing_soup",
+                "bossUnique": 0
+              }
+            ],
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_bat_wing",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_bat_wings",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_cave_bat",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level10_shield",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cape_v6_tattered",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_bat_wing",
+                "chance": 0.44999998807907104,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_bat_wing_soup",
+                "bossUnique": 0
+              }
+            ]
+          ]
+        },
+        "LT_cloud_stag": {
+          "entries": [
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_cloudswirl_pastry",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_nimbus_vest",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_cloud_stag",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.001500000013038516,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_quest_nimbus_antler",
+                "chance": 0.07999999821186066,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_ollie_antler",
+                "bossUnique": 0
+              }
+            ],
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_cloudswirl_pastry",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_nimbus_vest",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_cloud_stag",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level10_shield",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_quest_nimbus_antler",
+                "chance": 0.07999999821186066,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_ollie_antler",
+                "bossUnique": 0
+              }
+            ]
+          ]
+        },
+        "LT_skeleton_miner": {
+          "entries": [
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_miner_bone",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_miner_helmet",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_skeleton_miner",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cape_v6_tattered",
+                "chance": 0.0014285714132711291,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_miner_bone",
+                "chance": 0.4000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_echoes_of_the_mines",
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_quest_iron_ore",
+                "chance": 0.44999998807907104,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_ore_for_the_forge",
+                "bossUnique": 0
+              }
+            ],
+            [
+              {
+                "item": "MonoBehaviour:IT_healing_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_mana_draught_medium",
+                "chance": 0.014999999664723873,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_miner_bone",
+                "chance": 0.14000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cosmetic_miner_helmet",
+                "chance": 0.00016666666488163173,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_pet_skeleton_miner",
+                "chance": 9.999999747378752e-05,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_necklace_level10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level10_shield",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_ring_level10",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:EQ_cape_v6_tattered",
+                "chance": 0.0013636363437399268,
+                "min": 1,
+                "max": 1,
+                "questOnly": null,
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_junk_miner_bone",
+                "chance": 0.4000000059604645,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_echoes_of_the_mines",
+                "bossUnique": 0
+              },
+              {
+                "item": "MonoBehaviour:IT_quest_iron_ore",
+                "chance": 0.44999998807907104,
+                "min": 1,
+                "max": 1,
+                "questOnly": "MonoBehaviour:QST_rosetta_ore_for_the_forge",
+                "bossUnique": 0
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "OnlineCatalog": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "OnlineCatalog": {
+          "effects": [
+            [
+              "MonoBehaviour:SE_hawk_focus",
+              "MonoBehaviour:SE_iron_guard",
+              "MonoBehaviour:SE_mana_shield",
+              "MonoBehaviour:SE_war_cry",
+              "MonoBehaviour:SE_warmed_1",
+              "MonoBehaviour:SE_warmed_2",
+              "MonoBehaviour:SE_warmed_3",
+              "MonoBehaviour:SE_warmed_4",
+              "MonoBehaviour:SE_weakened"
+            ],
+            [
+              "MonoBehaviour:SE_hawk_focus",
+              "MonoBehaviour:SE_iron_guard",
+              "MonoBehaviour:SE_mana_shield",
+              "MonoBehaviour:SE_war_cry",
+              "MonoBehaviour:SE_warmed_1",
+              "MonoBehaviour:SE_warmed_2",
+              "MonoBehaviour:SE_warmed_3",
+              "MonoBehaviour:SE_warmed_4",
+              "MonoBehaviour:SE_weakened",
+              "MonoBehaviour:SE_island_coffee",
+              "MonoBehaviour:SE_everwhite_rum"
+            ]
+          ],
+          "items": [
+            [
+              "MonoBehaviour:EQ_cape_m_crimson_back",
+              "MonoBehaviour:EQ_offhand_kaykit_shield",
+              "MonoBehaviour:EQ_weapon_kaykit_greatsword",
+              "MonoBehaviour:IT_healing_draught",
+              "MonoBehaviour:IT_mana_draught",
+              "MonoBehaviour:IT_return_oasis_plaza",
+              "MonoBehaviour:EQ_top_v6_tunic_belted",
+              "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+              "MonoBehaviour:EQ_boots_v6_ankle_brown",
+              "MonoBehaviour:EQ_V6_Hair",
+              "MonoBehaviour:EQ_V6_HairBraids",
+              "MonoBehaviour:EQ_V6_HairLong",
+              "MonoBehaviour:EQ_V6_HairPonytail",
+              "MonoBehaviour:EQ_V6_HairShort",
+              "MonoBehaviour:EQ_V6_HairSpiky",
+              "MonoBehaviour:EQ_V6_HairLongFringe",
+              "MonoBehaviour:EQ_top_v6_starter_shirt",
+              "MonoBehaviour:EQ_bottom_v6_starter_shorts",
+              "MonoBehaviour:EQ_headgear_v6_archer_hat",
+              "MonoBehaviour:EQ_top_v6_ranger_jerkin",
+              "MonoBehaviour:EQ_bottom_v6_archer_breeches",
+              "MonoBehaviour:EQ_gloves_v6_archer",
+              "MonoBehaviour:EQ_boots_v6_archer",
+              "MonoBehaviour:EQ_headgear_v6_wizard_hat",
+              "MonoBehaviour:EQ_top_v6_mage_robe",
+              "MonoBehaviour:EQ_bottom_v6_mage_trousers",
+              "MonoBehaviour:EQ_gloves_v6_mage",
+              "MonoBehaviour:EQ_boots_v6_mage_shoes",
+              "MonoBehaviour:EQ_headgear_v6_warrior_helm",
+              "MonoBehaviour:EQ_top_v6_warrior_gambeson",
+              "MonoBehaviour:EQ_bottom_v6_warrior_trousers",
+              "MonoBehaviour:EQ_gloves_v6_warrior",
+              "MonoBehaviour:EQ_boots_v6_warrior_grey",
+              "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+              "MonoBehaviour:EQ_top_v6_mage10_robe",
+              "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_mage10",
+              "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+              "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+              "MonoBehaviour:EQ_top_v6_archer10_jacket",
+              "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_archer10",
+              "MonoBehaviour:EQ_boots_v6_archer10",
+              "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+              "MonoBehaviour:EQ_top_v6_warrior10_vest",
+              "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_warrior10",
+              "MonoBehaviour:EQ_boots_v6_warrior10",
+              "MonoBehaviour:EQ_weapon_level15_sword",
+              "MonoBehaviour:EQ_weapon_level15_bow",
+              "MonoBehaviour:EQ_weapon_level15_wand",
+              "MonoBehaviour:EQ_weapon_level10_hammer",
+              "MonoBehaviour:EQ_weapon_level10_bow",
+              "MonoBehaviour:EQ_weapon_level10_wand",
+              "MonoBehaviour:EQ_weapon_level5_sword",
+              "MonoBehaviour:EQ_weapon_level5_bow",
+              "MonoBehaviour:EQ_weapon_level5_wand",
+              "MonoBehaviour:IT_junk_snail_shell",
+              "MonoBehaviour:IT_junk_crab_claw",
+              "MonoBehaviour:IT_junk_goblin_dagger",
+              "MonoBehaviour:IT_junk_boar_tusk",
+              "MonoBehaviour:IT_junk_miner_bone",
+              "MonoBehaviour:IT_junk_ogre_club",
+              "MonoBehaviour:IT_junk_tartarus_shackle",
+              "MonoBehaviour:IT_rosetta_beer",
+              "MonoBehaviour:EQ_weapon_level5_recurve",
+              "MonoBehaviour:EQ_weapon_level5_iron_sword",
+              "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+              "MonoBehaviour:EQ_offhand_level5_round_shield",
+              "MonoBehaviour:EQ_ring_level5",
+              "MonoBehaviour:EQ_ring_level10",
+              "MonoBehaviour:EQ_ring_level15",
+              "MonoBehaviour:EQ_necklace_level5",
+              "MonoBehaviour:EQ_necklace_level10",
+              "MonoBehaviour:EQ_necklace_level15",
+              "MonoBehaviour:IT_quest_rowan_letter",
+              "MonoBehaviour:IT_quest_red_snail_shell",
+              "MonoBehaviour:EQ_cosmetic_wizard_hat",
+              "MonoBehaviour:EQ_cosmetic_crimson_cape",
+              "MonoBehaviour:EQ_cosmetic_alpha_cape",
+              "MonoBehaviour:EQ_cosmetic_alpha_hat",
+              "MonoBehaviour:EQ_cosmetic_alpha_jacket",
+              "MonoBehaviour:EQ_cosmetic_alpha_pants",
+              "MonoBehaviour:EQ_headgear_grimtusk_headband",
+              "MonoBehaviour:EQ_offhand_level15_grimtusk_shield",
+              "MonoBehaviour:EQ_ring_grimtusk",
+              "MonoBehaviour:EQ_necklace_grimtusk",
+              "MonoBehaviour:IT_pet_blue_ogre",
+              "MonoBehaviour:IT_pet_bristle_boar",
+              "MonoBehaviour:IT_pet_cave_bat",
+              "MonoBehaviour:IT_pet_goblin",
+              "MonoBehaviour:IT_pet_red_snail",
+              "MonoBehaviour:IT_pet_sand_shell_crab",
+              "MonoBehaviour:IT_pet_skeleton_miner",
+              "MonoBehaviour:IT_pet_tartarus",
+              "MonoBehaviour:IT_junk_bat_wing",
+              "MonoBehaviour:EQ_cosmetic_miner_helmet",
+              "MonoBehaviour:EQ_cosmetic_crab_claw_mitts",
+              "MonoBehaviour:EQ_cosmetic_snail_shell_pack",
+              "MonoBehaviour:EQ_cosmetic_goblin_hood",
+              "MonoBehaviour:EQ_cosmetic_bristle_boots",
+              "MonoBehaviour:EQ_cosmetic_bat_wings",
+              "MonoBehaviour:EQ_cosmetic_broken_shackles",
+              "MonoBehaviour:EQ_cosmetic_ogre_loincloth",
+              "MonoBehaviour:IT_quest_iron_ore",
+              "MonoBehaviour:EQ_cape_v6_tattered",
+              "MonoBehaviour:EQ_cosmetic_nimbus_vest",
+              "MonoBehaviour:IT_junk_cloudswirl_pastry",
+              "MonoBehaviour:IT_pet_cloud_stag",
+              "MonoBehaviour:IT_quest_nimbus_antler",
+              "MonoBehaviour:IT_healing_draught_medium",
+              "MonoBehaviour:IT_mana_draught_medium"
+            ],
+            [
+              "MonoBehaviour:EQ_cape_m_crimson_back",
+              "MonoBehaviour:EQ_offhand_kaykit_shield",
+              "MonoBehaviour:EQ_weapon_kaykit_greatsword",
+              "MonoBehaviour:IT_healing_draught",
+              "MonoBehaviour:IT_mana_draught",
+              "MonoBehaviour:IT_return_oasis_plaza",
+              "MonoBehaviour:EQ_top_v6_tunic_belted",
+              "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+              "MonoBehaviour:EQ_boots_v6_ankle_brown",
+              "MonoBehaviour:EQ_V6_Hair",
+              "MonoBehaviour:EQ_V6_HairBraids",
+              "MonoBehaviour:EQ_V6_HairLong",
+              "MonoBehaviour:EQ_V6_HairPonytail",
+              "MonoBehaviour:EQ_V6_HairShort",
+              "MonoBehaviour:EQ_V6_HairSpiky",
+              "MonoBehaviour:EQ_V6_HairLongFringe",
+              "MonoBehaviour:EQ_top_v6_starter_shirt",
+              "MonoBehaviour:EQ_bottom_v6_starter_shorts",
+              "MonoBehaviour:EQ_headgear_v6_archer_hat",
+              "MonoBehaviour:EQ_top_v6_ranger_jerkin",
+              "MonoBehaviour:EQ_bottom_v6_archer_breeches",
+              "MonoBehaviour:EQ_gloves_v6_archer",
+              "MonoBehaviour:EQ_boots_v6_archer",
+              "MonoBehaviour:EQ_headgear_v6_wizard_hat",
+              "MonoBehaviour:EQ_top_v6_mage_robe",
+              "MonoBehaviour:EQ_bottom_v6_mage_trousers",
+              "MonoBehaviour:EQ_gloves_v6_mage",
+              "MonoBehaviour:EQ_boots_v6_mage_shoes",
+              "MonoBehaviour:EQ_headgear_v6_warrior_helm",
+              "MonoBehaviour:EQ_top_v6_warrior_gambeson",
+              "MonoBehaviour:EQ_bottom_v6_warrior_trousers",
+              "MonoBehaviour:EQ_gloves_v6_warrior",
+              "MonoBehaviour:EQ_boots_v6_warrior_grey",
+              "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+              "MonoBehaviour:EQ_top_v6_mage10_robe",
+              "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_mage10",
+              "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+              "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+              "MonoBehaviour:EQ_top_v6_archer10_jacket",
+              "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_archer10",
+              "MonoBehaviour:EQ_boots_v6_archer10",
+              "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+              "MonoBehaviour:EQ_top_v6_warrior10_vest",
+              "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+              "MonoBehaviour:EQ_gloves_v6_warrior10",
+              "MonoBehaviour:EQ_boots_v6_warrior10",
+              "MonoBehaviour:EQ_weapon_level15_sword",
+              "MonoBehaviour:EQ_weapon_level15_bow",
+              "MonoBehaviour:EQ_weapon_level15_wand",
+              "MonoBehaviour:EQ_weapon_level10_hammer",
+              "MonoBehaviour:EQ_weapon_level10_bow",
+              "MonoBehaviour:EQ_weapon_level10_wand",
+              "MonoBehaviour:EQ_weapon_level5_sword",
+              "MonoBehaviour:EQ_weapon_level5_bow",
+              "MonoBehaviour:EQ_weapon_level5_wand",
+              "MonoBehaviour:IT_junk_snail_shell",
+              "MonoBehaviour:IT_junk_crab_claw",
+              "MonoBehaviour:IT_junk_goblin_dagger",
+              "MonoBehaviour:IT_junk_boar_tusk",
+              "MonoBehaviour:IT_junk_miner_bone",
+              "MonoBehaviour:IT_junk_ogre_club",
+              "MonoBehaviour:IT_junk_tartarus_shackle",
+              "MonoBehaviour:IT_rosetta_beer",
+              "MonoBehaviour:EQ_weapon_level5_recurve",
+              "MonoBehaviour:EQ_weapon_level5_iron_sword",
+              "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+              "MonoBehaviour:EQ_offhand_level5_round_shield",
+              "MonoBehaviour:EQ_ring_level5",
+              "MonoBehaviour:EQ_ring_level10",
+              "MonoBehaviour:EQ_ring_level15",
+              "MonoBehaviour:EQ_necklace_level5",
+              "MonoBehaviour:EQ_necklace_level10",
+              "MonoBehaviour:EQ_necklace_level15",
+              "MonoBehaviour:IT_quest_rowan_letter",
+              "MonoBehaviour:IT_quest_red_snail_shell",
+              "MonoBehaviour:EQ_cosmetic_wizard_hat",
+              "MonoBehaviour:EQ_cosmetic_crimson_cape",
+              "MonoBehaviour:EQ_cosmetic_alpha_cape",
+              "MonoBehaviour:EQ_cosmetic_alpha_hat",
+              "MonoBehaviour:EQ_cosmetic_alpha_jacket",
+              "MonoBehaviour:EQ_cosmetic_alpha_pants",
+              "MonoBehaviour:EQ_headgear_grimtusk_headband",
+              "MonoBehaviour:EQ_offhand_level15_grimtusk_shield",
+              "MonoBehaviour:EQ_ring_grimtusk",
+              "MonoBehaviour:EQ_necklace_grimtusk",
+              "MonoBehaviour:IT_pet_blue_ogre",
+              "MonoBehaviour:IT_pet_bristle_boar",
+              "MonoBehaviour:IT_pet_cave_bat",
+              "MonoBehaviour:IT_pet_goblin",
+              "MonoBehaviour:IT_pet_red_snail",
+              "MonoBehaviour:IT_pet_sand_shell_crab",
+              "MonoBehaviour:IT_pet_skeleton_miner",
+              "MonoBehaviour:IT_pet_tartarus",
+              "MonoBehaviour:IT_junk_bat_wing",
+              "MonoBehaviour:EQ_cosmetic_miner_helmet",
+              "MonoBehaviour:EQ_cosmetic_crab_claw_mitts",
+              "MonoBehaviour:EQ_cosmetic_snail_shell_pack",
+              "MonoBehaviour:EQ_cosmetic_goblin_hood",
+              "MonoBehaviour:EQ_cosmetic_bristle_boots",
+              "MonoBehaviour:EQ_cosmetic_bat_wings",
+              "MonoBehaviour:EQ_cosmetic_broken_shackles",
+              "MonoBehaviour:EQ_cosmetic_ogre_loincloth",
+              "MonoBehaviour:IT_quest_iron_ore",
+              "MonoBehaviour:EQ_cape_v6_tattered",
+              "MonoBehaviour:EQ_cosmetic_nimbus_vest",
+              "MonoBehaviour:IT_junk_cloudswirl_pastry",
+              "MonoBehaviour:IT_pet_cloud_stag",
+              "MonoBehaviour:IT_quest_nimbus_antler",
+              "MonoBehaviour:IT_healing_draught_medium",
+              "MonoBehaviour:IT_mana_draught_medium",
+              "MonoBehaviour:IT_island_coffee",
+              "MonoBehaviour:IT_everwhite_rum",
+              "MonoBehaviour:EQ_offhand_level10_shield",
+              "MonoBehaviour:IT_pet_golden_snail",
+              "MonoBehaviour:EQ_cosmetic_golden_shell_pack",
+              "MonoBehaviour:IT_pet_loadbearer"
+            ]
+          ]
+        }
+      }
+    },
+    "PetDefinition": {
+      "added": [
+        "IT_pet_golden_snail",
+        "IT_pet_loadbearer"
+      ],
+      "removed": [],
+      "changed": {
+        "IT_pet_blue_ogre": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_bristle_boar": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_cave_bat": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_cloud_stag": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_goblin": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_red_snail": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_sand_shell_crab": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_skeleton_miner": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        },
+        "IT_pet_tartarus": {
+          "petSize": [
+            null,
+            0.0
+          ]
+        }
+      }
+    },
+    "ShopDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SHOP_rosetta_armourer": {
+          "items": [
+            [
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_sword",
+                "price": 160
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_bow",
+                "price": 160
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_wand",
+                "price": 160
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_tunic_belted",
+                "price": 390
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+                "price": 315
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_ankle_brown",
+                "price": 225
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level5_round_shield",
+                "price": 360
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_iron_sword",
+                "price": 495
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_recurve",
+                "price": 495
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+                "price": 495
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "price": 480
+              }
+            ],
+            [
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_sword",
+                "price": 95
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_bow",
+                "price": 95
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_wand",
+                "price": 95
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_tunic_belted",
+                "price": 155
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_baggy_brown",
+                "price": 125
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_ankle_brown",
+                "price": 90
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level5_round_shield",
+                "price": 145
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_iron_sword",
+                "price": 200
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_recurve",
+                "price": 200
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level5_quartz_wand",
+                "price": 200
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_hammer",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_bow",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_weapon_level10_wand",
+                "price": 1060
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_warrior10_helmet",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_warrior10_vest",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_warrior10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_warrior10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_warrior10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_offhand_level10_shield",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_archer10_cap",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_archer10_jacket",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_archer10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_archer10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_archer10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_headgear_v6_mage10_hat",
+                "price": 580
+              },
+              {
+                "item": "MonoBehaviour:EQ_top_v6_mage10_robe",
+                "price": 840
+              },
+              {
+                "item": "MonoBehaviour:EQ_bottom_v6_mage10_trousers",
+                "price": 680
+              },
+              {
+                "item": "MonoBehaviour:EQ_gloves_v6_mage10",
+                "price": 480
+              },
+              {
+                "item": "MonoBehaviour:EQ_boots_v6_mage10_shoes",
+                "price": 480
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "SkillDefinition": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SK_explosive_arrow": {
+          "damagePercent": [
+            164,
+            172
+          ]
+        },
+        "SK_heavy_slash": {
+          "reach": [
+            3.5999999046325684,
+            3.950000047683716
+          ]
+        },
+        "SK_whirling_blade": {
+          "damagePercent": [
+            88,
+            91
+          ]
+        }
+      }
+    },
+    "SoundBank": {
+      "added": [
+        "SoundBank"
+      ],
+      "removed": [],
+      "changed": {}
+    },
+    "StatusEffectDefinition": {
+      "added": [
+        "SE_everwhite_rum",
+        "SE_island_coffee"
+      ],
+      "removed": [],
+      "changed": {
+        "SE_evasion": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_hawk_focus": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_iron_guard": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_mana_shield": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_war_cry": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_warmed_1": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_warmed_2": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_warmed_3": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_warmed_4": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        },
+        "SE_weakened": {
+          "damagePercent": [
+            null,
+            0.0
+          ],
+          "icon": [
+            "Sprite:ico_drop",
+            "Sprite:ICO_Weakened"
+          ],
+          "missPercent": [
+            null,
+            0.0
+          ],
+          "recoveryPercent": [
+            null,
+            0.0
+          ]
+        }
+      }
+    },
+    "UiSkin": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "UI_Skin": {
+          "bodyFont": [
+            "MonoBehaviour:TMP_Fredoka",
+            "MonoBehaviour:LiberationSans SDF"
+          ],
+          "titleFont": [
+            "MonoBehaviour:TMP_LilitaOne",
+            "MonoBehaviour:LiberationSans SDF"
+          ]
+        }
+      }
+    }
+  },
+  "settings": [
+    {
+      "scene": "Coastal_Core",
+      "object": "Audio",
+      "fields": {
+        "GameAudio.ambienceVolume": [
+          0.30000001192092896,
+          null
+        ],
+        "GameAudio.bank": [
+          null,
+          "MonoBehaviour:SoundBank"
+        ],
+        "GameAudio.stepSpacing": [
+          0.8500000238418579,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Coastal_Core",
+      "object": "Player",
+      "fields": {
+        "ChibiIdlePose.airFootSpread": [
+          null,
+          0.03500000014901161
+        ],
+        "ChibiIdlePose.airKnee": [
+          null,
+          100.0
+        ],
+        "ChibiIdlePose.airReachHeight": [
+          null,
+          0.699999988079071
+        ],
+        "ChibiIdlePose.airThigh": [
+          null,
+          52.0
+        ],
+        "ChibiIdlePose.airToe": [
+          null,
+          26.0
+        ],
+        "ChibiIdlePose.airTuckTakeoff": [
+          null,
+          0.25
+        ],
+        "ChibiIdlePose.landHalfLife": [
+          null,
+          0.07000000029802322
+        ],
+        "ChibiIdlePose.takeoffHalfLife": [
+          null,
+          0.05999999865889549
+        ],
+        "PlayerCombat.beltBasicWand": [
+          15,
+          14
+        ]
+      }
+    },
+    {
+      "scene": "Coastal_Core",
+      "object": "UI_Dialogue",
+      "fields": {
+        "DialogueWindow.charactersPerSecond": [
+          46.0,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins1",
+      "object": "Room_rosetta_ruins_1/Enemies/BlueOgre_1",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins1",
+      "object": "Room_rosetta_ruins_1/Enemies/BlueOgre_2",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins1",
+      "object": "Room_rosetta_ruins_1/Enemies/BlueOgre_3",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins1",
+      "object": "Room_rosetta_ruins_1/Enemies/BlueOgre_4",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins2",
+      "object": "Room_rosetta_ruins_2/Enemies/BlueOgre_1",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins2",
+      "object": "Room_rosetta_ruins_2/Enemies/BlueOgre_2",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins2",
+      "object": "Room_rosetta_ruins_2/Enemies/BlueOgre_3",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins2",
+      "object": "Room_rosetta_ruins_2/Enemies/BlueOgre_4",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Ruins2",
+      "object": "Room_rosetta_ruins_2/Enemies/BlueOgre_5",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.4500000476837158,
+          null
+        ]
+      }
+    },
+    {
+      "scene": "Rosetta_Tomb",
+      "object": "Room_rosetta_tomb/Enemies/Tartarus_1",
+      "fields": {
+        "EnemyImpactFx.delay": [
+          0.05000000074505806,
+          null
+        ],
+        "EnemyImpactFx.reach": [
+          1.7999999523162842,
+          null
+        ]
+      }
+    }
+  ],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/GameAudio.cs",
+      "status": "changed",
+      "added": 840,
+      "removed": 148
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/LoopingSound.cs",
+      "status": "added",
+      "added": 142,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/MusicPlayer.cs",
+      "status": "added",
+      "added": 151,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/SoundBank.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.CameraSystem/BeltCamera.cs",
+      "status": "changed",
+      "added": 18,
+      "removed": 9
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/ChibiIdlePose.cs",
+      "status": "changed",
+      "added": 96,
+      "removed": 20
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/PlayerMotor.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Character/RunDust.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 29
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/AttackStep.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/BuffAura.cs",
+      "status": "added",
+      "added": 298,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/CombatFx.cs",
+      "status": "changed",
+      "added": 87,
+      "removed": 37
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EliteShine.cs",
+      "status": "added",
+      "added": 185,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyAnimator.cs",
+      "status": "changed",
+      "added": 10,
+      "removed": 5
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyController.cs",
+      "status": "changed",
+      "added": 169,
+      "removed": 48
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyDefinition.cs",
+      "status": "changed",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyImpactFx.cs",
+      "status": "changed",
+      "added": 28,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/EnemyScaling.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/FlameArc.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/LampEye.cs",
+      "status": "added",
+      "added": 153,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PetCompanion.cs",
+      "status": "changed",
+      "added": 46,
+      "removed": 21
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerCombat.cs",
+      "status": "changed",
+      "added": 175,
+      "removed": 34
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerEffects.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/PlayerSkills.cs",
+      "status": "changed",
+      "added": 108,
+      "removed": 55
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/Projectile.cs",
+      "status": "changed",
+      "added": 18,
+      "removed": 9
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/StatusEffectDefinition.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/TrainingDummy.cs",
+      "status": "changed",
+      "added": 34,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/WeaponFlame.cs",
+      "status": "changed",
+      "added": 0,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Combat/WhirlwindFx.cs",
+      "status": "changed",
+      "added": 17,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Environment/DepthTreesOf.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 33
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Environment/ForegroundFade.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Environment/WaterSplashes.cs",
+      "status": "changed",
+      "added": 31,
+      "removed": 18
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Equipment/BackpackFit.cs",
+      "status": "changed",
+      "added": 5,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Equipment/EnchantGlow.cs",
+      "status": "changed",
+      "added": 57,
+      "removed": 15
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Equipment/HeadLamp.cs",
+      "status": "changed",
+      "added": 95,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/CampfireFire.cs",
+      "status": "changed",
+      "added": 20,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/GameSettings.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/Keybinds.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Gameplay/PlayerCooldowns.cs",
+      "status": "changed",
+      "added": 5,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/ConsumableDefinition.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/Inventory.cs",
+      "status": "changed",
+      "added": 78,
+      "removed": 7
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/ItemDefinition.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/LootBeam.cs",
+      "status": "changed",
+      "added": 21,
+      "removed": 6
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/LootRules.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/OfflineLoot.cs",
+      "status": "changed",
+      "added": 29,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/PetDefinition.cs",
+      "status": "changed",
+      "added": 7,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/PlayerInventory.cs",
+      "status": "changed",
+      "added": 61,
+      "removed": 3
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/WorldDrop.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/WorldLoot.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetCooldown.cs",
+      "status": "added",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetEnemy.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/NetMessage.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlinePanel.cs",
+      "status": "changed",
+      "added": 249,
+      "removed": 102
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 149,
+      "removed": 23
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/PartyWindow.cs",
+      "status": "changed",
+      "added": 445,
+      "removed": 100
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/RemoteAvatar.cs",
+      "status": "changed",
+      "added": 58,
+      "removed": 4
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/SnapshotBuffer.cs",
+      "status": "changed",
+      "added": 8,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/TradeWindow.cs",
+      "status": "changed",
+      "added": 13,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Rendering/TiltShiftFeature.cs",
+      "status": "changed",
+      "added": 84,
+      "removed": 7
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Rooms/RoomExit.cs",
+      "status": "changed",
+      "added": 7,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Rooms/SeamlessRooms.cs",
+      "status": "changed",
+      "added": 3,
+      "removed": 3
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/AppearanceWindow.cs",
+      "status": "changed",
+      "added": 14,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/BountyWindow.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 10
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/CategoryAllGlyph.cs",
+      "status": "added",
+      "added": 85,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ClassChoiceWindow.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/DevClassButton.cs",
+      "status": "changed",
+      "added": 26,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/DevLevelUpButton.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/DialogueWindow.cs",
+      "status": "changed",
+      "added": 42,
+      "removed": 35
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/EnchantingAtlasGraphic.cs",
+      "status": "removed",
+      "added": 0,
+      "removed": 54
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/EnchantingEffects.cs",
+      "status": "changed",
+      "added": 259,
+      "removed": 191
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/EnchantingWindow.cs",
+      "status": "changed",
+      "added": 296,
+      "removed": 172
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/EnemyNameplates.cs",
+      "status": "changed",
+      "added": 1,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/GameHud.cs",
+      "status": "changed",
+      "added": 176,
+      "removed": 238
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudChat.cs",
+      "status": "changed",
+      "added": 18,
+      "removed": 12
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudEffectsBar.cs",
+      "status": "changed",
+      "added": 12,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudGraphic.cs",
+      "status": "changed",
+      "added": 150,
+      "removed": 20
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudLayout.cs",
+      "status": "changed",
+      "added": 18,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudNeutralArt.cs",
+      "status": "changed",
+      "added": 5,
+      "removed": 3
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/HudWindows.cs",
+      "status": "changed",
+      "added": 12,
+      "removed": 6
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/IconSlotView.cs",
+      "status": "changed",
+      "added": 82,
+      "removed": 19
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/InventoryWindow.cs",
+      "status": "changed",
+      "added": 1110,
+      "removed": 201
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ItemRarityStyle.cs",
+      "status": "changed",
+      "added": 77,
+      "removed": 3
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ItemSlotView.cs",
+      "status": "changed",
+      "added": 207,
+      "removed": 20
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ItemTooltipView.cs",
+      "status": "changed",
+      "added": 104,
+      "removed": 91
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/LeaderboardWindow.cs",
+      "status": "changed",
+      "added": 332,
+      "removed": 215
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/MenuChrome.cs",
+      "status": "changed",
+      "added": 687,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/MenuIcons.cs",
+      "status": "changed",
+      "added": 156,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/MenuShell.cs",
+      "status": "changed",
+      "added": 31,
+      "removed": 5
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/MenuSound.cs",
+      "status": "added",
+      "added": 22,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PlayerHeadshots.cs",
+      "status": "changed",
+      "added": 46,
+      "removed": 13
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PlayerMenu.cs",
+      "status": "changed",
+      "added": 22,
+      "removed": 11
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/PortraitIdlePose.cs",
+      "status": "changed",
+      "added": 134,
+      "removed": 27
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/QuantityPopup.cs",
+      "status": "changed",
+      "added": 84,
+      "removed": 25
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/QuestJournalGlyph.cs",
+      "status": "changed",
+      "added": 15,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/QuestJournalWindow.cs",
+      "status": "changed",
+      "added": 216,
+      "removed": 91
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/RarityNameFx.cs",
+      "status": "changed",
+      "added": 48,
+      "removed": 194
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/RegionMapWindow.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 3
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SettingsWindow.cs",
+      "status": "changed",
+      "added": 313,
+      "removed": 163
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/ShopWindow.cs",
+      "status": "changed",
+      "added": 11,
+      "removed": 7
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SkillText.cs",
+      "status": "changed",
+      "added": 55,
+      "removed": 12
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SkillsWindow.cs",
+      "status": "changed",
+      "added": 350,
+      "removed": 60
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SplitBackdrop.cs",
+      "status": "added",
+      "added": 190,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SplitDropZone.cs",
+      "status": "added",
+      "added": 8,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SplitFrame.cs",
+      "status": "added",
+      "added": 231,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SplitHint.cs",
+      "status": "added",
+      "added": 52,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SplitTriangle.cs",
+      "status": "added",
+      "added": 40,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/StatusBandImage.cs",
+      "status": "added",
+      "added": 57,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/TooltipView.cs",
+      "status": "added",
+      "added": 364,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/UiBuild.cs",
+      "status": "changed",
+      "added": 10,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/UiWindow.cs",
+      "status": "changed",
+      "added": 43,
+      "removed": 4
+    }
+  ]
+}

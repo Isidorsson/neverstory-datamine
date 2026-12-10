@@ -1,0 +1,9 @@
+[
+  {
+    "m_Name": "TiltShift",
+    "m_Active": 1,
+    "shader": "Shader",
+    "passEvent": 450,
+    "_asset": "globalgamemanagers.assets#2510"
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "game": {
+    "client_version": "0.1.67",
+    "unity_version": "6000.6.2f1",
+    "build_guid": "4402b15b2c774bff86d638c2fae5615f"
+  },
+  "steps": {
+    "code": {
+      "finished_at": "2026-12-10T08:37:28+00:00",
+      "assembly": "DesertRPG.Runtime.dll",
+      "files": 415
+    },
+    "schema": {
+      "finished_at": "2026-12-10T08:37:28+00:00",
+      "enums": 51,
+      "classes": 489
+    },
+    "data": {
+      "finished_at": "2026-12-10T08:37:28+00:00",
+      "types": {
+        "BodyTypeDefinition": 2,
+        "ClassDefinition": 4,
+        "ConsumableDefinition": 8,
+        "CornerVignette": 4,
+        "CornerVignetteFeature": 1,
+        "DialogueDefinition": 15,
+        "EnemyDefinition": 12,
+        "EquipmentDefinition": 89,
+        "FaceFeatureDefinition": 18,
+        "HudSkin": 1,
+        "ItemDefinition": 13,
+        "LootTable": 11,
+        "NpcDefinition": 16,
+        "OnlineCatalog": 1,
+        "PetDefinition": 11,
+        "QuestDefinition": 44,
+        "RegionMapDefinition": 1,
+        "RoomDefinition": 20,
+        "ShopDefinition": 3,
+        "SkillDefinition": 18,
+        "SoundBank": 1,
+        "StatusEffectDefinition": 12,
+        "TiltShift": 4,
+        "TiltShiftFeature": 1,
+        "TimeOfDayProfile": 1,
+        "TitleDefinition": 1,
+        "UiSkin": 1,
+        "VolumetricLight": 5,
+        "VolumetricLightFeature": 1
+      },
+      "failed_types": {}
+    },
+    "scenes": {
+      "finished_at": "2026-12-10T08:37:30+00:00",
+      "scenes": 21
+    },
+    "assets": {
+      "finished_at": "2026-12-10T08:38:55+00:00",
+      "exported": {
+        "fonts": 5,
+        "meshes": 385,
+        "sprites": 250,
+        "text": 8,
+        "textures": 733
+      },
+      "errors": 152
+    },
+    "diff-from-0.1.66": {
+      "finished_at": "2026-12-10T08:38:58+00:00",
+      "types_changed": 12,
+      "added": 13,
+      "removed": 0,
+      "changed": 45,
+      "settings_changed": 13,
+      "code_files_changed": 109
+    }
+  }
+}

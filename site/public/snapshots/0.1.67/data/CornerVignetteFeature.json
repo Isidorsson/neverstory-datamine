@@ -1,0 +1,8 @@
+[
+  {
+    "m_Name": "CornerVignette",
+    "m_Active": 1,
+    "shader": "Shader",
+    "_asset": "globalgamemanagers.assets#2500"
+  }
+]
