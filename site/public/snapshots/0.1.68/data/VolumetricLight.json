@@ -1,0 +1,272 @@
+[
+  {
+    "m_Name": "VolumetricLight",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "density": {
+      "m_OverrideState": 1,
+      "m_Value": 0.03999999910593033
+    },
+    "heightFalloff": {
+      "m_OverrideState": 1,
+      "m_Value": 0.20000000298023224
+    },
+    "baseHeight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "anisotropy": {
+      "m_OverrideState": 1,
+      "m_Value": 0.4000000059604645
+    },
+    "shadowedLight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.05999999865889549
+    },
+    "startDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "startFade": {
+      "m_OverrideState": 1,
+      "m_Value": 4.0
+    },
+    "maxDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 40.0
+    },
+    "steps": {
+      "m_OverrideState": 1,
+      "m_Value": 32
+    },
+    "tint": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 1.0,
+        "g": 0.949999988079071,
+        "b": 0.8500000238418579,
+        "a": 1.0
+      }
+    },
+    "_asset": "globalgamemanagers.assets#2503"
+  },
+  {
+    "m_Name": "VolumetricLight",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.6200000047683716
+    },
+    "density": {
+      "m_OverrideState": 1,
+      "m_Value": 0.07000000029802322
+    },
+    "heightFalloff": {
+      "m_OverrideState": 1,
+      "m_Value": 0.30000001192092896
+    },
+    "baseHeight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "anisotropy": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "shadowedLight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "startDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 9.0
+    },
+    "startFade": {
+      "m_OverrideState": 1,
+      "m_Value": 5.0
+    },
+    "maxDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 30.0
+    },
+    "steps": {
+      "m_OverrideState": 1,
+      "m_Value": 32
+    },
+    "tint": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 1.0,
+        "g": 0.949999988079071,
+        "b": 0.8500000238418579,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets1.assets#78"
+  },
+  {
+    "m_Name": "VolumetricLight",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "density": {
+      "m_OverrideState": 1,
+      "m_Value": 0.07999999821186066
+    },
+    "heightFalloff": {
+      "m_OverrideState": 1,
+      "m_Value": 0.30000001192092896
+    },
+    "baseHeight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "anisotropy": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "shadowedLight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "startDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 17.0
+    },
+    "startFade": {
+      "m_OverrideState": 1,
+      "m_Value": 5.0
+    },
+    "maxDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 40.0
+    },
+    "steps": {
+      "m_OverrideState": 1,
+      "m_Value": 32
+    },
+    "tint": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 1.0,
+        "g": 0.949999988079071,
+        "b": 0.8500000238418579,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets14.assets#33"
+  },
+  {
+    "m_Name": "VolumetricLight",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.07999999821186066
+    },
+    "density": {
+      "m_OverrideState": 0,
+      "m_Value": 0.03999999910593033
+    },
+    "heightFalloff": {
+      "m_OverrideState": 0,
+      "m_Value": 0.20000000298023224
+    },
+    "baseHeight": {
+      "m_OverrideState": 0,
+      "m_Value": 0.0
+    },
+    "anisotropy": {
+      "m_OverrideState": 0,
+      "m_Value": 0.4000000059604645
+    },
+    "shadowedLight": {
+      "m_OverrideState": 0,
+      "m_Value": 0.05999999865889549
+    },
+    "startDistance": {
+      "m_OverrideState": 0,
+      "m_Value": 0.0
+    },
+    "startFade": {
+      "m_OverrideState": 0,
+      "m_Value": 4.0
+    },
+    "maxDistance": {
+      "m_OverrideState": 0,
+      "m_Value": 40.0
+    },
+    "steps": {
+      "m_OverrideState": 0,
+      "m_Value": 32
+    },
+    "tint": {
+      "m_OverrideState": 0,
+      "m_Value": {
+        "r": 1.0,
+        "g": 0.949999988079071,
+        "b": 0.8500000238418579,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets2.assets#45"
+  },
+  {
+    "m_Name": "VolumetricLight",
+    "active": 1,
+    "intensity": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "density": {
+      "m_OverrideState": 1,
+      "m_Value": 0.07999999821186066
+    },
+    "heightFalloff": {
+      "m_OverrideState": 1,
+      "m_Value": 0.30000001192092896
+    },
+    "baseHeight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "anisotropy": {
+      "m_OverrideState": 1,
+      "m_Value": 0.3499999940395355
+    },
+    "shadowedLight": {
+      "m_OverrideState": 1,
+      "m_Value": 0.0
+    },
+    "startDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 17.0
+    },
+    "startFade": {
+      "m_OverrideState": 1,
+      "m_Value": 5.0
+    },
+    "maxDistance": {
+      "m_OverrideState": 1,
+      "m_Value": 40.0
+    },
+    "steps": {
+      "m_OverrideState": 1,
+      "m_Value": 32
+    },
+    "tint": {
+      "m_OverrideState": 1,
+      "m_Value": {
+        "r": 1.0,
+        "g": 0.949999988079071,
+        "b": 0.8500000238418579,
+        "a": 1.0
+      }
+    },
+    "_asset": "sharedassets9.assets#55"
+  }
+]

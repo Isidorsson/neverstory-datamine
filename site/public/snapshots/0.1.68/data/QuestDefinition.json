@@ -1,0 +1,1737 @@
+[
+  {
+    "m_Name": "QST_rosetta_alpha_test_1",
+    "id": "rosetta_alpha_test_1",
+    "displayName": "Alpha Test 1",
+    "category": 3,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ada, the Neverstory Admin, thanks everyone testing Neverstory's Alpha. Reach level 5 and she will reward you with the Alpha Cape.",
+    "offerText": "Oh, hello there! I'm Ada. I look after Neverstory while it's still finding its feet.\n\nYou're one of our Alpha testers, aren't you? I really appreciate you taking the time to test everything, every bug you run into helps us make the island better.\n\nHere's a little challenge: reach level 5, then come back to me. I'll have a reward waiting for you.",
+    "progressText": "Reach level 5 and come back to me in Rosetta Square. Your reward is waiting!",
+    "completionText": "Level 5! Thank you for testing with us all this way.\n\nHere's your reward: the Alpha Cape. Wear it in your Cosmetics tab, over any cape you like.",
+    "giver": "MonoBehaviour:NPC_rosetta_admin",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 5,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 1,
+    "objectives": [
+      {
+        "kind": 4,
+        "enemy": null,
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 5,
+        "description": "Reach level 5",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_cosmetic_alpha_cape",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3485"
+  },
+  {
+    "m_Name": "QST_rosetta_alpha_test_2",
+    "id": "rosetta_alpha_test_2",
+    "displayName": "Alpha Test 2",
+    "category": 3,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ada has another Alpha reward waiting. Reach level 10 and she will give you the Alpha Hat.",
+    "offerText": "That cape suits you! You're really sticking with us, aren't you?\n\nKeep going. Reach level 10 and come back to me, and I'll have the Alpha Hat ready for you.",
+    "progressText": "Reach level 10 and come back to me in Rosetta Square. The Alpha Hat is waiting!",
+    "completionText": "Level 10 already! You've seen a good part of the island by now.\n\nHere's the Alpha Hat. Wear it in your Cosmetics tab. It goes with the cape, I think.",
+    "giver": "MonoBehaviour:NPC_rosetta_admin",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 10,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_alpha_test_1"
+    ],
+    "repeatable": 0,
+    "noXp": 1,
+    "objectives": [
+      {
+        "kind": 4,
+        "enemy": null,
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Reach level 10",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_cosmetic_alpha_hat",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3486"
+  },
+  {
+    "m_Name": "QST_rosetta_alpha_test_3",
+    "id": "rosetta_alpha_test_3",
+    "displayName": "Alpha Test 3",
+    "category": 3,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ada's last Alpha reward: reach level 15 and she will give you the Alpha Jacket and Alpha Pants.",
+    "offerText": "Look at you, cape and hat! Only one thing missing now.\n\nReach level 15 and the rest of the set is yours: the Alpha Jacket and the Alpha Pants.",
+    "progressText": "Reach level 15 and come back to me in Rosetta Square. The rest of the set is waiting!",
+    "completionText": "Level 15! You're one of the most dedicated testers we have. Thank you, truly.\n\nHere's the Alpha Jacket and the Alpha Pants. Now the whole set is yours. Wear it with pride!",
+    "giver": "MonoBehaviour:NPC_rosetta_admin",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 15,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_alpha_test_2"
+    ],
+    "repeatable": 0,
+    "noXp": 1,
+    "objectives": [
+      {
+        "kind": 4,
+        "enemy": null,
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 15,
+        "description": "Reach level 15",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_cosmetic_alpha_jacket",
+        "quantity": 1
+      },
+      {
+        "item": "MonoBehaviour:EQ_cosmetic_alpha_pants",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3487"
+  },
+  {
+    "m_Name": "QST_rosetta_bat_wing_soup",
+    "id": "rosetta_bat_wing_soup",
+    "displayName": "Bat Wing Soup",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Sable is brewing her grandmother's bat wing soup. She needs wings from the cave bats in the Blackwater Grotto.",
+    "offerText": "Don't make that face. Bat wing soup is an old island recipe, and a good one.\n\nBoil the wings down slowly and the broth keeps your eyes sharp in the dark. My grandmother swore by it. I put a spoonful in every mana draught.\n\nYou: You put bat in the draughts?\n\nOnly a spoonful! Now, the cave bats in the Blackwater Grotto have the best wings, thin and leathery. Swim in through the quarry lake and bring me 10.",
+    "progressText": "10 bat wings from the Blackwater Grotto. Thin and leathery, mind, not torn.",
+    "completionText": "Lovely, lovely. Into the pot they go.\n\nCome back in a week and I'll let you taste it. In the meantime, here are some draughts. With just a spoonful in them.",
+    "giver": "MonoBehaviour:NPC_rosetta_alchemist",
+    "turnIn": null,
+    "requiredLevel": 12,
+    "contentLevel": 12,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_bat_wing",
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Collect bat wings from the cave bats in the Blackwater Grotto",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 5
+      },
+      {
+        "item": "MonoBehaviour:IT_mana_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3488"
+  },
+  {
+    "m_Name": "QST_rosetta_beyond_the_gate",
+    "id": "rosetta_beyond_the_gate",
+    "displayName": "Beyond the Gate",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Rowan keeps watch east of Rosetta Village. Prove yourself against the red snails on the Forest Trail.",
+    "offerText": "You: Garrick said you might have a task for me. I would like to learn how to fend for myself.\n\nA task, you say? Well, do you see these red snails? They're pests that have been bothering the village for ages. They might offer a good way to practise your combat skills.\n\nClear 20 of them. Do that, and I'll know you can handle what lies deeper on the island.",
+    "progressText": "The snails won't count themselves. Defeat 20 red snails.",
+    "completionText": "20 snails down. Not bad. You've got grit, I'll give you that.\n\nCamille happens to be my daughter, by the way. I would do anything to protect her, which is why I took on this role as a town guard.",
+    "giver": "MonoBehaviour:NPC_rosetta_guard",
+    "turnIn": null,
+    "requiredLevel": 2,
+    "contentLevel": 2,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_to_the_gate"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_red_snail",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 20,
+        "description": "Defeat red snails on the Forest Trail",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 2,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8014"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_blue_ogre",
+    "id": "rosetta_bounty_blue_ogre",
+    "displayName": "Bounty: Blue Ogre",
+    "category": 2,
+    "location": "Forgotten Ruins",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 blue ogres in the Forgotten Ruins, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 15,
+    "contentLevel": 15,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_blue_ogre",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat blue ogres in the Forgotten Ruins",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3489"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_blue_ogre_2",
+    "id": "rosetta_bounty_blue_ogre_2",
+    "displayName": "Great Bounty: Blue Ogre",
+    "category": 2,
+    "location": "Forgotten Ruins",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more blue ogres in the Forgotten Ruins, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 15,
+    "contentLevel": 15,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_blue_ogre"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_blue_ogre",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat blue ogres in the Forgotten Ruins",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3490"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_bristle_boar",
+    "id": "rosetta_bounty_bristle_boar",
+    "displayName": "Bounty: Bristle Boar",
+    "category": 2,
+    "location": "Lone Islet",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 bristle boars in the Lone Islet, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 8,
+    "contentLevel": 8,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_bristle_boar",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat bristle boars in the Lone Islet",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3491"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_bristle_boar_2",
+    "id": "rosetta_bounty_bristle_boar_2",
+    "displayName": "Great Bounty: Bristle Boar",
+    "category": 2,
+    "location": "Lone Islet",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more bristle boars in the Lone Islet, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 8,
+    "contentLevel": 8,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_bristle_boar"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_bristle_boar",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat bristle boars in the Lone Islet",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3492"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_cave_bat",
+    "id": "rosetta_bounty_cave_bat",
+    "displayName": "Bounty: Cave Bat",
+    "category": 2,
+    "location": "Blackwater Quarry",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 cave bats in the Blackwater Quarry, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 12,
+    "contentLevel": 12,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_cave_bat",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat cave bats in the Blackwater Quarry",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3493"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_cave_bat_2",
+    "id": "rosetta_bounty_cave_bat_2",
+    "displayName": "Great Bounty: Cave Bat",
+    "category": 2,
+    "location": "Blackwater Quarry",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more cave bats in the Blackwater Quarry, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 12,
+    "contentLevel": 12,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_cave_bat"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_cave_bat",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat cave bats in the Blackwater Quarry",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3494"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_cloud_stag",
+    "id": "rosetta_bounty_cloud_stag",
+    "displayName": "Bounty: Nimbus Stag",
+    "category": 2,
+    "location": "Windy Cliffs",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 nimbus stags in the Windy Cliffs, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 14,
+    "contentLevel": 14,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_cloud_stag",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat nimbus stags in the Windy Cliffs",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3495"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_cloud_stag_2",
+    "id": "rosetta_bounty_cloud_stag_2",
+    "displayName": "Great Bounty: Nimbus Stag",
+    "category": 2,
+    "location": "Windy Cliffs",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more nimbus stags in the Windy Cliffs, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 14,
+    "contentLevel": 14,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_cloud_stag"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_cloud_stag",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat nimbus stags in the Windy Cliffs",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3496"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_goblin",
+    "id": "rosetta_bounty_goblin",
+    "displayName": "Bounty: Goblin",
+    "category": 2,
+    "location": "Goblin Forest",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 goblins in the Goblin Forest, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 5,
+    "contentLevel": 5,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_goblin",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat goblins in the Goblin Forest",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3497"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_goblin_2",
+    "id": "rosetta_bounty_goblin_2",
+    "displayName": "Great Bounty: Goblin",
+    "category": 2,
+    "location": "Goblin Forest",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more goblins in the Goblin Forest, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 5,
+    "contentLevel": 5,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_goblin"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_goblin",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat goblins in the Goblin Forest",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3498"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_red_snail",
+    "id": "rosetta_bounty_red_snail",
+    "displayName": "Bounty: Red Snail",
+    "category": 2,
+    "location": "Forest Trail",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 red snails in the Forest Trail, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_red_snail",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat red snails in the Forest Trail",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3499"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_red_snail_2",
+    "id": "rosetta_bounty_red_snail_2",
+    "displayName": "Great Bounty: Red Snail",
+    "category": 2,
+    "location": "Forest Trail",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more red snails in the Forest Trail, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_red_snail"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_red_snail",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat red snails in the Forest Trail",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3500"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_sand_shell_crab",
+    "id": "rosetta_bounty_sand_shell_crab",
+    "displayName": "Bounty: Sand-Shell Crab",
+    "category": 2,
+    "location": "Shallow Crossing",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 sand-shell crabs in the Shallow Crossing, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 3,
+    "contentLevel": 3,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_sand_shell_crab",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat sand-shell crabs in the Shallow Crossing",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3501"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_sand_shell_crab_2",
+    "id": "rosetta_bounty_sand_shell_crab_2",
+    "displayName": "Great Bounty: Sand-Shell Crab",
+    "category": 2,
+    "location": "Shallow Crossing",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more sand-shell crabs in the Shallow Crossing, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 3,
+    "contentLevel": 3,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_sand_shell_crab"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_sand_shell_crab",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat sand-shell crabs in the Shallow Crossing",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3502"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_skeleton_miner",
+    "id": "rosetta_bounty_skeleton_miner",
+    "displayName": "Bounty: Skeleton Miner",
+    "category": 2,
+    "location": "Dark Mines",
+    "journalArt": null,
+    "description": "A bounty posted on the village board: 100 skeleton miners in the Dark Mines, for gold.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 10,
+    "contentLevel": 10,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_skeleton_miner",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 100,
+        "description": "Defeat skeleton miners in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 4,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3503"
+  },
+  {
+    "m_Name": "QST_rosetta_bounty_skeleton_miner_2",
+    "id": "rosetta_bounty_skeleton_miner_2",
+    "displayName": "Great Bounty: Skeleton Miner",
+    "category": 2,
+    "location": "Dark Mines",
+    "journalArt": null,
+    "description": "The village board's great bounty: 300 more skeleton miners in the Dark Mines, for a large purse.",
+    "offerText": "",
+    "progressText": "",
+    "completionText": "",
+    "giver": "MonoBehaviour:NPC_rosetta_bounty_board",
+    "turnIn": null,
+    "requiredLevel": 10,
+    "contentLevel": 10,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_bounty_skeleton_miner"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_skeleton_miner",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 300,
+        "description": "Defeat skeleton miners in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 5,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3504"
+  },
+  {
+    "m_Name": "QST_rosetta_bristle_and_steel",
+    "id": "rosetta_bristle_and_steel",
+    "displayName": "Bristle and Steel",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Bram wants to see how your gear holds up against the bristle boars of the Lone Islet.",
+    "offerText": "Armour's only as good as what it's been through. Let's find out what yours is made of.\n\nThose bristle boars on the Lone Islet hit like a runaway cart. Take down 20 of them and come back.\n\nIf you're still standing, I'll know you're worth outfitting.",
+    "progressText": "20 bristle boars on the Lone Islet. Come back in one piece.",
+    "completionText": "Still standing, and only a few dents. Not bad at all.\n\nCome by any time you need better steel. I'll be here.",
+    "giver": "MonoBehaviour:NPC_rosetta_armourer",
+    "turnIn": null,
+    "requiredLevel": 8,
+    "contentLevel": 8,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_bristle_boar",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 20,
+        "description": "Defeat bristle boars on the Lone Islet",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3505"
+  },
+  {
+    "m_Name": "QST_rosetta_cold_iron",
+    "id": "rosetta_cold_iron",
+    "displayName": "Cold Iron",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "With the miners gone, the Dark Mines' iron sits unworked. Bram wants the deep tunnels cleared so the ore carts can roll again.",
+    "offerText": "Heard what you did for the mayor. The miners' families will be grateful.\n\nBut the ore's still down there, and the dead keep crawling back up the deep tunnels. No iron, no armour.\n\nClear 25 more out of the Dark Mines so the carts can roll again. I'll make it worth your while.",
+    "progressText": "25 skeleton miners in the deep tunnels. No iron, no armour.",
+    "completionText": "The carts are rolling. First iron in months.\n\nTake a few draughts for the road, courtesy of the smithy.",
+    "giver": "MonoBehaviour:NPC_rosetta_armourer",
+    "turnIn": null,
+    "requiredLevel": 12,
+    "contentLevel": 12,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_rest_for_the_miners"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_skeleton_miner",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 25,
+        "description": "Defeat skeleton miners deep in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_mana_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3506"
+  },
+  {
+    "m_Name": "QST_rosetta_crab_night",
+    "id": "rosetta_crab_night",
+    "displayName": "Crab Night",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Mira wants crab claws for the tavern's crab night. The sand-shell crabs of the Shallow Crossing have plenty.",
+    "offerText": "You look like you can handle yourself. Good, because I have a problem.\n\nCrab night is the busiest night of the month at the tavern, and my supplier never showed up.\n\nThe sand-shell crabs down at the Shallow Crossing have the sweetest claws on the island. Bring me 8 and the first round's on me. Well, the first potions, anyway.",
+    "progressText": "8 crab claws from the Shallow Crossing. The pot's already boiling!",
+    "completionText": "Look at the size of these! Crab night is saved.\n\nHere, take a few draughts. Sable makes them, I just keep them cold.",
+    "giver": "MonoBehaviour:NPC_rosetta_bartender",
+    "turnIn": null,
+    "requiredLevel": 3,
+    "contentLevel": 3,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_crab_claw",
+        "npc": null,
+        "armed": 0,
+        "quantity": 8,
+        "description": "Collect crab claws from the sand-shell crabs in the Shallow Crossing",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 3
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3507"
+  },
+  {
+    "m_Name": "QST_rosetta_echoes_of_the_mines",
+    "id": "rosetta_echoes_of_the_mines",
+    "displayName": "Echoes of the Mines",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Mayor Aldric fears for the miners who never came back from the Dark Mines. Find out what became of them.",
+    "offerText": "Ah. You must be the one folk keep writing to me about. I am Mayor Aldric. Rowan says you have a steady hand.\n\nRosetta Island is a small place. We look after our own. For years the Dark Mines kept bread on every table here.\n\nThen the goblins spilled out of the forest. Our miners were sent to keep the tunnels open. None of them came home.\n\nI need someone to walk the Dark Mines and see what became of my people. Bring back whatever you find.",
+    "progressText": "The Dark Mines lie beyond the Goblin Camp. Find out what happened to our miners.",
+    "completionText": "These are... No. Those were our people! How could this have happened...\n\nTheir bones walk the tunnels still. I will not leave them like that.",
+    "giver": "MonoBehaviour:NPC_rosetta_mayor",
+    "turnIn": null,
+    "requiredLevel": 10,
+    "contentLevel": 10,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_into_the_goblin_camp"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_miner_bone",
+        "npc": null,
+        "armed": 0,
+        "quantity": 6,
+        "description": "Search the Dark Mines for what became of the miners",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8015"
+  },
+  {
+    "m_Name": "QST_rosetta_garrick_bare_hands",
+    "id": "rosetta_garrick_bare_hands",
+    "displayName": "Bare Hands",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Garrick wants to see how you throw a punch before he trusts you with a blade.",
+    "offerText": "See that straw dummy? Before I hand you anything sharp, show me you can land a blow.\n\nHit it 10 times. Bare-handed. Put your weight behind it.",
+    "progressText": "The dummy won't hit back. Hit it 10 times, bare-handed.",
+    "completionText": "Hm. Clumsy, but you didn't fall over. Now let's see you with something in your hand.",
+    "giver": "MonoBehaviour:NPC_rosetta_trainer",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 3,
+        "enemy": null,
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Hit the training dummy bare-handed",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8016"
+  },
+  {
+    "m_Name": "QST_rosetta_garrick_steel_and_straw",
+    "id": "rosetta_garrick_steel_and_straw",
+    "displayName": "Steel and Straw",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Garrick hands you a practice sword. Now he wants to see you use a weapon.",
+    "offerText": "Here. A practice sword. It's oak, so don't go thinking you're a knight.\n\nEquip it, then 10 more hits on the dummy, and keep your guard up between swings.",
+    "progressText": "Weapon equipped, then 10 hits on the dummy. Any weapon will do.",
+    "completionText": "Better. Much better. You might live through the week.",
+    "giver": "MonoBehaviour:NPC_rosetta_trainer",
+    "turnIn": null,
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_garrick_bare_hands"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 3,
+        "enemy": null,
+        "item": null,
+        "npc": null,
+        "armed": 1,
+        "quantity": 10,
+        "description": "Hit the training dummy with a weapon equipped",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [
+      {
+        "item": "MonoBehaviour:EQ_weapon_level5_sword",
+        "quantity": 1
+      }
+    ],
+    "_asset": "sharedassets0.assets#8017"
+  },
+  {
+    "m_Name": "QST_rosetta_goblins_at_the_gate",
+    "id": "rosetta_goblins_at_the_gate",
+    "displayName": "Goblins at the Gate",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "The goblins Rowan wrote about are pushing out of the Goblin Forest. He wants them thinned out before they reach the trail.",
+    "offerText": "You delivered my letter. Camille told me. Thank you.\n\nI wrote that there have been more goblins lately. That was putting it gently. They're coming out of the Goblin Forest in packs now.\n\nI can't leave the trail. Thin them out for me: 20 goblins. Watch out for the ones with knives.",
+    "progressText": "20 goblins in the Goblin Forest. They travel in packs, pick off the stragglers first.",
+    "completionText": "That's 20 fewer goblins sniffing around the trail. The village will sleep better tonight.\n\nHere, take some draughts from the guard's stores. You'll need them out there.",
+    "giver": "MonoBehaviour:NPC_rosetta_guard",
+    "turnIn": null,
+    "requiredLevel": 5,
+    "contentLevel": 5,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_letter_for_camille"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_goblin",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 20,
+        "description": "Defeat goblins in the Goblin Forest",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8018"
+  },
+  {
+    "m_Name": "QST_rosetta_into_the_goblin_camp",
+    "id": "rosetta_into_the_goblin_camp",
+    "displayName": "Into the Goblin Camp",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "The goblins have a camp beyond the forest. Rowan wants it broken, and their daggers brought back as proof.",
+    "offerText": "The packs aren't wandering. They come from a camp beyond the forest. That's where they sharpen those crooked daggers of theirs.\n\nGo into the Goblin Camp. Put down 15 of them, and bring me 8 of their daggers so I can show the mayor it's real.",
+    "progressText": "15 goblins in the camp and 8 of their daggers. The mayor won't believe it without proof.",
+    "completionText": "Goblin steel. Crooked, rusty, and sharp enough. Mayor Aldric needs to see these.\n\nHe has been asking about the mines lately. When you're stronger, go and see him in Rosetta Square.",
+    "giver": "MonoBehaviour:NPC_rosetta_guard",
+    "turnIn": null,
+    "requiredLevel": 6,
+    "contentLevel": 6,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_goblins_at_the_gate"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_goblin",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 15,
+        "description": "Defeat goblins in the Goblin Camp",
+        "consumeOnTurnIn": 1
+      },
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_goblin_dagger",
+        "npc": null,
+        "armed": 0,
+        "quantity": 8,
+        "description": "Take goblin daggers as proof",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 2,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8019"
+  },
+  {
+    "m_Name": "QST_rosetta_letter_for_camille",
+    "id": "rosetta_letter_for_camille",
+    "displayName": "A Letter for Camille",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Rowan asked you to carry a letter to his daughter Camille on Rosetta Beach.",
+    "offerText": "Could you deliver this letter to her? I've been meaning to hand it to her myself, but there's been an increasing number of goblins through these parts, so I've been picking up more shifts lately.\n\nCamille's on the beach to the west.",
+    "progressText": "Camille's on the beach to the west. Deliver that letter before the tide turns your good mood.",
+    "completionText": "A letter? From my father? You went to see him. Thank you!\n\nI've always looked up to him. He acts gruff, but he watches over everyone on this island... especially me.",
+    "giver": "MonoBehaviour:NPC_rosetta_guard",
+    "turnIn": "MonoBehaviour:NPC_camille",
+    "requiredLevel": 2,
+    "contentLevel": 2,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_beyond_the_gate"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_quest_rowan_letter",
+        "npc": null,
+        "armed": 0,
+        "quantity": 1,
+        "description": "Deliver Rowan's letter to Camille on Rosetta Beach",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [],
+    "startItems": [
+      {
+        "item": "MonoBehaviour:IT_quest_rowan_letter",
+        "quantity": 1
+      }
+    ],
+    "_asset": "sharedassets0.assets#8020"
+  },
+  {
+    "m_Name": "QST_rosetta_lord_of_the_forgotten_tomb",
+    "id": "rosetta_lord_of_the_forgotten_tomb",
+    "displayName": "Lord of the Forgotten Tomb",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Grimtusk, the power behind the blue ogres, has taken root in the Forgotten Tomb. Mayor Aldric sends you to end him.",
+    "offerText": "A two-headed ogre called Grimtusk. He is why the blue ogres march from the Forgotten Ruins. Rosetta lives under constant threat because he will not let us rest.\n\nHe has taken root in the Forgotten Tomb, past the Ruins in the east. So long as Grimtusk breathes, every victory out there is only borrowed time.\n\nGo through the Ruins, find the tomb, and end this. Bring friends if you can. Then come back to me alive.",
+    "progressText": "Grimtusk waits in the Forgotten Tomb, beyond the Ruins. Slay him, and Rosetta may finally know peace.",
+    "completionText": "Grimtusk is dead. For the first time in years, I dare believe the eastern roads might stay open.\n\nYou did what our guards could not. Rosetta owes you a debt the ledgers will never fully capture.\n\nWear this, with the whole island's thanks.",
+    "giver": "MonoBehaviour:NPC_rosetta_mayor",
+    "turnIn": null,
+    "requiredLevel": 15,
+    "contentLevel": 15,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_the_ogre_vanguard"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_tartarus",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 1,
+        "description": "Slay Grimtusk in the Forgotten Tomb",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 3,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_necklace_level15",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3508"
+  },
+  {
+    "m_Name": "QST_rosetta_marcus_crate",
+    "id": "rosetta_marcus_crate",
+    "displayName": "A Crate for Pell",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Marcus at the Bright Forest stall needs a crate of supplies carried to Pell in Rosetta Village. It's heavy: you'll walk slowly, and a single blow from a monster will break it.",
+    "offerText": "Hey, you there! You look like you've got a strong back.\n\nPell over in Rosetta Village is waiting on this crate of supplies, and my knees have carried enough today.\n\nYou: I can take it to her.\n\nYou're a lifesaver! It's heavy, so take it slow, and keep away from the monsters. One good knock and it'll fall to pieces.\n\nJust bring it to Pell when you get there. She'll know what it's for.",
+    "progressText": "The crate's right here beside me. Carry it to Pell in Rosetta Village, and mind the monsters on the way. If it breaks, come back and I'll find you another.",
+    "completionText": "Oh! Marcus's crate, and in one piece too!\n\nSet it right there, thank you. You've saved me a long walk to the forest.",
+    "giver": "MonoBehaviour:NPC_rosetta_marcus",
+    "turnIn": "MonoBehaviour:NPC_coast_florist",
+    "requiredLevel": 2,
+    "contentLevel": 3,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 5,
+        "enemy": null,
+        "item": null,
+        "npc": "MonoBehaviour:NPC_coast_florist",
+        "armed": 0,
+        "quantity": 1,
+        "description": "Carry Marcus's crate to Pell in Rosetta Village",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3509"
+  },
+  {
+    "m_Name": "QST_rosetta_ollie_antler",
+    "id": "rosetta_ollie_antler",
+    "displayName": "A Nimbus Antler",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ollie needs one of the Nimbus Stags' antlers to understand how they make clouds.",
+    "offerText": "The mayor believes me? That's wonderful!\n\nNow I need to see how they do it. I'm sure it's the antlers: the air bends round them when they charge.\n\nBring me one antler. They're rare, you might have to fight quite a few stags before one comes loose.",
+    "progressText": "One Nimbus Antler from the stags on the Windy Cliffs. They don't come loose often.",
+    "completionText": "You found one! Look at the swirls. It's cold, like holding a piece of the sky.\n\nThank you. My notes will finally have a drawing that isn't just a blur.",
+    "giver": "MonoBehaviour:NPC_rosetta_ollie",
+    "turnIn": null,
+    "requiredLevel": 14,
+    "contentLevel": 14,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_ollie_report"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_quest_nimbus_antler",
+        "npc": null,
+        "armed": 0,
+        "quantity": 1,
+        "description": "Bring Ollie a Nimbus Antler from the stags on the Windy Cliffs",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 2,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3510"
+  },
+  {
+    "m_Name": "QST_rosetta_ollie_pastries",
+    "id": "rosetta_ollie_pastries",
+    "displayName": "Clouds You Can Eat",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ollie the researcher on the Windy Path wants 10 Cloudswirl Pastries from the Nimbus Stags to study.",
+    "offerText": "Oh, hello! You look like someone who can handle a charging stag.\n\nI'm Ollie. I study the Nimbus Stags up here. They drop these swirled pastries, and nobody knows where they come from.\n\nYou: Pastries? From stags?\n\nI know! It makes no sense, that's why it's so exciting. Bring me 10 of them so I can examine them properly.",
+    "progressText": "10 Cloudswirl Pastries from the Nimbus Stags. Careful, they charge!",
+    "completionText": "10 of them! Let me see... light as air, and still cool. These aren't baked at all. They're made of cloud!\n\nThis changes everything I thought about the stags.",
+    "giver": "MonoBehaviour:NPC_rosetta_ollie",
+    "turnIn": null,
+    "requiredLevel": 14,
+    "contentLevel": 14,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_cloudswirl_pastry",
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Collect Cloudswirl Pastries from the Nimbus Stags on the Windy Cliffs",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3511"
+  },
+  {
+    "m_Name": "QST_rosetta_ollie_report",
+    "id": "rosetta_ollie_report",
+    "displayName": "Findings for the Mayor",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Ollie has examined the Cloudswirl Pastries. He wants Mayor Aldric in Rosetta Square to hear what he found.",
+    "offerText": "I can't leave my notes, the stags are about to move. Could you take my findings to Mayor Aldric in Rosetta Square?\n\nTell him the stags don't eat the clouds. They make them. He'll want to know before the farmers start blaming the weather on me again.",
+    "progressText": "Take Ollie's findings to Mayor Aldric in Rosetta Square.",
+    "completionText": "Clouds, made by stags? On my island?\n\nYou: Ollie examined the pastries himself.\n\nWell, the boy has never been wrong yet. Tell him he has the town's support. And thank you for coming all this way.",
+    "giver": "MonoBehaviour:NPC_rosetta_ollie",
+    "turnIn": "MonoBehaviour:NPC_rosetta_mayor",
+    "requiredLevel": 14,
+    "contentLevel": 14,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_ollie_pastries"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 2,
+        "enemy": null,
+        "item": null,
+        "npc": "MonoBehaviour:NPC_rosetta_mayor",
+        "armed": 0,
+        "quantity": 1,
+        "description": "Report Ollie's findings to Mayor Aldric in Rosetta Square",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3512"
+  },
+  {
+    "m_Name": "QST_rosetta_ore_for_the_forge",
+    "id": "rosetta_ore_for_the_forge",
+    "displayName": "Ore for the Forge",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Nessa's forge is running out of iron. The skeleton miners of the Dark Mines still carry the ore they dug before they fell.",
+    "offerText": "You've got the look of someone who goes where the rest of us won't. Good. I need that.\n\nMy forge eats iron, and nobody's brought any up from the Dark Mines since the miners were lost.\n\nYou: The miners are... still down there. Walking around.\n\nI know. And they still drag their ore sacks with them, poor souls. Old habits.\n\nBring me 10 chunks of iron ore off those skeleton miners. I'll put it to better use than they can now.",
+    "progressText": "10 chunks of iron ore from the skeleton miners in the Dark Mines. The forge is getting cold.",
+    "completionText": "Now that's proper ore. Heavy, dark, and full of rust-red iron. It'll sing on the anvil.\n\nHere, take these draughts. Sable owes me for mending her cauldron, so they're on her.",
+    "giver": "MonoBehaviour:NPC_rosetta_blacksmith",
+    "turnIn": null,
+    "requiredLevel": 10,
+    "contentLevel": 10,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_quest_iron_ore",
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Take iron ore from the skeleton miners in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8021"
+  },
+  {
+    "m_Name": "QST_rosetta_path_of_the_adventurer",
+    "id": "rosetta_path_of_the_adventurer",
+    "displayName": "Path of the Adventurer",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "You have reached level 10. Garrick at the Training Grounds wants proof you are ready before you choose your path: Warrior, Mage or Archer.",
+    "offerText": "Level ten. Good. You have the basics, but you're still an Adventurer until you commit to a real path.\n\nYou: What do I need to do?\n\nProve it out there, not on my dummy. Clear 25 goblins in the Goblin Forest and 15 bristle boars on the Lone Islet.\n\nThen go down into the Dark Mines and put 5 skeleton miners back in the ground. They don't stay down easily.\n\nCome back when all of that is done, and we'll see which path suits you: Warrior, Mage or Archer.",
+    "progressText": "Goblins in the Goblin Forest, boars on the Lone Islet, skeletons in the Dark Mines. Come back when it's all done.",
+    "completionText": "Goblins, boars, and the dead of the Dark Mines. That's enough for me.\n\nNow pick your path: Warrior, Mage or Archer. This choice is permanent, so choose carefully.",
+    "giver": "MonoBehaviour:NPC_rosetta_trainer",
+    "turnIn": null,
+    "requiredLevel": 10,
+    "contentLevel": 10,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_to_the_gate"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_goblin",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 25,
+        "description": "Defeat goblins in the Goblin Forest",
+        "consumeOnTurnIn": 1
+      },
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_bristle_boar",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 15,
+        "description": "Defeat bristle boars on the Lone Islet",
+        "consumeOnTurnIn": 1
+      },
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_skeleton_miner",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 5,
+        "description": "Defeat skeleton miners in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 3,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8022"
+  },
+  {
+    "m_Name": "QST_rosetta_rest_for_the_miners",
+    "id": "rosetta_rest_for_the_miners",
+    "displayName": "Rest for the Miners",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "The lost miners walk the Dark Mines as skeletons. Mayor Aldric asks you to put them to rest.",
+    "offerText": "We cannot bring them back, but the least we can do is put their souls at rest.\n\nGo back into the Dark Mines. Lay 30 of them down, gently if you can, and come back to me.",
+    "progressText": "30 skeleton miners in the Dark Mines. Give them their rest.",
+    "completionText": "Thank you. The square feels a little lighter for it.\n\nThis necklace belonged to our foreman. He would want it worn by the one who brought his crew peace.",
+    "giver": "MonoBehaviour:NPC_rosetta_mayor",
+    "turnIn": null,
+    "requiredLevel": 11,
+    "contentLevel": 11,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_echoes_of_the_mines"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_skeleton_miner",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 30,
+        "description": "Put the skeleton miners to rest in the Dark Mines",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 2,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_necklace_level10",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3513"
+  },
+  {
+    "m_Name": "QST_rosetta_ruins_in_the_east",
+    "id": "rosetta_ruins_in_the_east",
+    "displayName": "Ruins in the East",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Dorran, an old adventurer resting in Rosetta Square, has seen blue ogres in the Forgotten Ruins. He wants to know if you can handle them.",
+    "offerText": "Sit, sit. You're the one who put the miners to rest. Word gets around a square this small.\n\nI was an adventurer once, like you. Went east past the Goblin Camp, into the Forgotten Ruins. Came back with this knee.\n\nBlue ogres. Big as a cottage and twice as mean. If you mean to go that way, cut down 10 of them first and come tell me how it went.",
+    "progressText": "10 blue ogres in the Forgotten Ruins. Don't let them corner you.",
+    "completionText": "Ten! Hah! You'll go further than I ever did.\n\nGo and tell the mayor. If the ogres are on the move, he'll want to know.",
+    "giver": "MonoBehaviour:NPC_rosetta_adventurer",
+    "turnIn": null,
+    "requiredLevel": 13,
+    "contentLevel": 15,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_rest_for_the_miners"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_blue_ogre",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Defeat blue ogres in the Forgotten Ruins",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "resources.assets#3514"
+  },
+  {
+    "m_Name": "QST_rosetta_shells_for_camille",
+    "id": "rosetta_shells_for_camille",
+    "displayName": "Shells for Camille",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Camille wants red snail shells from the Forest Trail for her collection, but she's too scared to fight the snails alone.",
+    "offerText": "I know the red snails on the Forest Trail have the prettiest shells. I would love to get some for my collection, but I'm too scared to fight them alone.\n\nI've heard goblins roam nearby too. Would you gather 10 snail shells for me? I'd be so grateful.\n\nBring them back and I'll give you a necklace I made. It should keep you a little safer out there!",
+    "progressText": "Those red snail shells on the Forest Trail would mean the world to me. 10 of them, if you can manage it safely! Bring them back and the necklace is yours!",
+    "completionText": "You brought them! These shells are perfect. Thank you so much!\n\nHere, take this necklace. I made it from shells just like these. May it keep you safe out there.",
+    "giver": "MonoBehaviour:NPC_camille",
+    "turnIn": null,
+    "requiredLevel": 3,
+    "contentLevel": 3,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_letter_for_camille"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_quest_red_snail_shell",
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Collect red snail shells for Camille",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 3,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:EQ_necklace_level5",
+        "quantity": 1
+      }
+    ],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8023"
+  },
+  {
+    "m_Name": "QST_rosetta_the_ogre_vanguard",
+    "id": "rosetta_the_ogre_vanguard",
+    "displayName": "The Ogre Vanguard",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "The blue ogres of the Forgotten Ruins grow bolder every week. Mayor Aldric wants them pushed back before they reach the village roads.",
+    "offerText": "Dorran told me what you found. Word from the scouts is worse: the blue ogres are massing in the Forgotten Ruins.\n\nIf they push any closer, the forest paths will be lost. Slay 25 of those brutes, and break their clubs so no one can use them again.",
+    "progressText": "25 blue ogres in the Forgotten Ruins, and 8 of their clubs.",
+    "completionText": "25 ogres put down. That should have been the end of it. I wish I could tell you it was.\n\nOur scouts traced the raids to something far older. Take these draughts, you'll need every edge you can get.",
+    "giver": "MonoBehaviour:NPC_rosetta_mayor",
+    "turnIn": null,
+    "requiredLevel": 14,
+    "contentLevel": 15,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_ruins_in_the_east"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 0,
+        "enemy": "MonoBehaviour:EN_blue_ogre",
+        "item": null,
+        "npc": null,
+        "armed": 0,
+        "quantity": 25,
+        "description": "Slay blue ogres in the Forgotten Ruins",
+        "consumeOnTurnIn": 1
+      },
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_ogre_club",
+        "npc": null,
+        "armed": 0,
+        "quantity": 8,
+        "description": "Take their clubs so they can't be used again",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 2,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 5
+      },
+      {
+        "item": "MonoBehaviour:IT_mana_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "resources.assets#3515"
+  },
+  {
+    "m_Name": "QST_rosetta_to_the_gate",
+    "id": "rosetta_to_the_gate",
+    "displayName": "To the Gate",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Garrick has taught you the basics. Rowan, the town guard, keeps watch on the Forest Trail east of Rosetta Village.",
+    "offerText": "That's enough for now. If you want to keep sharpening your combat skills, head east through Rosetta Village and out onto the Forest Trail.\n\nRowan keeps watch there. Tell him I sent you.",
+    "progressText": "East through Rosetta Village. Rowan is on the Forest Trail. Unless you'd rather argue with a straw dummy all day.",
+    "completionText": "Hold there, traveller. Garrick sent word you might come this way.\n\nYou look like someone who just washed up on the beach!\n\nYou: Yeah... about that...",
+    "giver": "MonoBehaviour:NPC_rosetta_trainer",
+    "turnIn": "MonoBehaviour:NPC_rosetta_guard",
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_garrick_steel_and_straw"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 2,
+        "enemy": null,
+        "item": null,
+        "npc": "MonoBehaviour:NPC_rosetta_guard",
+        "armed": 0,
+        "quantity": 1,
+        "description": "Speak with Rowan on the Forest Trail, east of Rosetta Village",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8024"
+  },
+  {
+    "m_Name": "QST_rosetta_tusks_for_the_cauldron",
+    "id": "rosetta_tusks_for_the_cauldron",
+    "displayName": "Tusks for the Cauldron",
+    "category": 1,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Sable needs ground boar tusk for her draughts. The bristle boars on the Lone Islet carry the best ones.",
+    "offerText": "Ah, an adventurer. Exactly what my shelves need.\n\nGround boar tusk keeps a draught from spoiling. The bristle boars on the Lone Islet grow them thick and hard.\n\nBring me 10, and I'll pay you in draughts. Fair trade, I think.",
+    "progressText": "10 boar tusks from the Lone Islet. Mind the boars, they charge.",
+    "completionText": "Thick and unchipped. These will grind beautifully.\n\nAs promised: healing and mana draughts, fresh from the cauldron.",
+    "giver": "MonoBehaviour:NPC_rosetta_alchemist",
+    "turnIn": null,
+    "requiredLevel": 7,
+    "contentLevel": 7,
+    "prerequisites": [
+      "MonoBehaviour:QST_rosetta_washed_ashore"
+    ],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 1,
+        "enemy": null,
+        "item": "MonoBehaviour:IT_junk_boar_tusk",
+        "npc": null,
+        "armed": 0,
+        "quantity": 10,
+        "description": "Collect boar tusks from the bristle boars on the Lone Islet",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 1,
+    "rewards": [
+      {
+        "item": "MonoBehaviour:IT_healing_draught",
+        "quantity": 5
+      },
+      {
+        "item": "MonoBehaviour:IT_mana_draught",
+        "quantity": 5
+      }
+    ],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8025"
+  },
+  {
+    "m_Name": "QST_rosetta_washed_ashore",
+    "id": "rosetta_washed_ashore",
+    "displayName": "Washed Ashore",
+    "category": 0,
+    "location": "Rosetta Island",
+    "journalArt": null,
+    "description": "Camille found you washed ashore on Rosetta Island with no memory. She warned you of monsters to the east and sent you to Garrick at the Training Grounds to learn how to survive.",
+    "offerText": "Oh, thank goodness! You're breathing! You must have washed up recently. How are you feeling?\n\nI'm Camille! I usually hang out at the beach, I love collecting pretty shells. See? I spotted you just now as I was picking these.\n\nYou: I... I don't remember how I got here. Actually, I don't remember anything at all!\n\nYou must have hit your head on your way in. Well, you're on Rosetta Island. Everyone basically knows each other here.\n\nYou: Rosetta Island? Is it safe here?\n\nYes! Well... generally speaking. But you definitely shouldn't wander too far into the eastern parts of the island unprepared. Lately, some scary monsters have been roaming around over there.\n\nYou: What should I do then? I don't even know how to fight...\n\nYou should go see Garrick! He's at the Training Grounds, past Rosetta Village. He's a bit grumpy, but he knows everything when it comes to combat and can teach you how to fend for yourself.",
+    "progressText": "Garrick's at the Training Grounds, past the village. Go talk to him when you get the chance!",
+    "completionText": "Hmph. Camille sent you, did she? Another half-drowned wretch dragged up from Rosetta Beach...\n\nFine. If you mean to survive on this island, you'll learn to hit something first.",
+    "giver": "MonoBehaviour:NPC_camille",
+    "turnIn": "MonoBehaviour:NPC_rosetta_trainer",
+    "requiredLevel": 1,
+    "contentLevel": 1,
+    "prerequisites": [],
+    "repeatable": 0,
+    "noXp": 0,
+    "objectives": [
+      {
+        "kind": 2,
+        "enemy": null,
+        "item": null,
+        "npc": "MonoBehaviour:NPC_rosetta_trainer",
+        "armed": 0,
+        "quantity": 1,
+        "description": "Speak with Garrick at the Training Grounds",
+        "consumeOnTurnIn": 1
+      }
+    ],
+    "size": 0,
+    "rewards": [],
+    "startItems": [],
+    "_asset": "sharedassets0.assets#8026"
+  }
+]

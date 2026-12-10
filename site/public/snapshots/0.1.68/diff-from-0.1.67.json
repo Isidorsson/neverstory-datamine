@@ -1,0 +1,151 @@
+{
+  "data": {
+    "LootTable": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "LT_blue_ogre": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_bristle_boar": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_cave_bat": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_cloud_stag": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_goblin": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_red_snail": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_sand_shell_crab": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        },
+        "LT_skeleton_miner": {
+          "entries[3].chance": [
+            0.00016666666488163173,
+            0.0001250000059371814
+          ],
+          "entries[4].chance": [
+            9.999999747378752e-05,
+            6.25000029685907e-05
+          ]
+        }
+      }
+    },
+    "SoundBank": {
+      "added": [],
+      "removed": [],
+      "changed": {
+        "SoundBank": {
+          "cues[85].clips": [
+            [],
+            [
+              "AudioClip:Main theme maybe - Treblo__01"
+            ]
+          ],
+          "cues[85].pitch.x": [
+            0.9399999976158142,
+            1.0
+          ],
+          "cues[85].pitch.y": [
+            1.059999942779541,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "settings": [],
+  "code": [
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/GameAudio.cs",
+      "status": "changed",
+      "added": 4,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Audio/MusicPlayer.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Items/LootRules.cs",
+      "status": "changed",
+      "added": 2,
+      "removed": 2
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/AccountScreen.cs",
+      "status": "changed",
+      "added": 52,
+      "removed": 0
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.Online/OnlineSession.cs",
+      "status": "changed",
+      "added": 27,
+      "removed": 1
+    },
+    {
+      "path": "DesertRPG.Runtime/DesertRPG.UI/SettingsWindow.cs",
+      "status": "changed",
+      "added": 16,
+      "removed": 8
+    }
+  ]
+}

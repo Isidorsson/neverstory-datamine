@@ -1,0 +1,57 @@
+[
+  {
+    "m_Name": "UI_Skin",
+    "lightInventory": 0,
+    "panel": "Sprite:UI_Panel",
+    "tooltip": "Sprite:UI_Tooltip",
+    "slot": "Sprite:UI_Slot",
+    "slotRing": "Sprite:UI_SlotRing",
+    "button": "Sprite:UI_Button",
+    "header": "Sprite:UI_Header",
+    "titleFont": "MonoBehaviour:LiberationSans SDF",
+    "bodyFont": "MonoBehaviour:LiberationSans SDF",
+    "title": {
+      "r": 1.0,
+      "g": 0.8901960849761963,
+      "b": 0.6392157077789307,
+      "a": 1.0
+    },
+    "text": {
+      "r": 0.95686274766922,
+      "g": 0.9137254953384399,
+      "b": 0.8470588326454163,
+      "a": 1.0
+    },
+    "muted": {
+      "r": 0.7254902124404907,
+      "g": 0.6431372761726379,
+      "b": 0.5490196347236633,
+      "a": 1.0
+    },
+    "accent": {
+      "r": 0.9098039269447327,
+      "g": 0.7215686440467834,
+      "b": 0.3843137323856354,
+      "a": 1.0
+    },
+    "positive": {
+      "r": 0.48235294222831726,
+      "g": 0.8784313797950745,
+      "b": 0.4941176474094391,
+      "a": 1.0
+    },
+    "negative": {
+      "r": 1.0,
+      "g": 0.5254902243614197,
+      "b": 0.47843137383461,
+      "a": 1.0
+    },
+    "buttonText": {
+      "r": 0.22745098173618317,
+      "g": 0.13333334028720856,
+      "b": 0.062745101749897,
+      "a": 1.0
+    },
+    "_asset": "sharedassets0.assets#8075"
+  }
+]
