@@ -1,6 +1,7 @@
 // The changelog: each version's data changes against the one before, grouped so they read as notes.
-import { diffData, type FieldChange } from "./diff";
+import { diffData, diffValues, type FieldChange } from "./diff";
 import { toEntities } from "./model";
+import { parseRef } from "./refs";
 import type { Rec, VersionEntry } from "./schemas";
 
 /** A field that changed on at least this many entries of one type, all in the same way, reads as one line. */
@@ -95,6 +96,52 @@ export function diffWords(before: string, after: string): WordPart[] | null {
     }
   }
   return parts;
+}
+
+export type ListItemChange = { item: unknown; fields: FieldChange[] };
+/** Items whose fields all changed the same way, as one line. */
+export type ListChangeGroup = { fields: FieldChange[]; items: unknown[] };
+export type ListDiff = { added: unknown[]; removed: unknown[]; changed: ListChangeGroup[] };
+
+/**
+ * Item-level diff of two lists: items are matched by the reference they hold (a loot entry's item, a shop
+ * line's item) or by their value, so an inserted item reads as one addition instead of every later index changing.
+ */
+export function diffList(before: unknown[], after: unknown[]): ListDiff {
+  const left = keyed(before);
+  const right = keyed(after);
+  const added = [...right].filter(([key]) => !left.has(key)).map(([, item]) => item);
+  const removed = [...left].filter(([key]) => !right.has(key)).map(([, item]) => item);
+  const groups = new Map<string, ListChangeGroup>();
+  for (const [key, item] of right) {
+    if (!left.has(key)) continue;
+    const fields = diffValues(left.get(key), item, "");
+    if (!fields.length) continue;
+    const signature = JSON.stringify(fields);
+    const group = groups.get(signature) ?? { fields, items: [] };
+    group.items.push(item);
+    groups.set(signature, group);
+  }
+  return { added, removed, changed: [...groups.values()] };
+}
+
+/** The reference an item stands for, if it holds one. */
+export function itemRef(item: unknown): string | null {
+  if (parseRef(item)) return item as string;
+  if (item === null || typeof item !== "object" || Array.isArray(item)) return null;
+  return Object.values(item).find((v): v is string => parseRef(v) !== null) ?? null;
+}
+
+function keyed(items: unknown[]): Map<string, unknown> {
+  const seen = new Map<string, number>();
+  const out = new Map<string, unknown>();
+  for (const item of items) {
+    const base = itemRef(item) ?? JSON.stringify(item);
+    const n = seen.get(base) ?? 0;
+    seen.set(base, n + 1);
+    out.set(`${base}#${n}`, item);
+  }
+  return out;
 }
 
 /** Keeps only the changes whose entry, field or type matches the search. */

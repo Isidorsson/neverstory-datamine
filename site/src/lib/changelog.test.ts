@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { BULK_MIN, capturedAt, diffWords, filterChanges, groupChanges, percentChange, versionChanges } from "./changelog";
+import { BULK_MIN, capturedAt, diffList, diffWords, filterChanges, groupChanges, percentChange, versionChanges } from "./changelog";
 import { versionEntry } from "./testing";
 
 const enemies = (n: number, extra: (i: number) => Record<string, unknown> = () => ({})) =>
@@ -114,5 +114,24 @@ describe("diffWords", () => {
 
   test("gives up on texts too long to diff", () => {
     expect(diffWords("a ".repeat(400), "b ".repeat(400))).toBeNull();
+  });
+});
+
+describe("diffList", () => {
+  const entry = (item: string, chance: number, questOnly: string | null = null) => ({ item: `MonoBehaviour:${item}`, chance, questOnly });
+
+  test("an inserted item is one addition, and items that changed the same way fold into one group", () => {
+    const before = [entry("EQ_a", 0.15), entry("EQ_b", 0.15), entry("IT_x", 0.5)];
+    const after = [entry("EQ_a", 0.14), entry("EQ_new", 0.14), entry("EQ_b", 0.14), entry("IT_x", 0.5)];
+    const diff = diffList(before, after);
+    expect(diff.added).toEqual([entry("EQ_new", 0.14)]);
+    expect(diff.removed).toEqual([]);
+    expect(diff.changed).toEqual([{ fields: [{ path: "chance", before: 0.15, after: 0.14 }], items: [entry("EQ_a", 0.14), entry("EQ_b", 0.14)] }]);
+  });
+
+  test("plain references and repeated items are matched one to one", () => {
+    expect(diffList(["MonoBehaviour:SE_a"], ["MonoBehaviour:SE_a", "MonoBehaviour:SE_b"])).toEqual({ added: ["MonoBehaviour:SE_b"], removed: [], changed: [] });
+    const twice = [entry("IT_wing", 0.14), entry("IT_wing", 0.45, "MonoBehaviour:QST_soup")];
+    expect(diffList(twice, twice.slice(0, 1)).removed).toEqual([twice[1]]);
   });
 });

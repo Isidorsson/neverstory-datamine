@@ -3,9 +3,10 @@ import { useState, type ReactNode } from "react";
 import { diffWords, LONG_TEXT, percentChange, type BulkChange, type EntryChange, type TypeChanges, type VersionChanges } from "../../lib/changelog";
 import { typeTitle } from "../../lib/catalog";
 import type { FieldChange } from "../../lib/diff";
-import { useApp } from "../../ui/context";
 import { cx } from "../../ui/primitives";
-import { EntityLink, fieldLabel } from "../detail/links";
+import { fieldLabel } from "../detail/links";
+import { ListDiffView } from "./ListDiffView";
+import { Name } from "./Name";
 import { Value } from "./Value";
 
 /** Entries shown per type before "Show more". */
@@ -67,7 +68,7 @@ function ChangedGroup({ changes, labels }: { changes: TypeChanges; labels: Map<s
 
 function EntryLine({ change, labels }: { change: EntryChange; labels: Map<string, string> }) {
   const [only] = change.fields;
-  if (change.fields.length === 1 && only && !isLongText(only)) {
+  if (change.fields.length === 1 && only && !isLongText(only) && !isListChange(only)) {
     return (
       <span className="flex flex-wrap items-center gap-x-1.5">
         <span className="inline-flex items-center">
@@ -81,10 +82,15 @@ function EntryLine({ change, labels }: { change: EntryChange; labels: Map<string
     <span>
       <Name entryKey={change.key} labels={labels} />
       <ul className="mt-1 mb-1.5 ml-1 space-y-1.5 border-l border-line pl-3">
-        {change.fields.map((f) => <li key={f.path}><FieldLine field={f} /></li>)}
+        {change.fields.map((f) => <li key={f.path}>{isListChange(f) ? <ListDiffView field={f} labels={labels} /> : <FieldLine field={f} />}</li>)}
       </ul>
     </span>
   );
+}
+
+/** A list that grew or shrank: shown item by item rather than as two dumps of the whole list. */
+function isListChange(field: FieldChange): field is FieldChange & { before: unknown[]; after: unknown[] } {
+  return Array.isArray(field.before) && Array.isArray(field.after);
 }
 
 /** Long text changes get their own block under the name instead of running on after it. */
@@ -111,16 +117,19 @@ export function FieldLine({ field }: { field: FieldChange }) {
   );
 }
 
-const REMOVED_TEXT = "text-rose-300 line-through decoration-rose-300/60";
+/** Past this many changed runs the words interleave into nonsense; old and new read better whole. */
+const MAX_DIFF_RUNS = 4;
+const REMOVED_TEXT ="text-rose-300 line-through decoration-rose-300/60";
 const ADDED_TEXT = "rounded-sm bg-emerald-400/10 text-emerald-300";
 
 /** A long text change with the removed words struck out and the added ones highlighted. */
 function TextDiff({ before, after }: { before: string; after: string }) {
   const parts = diffWords(before, after);
-  if (!parts) {
+  if (!parts || parts.filter((p) => p.kind !== "same").length > MAX_DIFF_RUNS) {
     return (
       <>
-        <span className={REMOVED_TEXT}>{before}</span> <span className={ADDED_TEXT}>{after}</span>
+        <span className={cx("block", REMOVED_TEXT)}>{before}</span>
+        <span className={cx("block", ADDED_TEXT)}>{after}</span>
       </>
     );
   }
@@ -195,11 +204,4 @@ export function MoreList({ items }: { items: ReactNode[] }) {
 
 function Bullet() {
   return <span className="mt-[9px] size-1 shrink-0 rounded-full bg-faint" />;
-}
-
-/** The entry's link when it still exists in the version being browsed, otherwise its name as text. */
-function Name({ entryKey, labels }: { entryKey: string; labels: Map<string, string> }) {
-  const { snapshot } = useApp();
-  const entity = snapshot.byKey.get(entryKey);
-  return entity ? <EntityLink entity={entity} size={16} /> : <span className="text-zinc-200" title={entryKey}>{labels.get(entryKey) ?? entryKey}</span>;
 }
